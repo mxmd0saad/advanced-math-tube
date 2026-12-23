@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberMath Tube — الرياضيات المتقدمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-elevated: #0f1623;
+      --bg-card: #131c2e;
+      --bg-card-hover: #1a263d;
+      --bg-active: rgba(6, 182, 212, 0.14);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(6, 182, 212, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(6, 182, 212, 0.10), transparent 36%),
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.07), transparent 32%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0891b2, #10b981);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 22px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 580px;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 40px 9px 36px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .overall-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .overall-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Warning banner for file:// */
+    .file-warning {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
+
+    .file-warning strong {
+      color: #fef3c7;
+    }
+
+    /* Lecture Tabs */
+    .lecture-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-card-hover) transparent;
+    }
+
+    .lecture-tab {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lecture-tab:hover {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .lecture-tab.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(16, 185, 129, 0.12));
+      border-color: var(--border-strong);
+      color: var(--text);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.15);
+    }
+
+    .lecture-tab-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .lecture-tab-meta {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .lecture-tab.active .lecture-tab-meta {
+      color: #a5f3fc;
+    }
+
+    .tab-badge {
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .lecture-tab.active .tab-badge {
+      background: var(--accent);
+      color: #031318;
+      font-weight: 800;
+    }
+
+    /* Main Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Player Card */
+    .player-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .player-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      z-index: 10;
+    }
+
+    .player-overlay.show {
+      display: flex;
+    }
+
+    .player-overlay h3 {
+      font-size: 1.1rem;
+      color: #fef08a;
+    }
+
+    .player-overlay p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+
+    .overlay-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Segment Progress Strip */
+    .segment-progress-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seg-bar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .seg-time-readout {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .seg-bar-track {
+      position: relative;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .seg-bar-fill {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--accent));
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    html[dir="rtl"] .seg-bar-track {
+      direction: ltr;
+    }
+
+    html[dir="rtl"] .seg-bar-fill {
+      inset: 0 auto 0 0;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      border-color: transparent;
+      color: #031318;
+      font-weight: 800;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: linear-gradient(135deg, #0891b2, #22d3ee);
+    }
+
+    .btn-success {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .speed-btn.active {
+      background: var(--accent);
+      color: #031318;
+    }
+
+    /* Video Details Card */
+    .details-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .details-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .clip-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+    }
+
+    .badge-ar {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .badge-en {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .badge-muted {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+    }
+
+    .clip-note {
+      background: rgba(6, 182, 212, 0.08);
+      border-right: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      display: none;
+    }
+
+    .clip-note.show {
+      display: block;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Playlist Sidebar */
+    .sidebar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 160px);
+      position: sticky;
+      top: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(19, 28, 46, 0.7);
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .sidebar-stats {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lecture-progress-track {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .lecture-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #031318;
+      font-weight: 800;
+    }
+
+    .playlist-scroll {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-card-hover) transparent;
+    }
+
+    .clip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: rgba(19, 28, 46, 0.45);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: right;
+    }
+
+    .clip-item:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(148, 163, 184, 0.2);
+    }
+
+    .clip-item.active {
+      background: var(--bg-active);
+      border-color: var(--border-strong);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .clip-index {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .clip-item.active .clip-index {
+      background: var(--accent);
+      color: #031318;
+    }
+
+    .clip-item.done .clip-index {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .clip-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .clip-item-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .clip-item.done .clip-item-title {
+      color: #cbd5e1;
+    }
+
+    .clip-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .clip-item-time {
+      direction: ltr;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .clip-check {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.82rem;
+      transition: all 0.15s ease;
+    }
+
+    .clip-check:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .clip-item.done .clip-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #031318;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Search mode heading */
+    .search-banner {
+      display: none;
+      font-size: 0.78rem;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    .search-banner.show {
+      display: block;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1060px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: 520px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 12px 12px 28px;
+      }
+
+      .header-actions {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .clip-title {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5.5L19 12L8 18.5V5.5Z" fill="#031318" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CyberMath <span>Tube</span></div>
+          <div class="brand-sub">الرياضيات المتقدمة • هندسة الشبكات والأمن السيبراني — الجامعة العراقية (المرحلة الثالثة)</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="ابحث عن موضوع بكل الملازم (مثل: باسكال، Z، التغاير)..." />
+          <button id="searchClear" class="search-clear" type="button" title="مسح البحث">×</button>
+        </div>
+        <div class="overall-pill" title="تقدمك الكلي">
+          <span class="dot"></span>
+          <span id="overallProgressText">0 / 0 جزء</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="fileWarning" class="file-warning">
+      <strong>ملاحظة تشغيل مهمة:</strong> فتحت الصفحة مباشرةً من الملف (<code>file://</code>)، وبعض المتصفحات تمنع يوتيوب من التشغيل بدون رابط محلي (<code>Error 153</code>). حتى يشتغل كل شيء بدون أي خطأ، اضغط دبل كليك على ملف <strong><code>start.bat</code></strong> بنفس المجلد.
+    </div>
+
+    <!-- Lecture Tabs -->
+    <nav id="lectureTabs" class="lecture-tabs" aria-label="اختيار اللكشر"></nav>
+
+    <!-- Main Layout -->
+    <main class="layout">
+      <!-- Player Column -->
+      <section class="player-column">
+        <div class="player-shell">
+          <div id="yt-player"></div>
+          <div id="playerOverlay" class="player-overlay">
+            <h3 id="overlayTitle">تعذّر تشغيل هذا الفيديو داخل الصفحة</h3>
+            <p id="overlayDesc">يمكن صاحب القناة مانع التضمين أو الانترنت متقطع. تقدر تفتحه مباشرةً على يوتيوب من نفس الثانية المطلوبة، أو تتخطى للجزء اللي بعده.</p>
+            <div class="overlay-btns">
+              <a id="overlayYtLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">افتح على يوتيوب من الدقيقة المطلوبة ↗</a>
+              <button id="overlayNextBtn" class="btn" type="button">تخطّي للجزء التالي</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Segment Progress + Controls -->
+        <div class="segment-progress-card">
+          <div class="seg-bar-header">
+            <span>الجزء الحالي فقط (مقصوص تلقائياً)</span>
+            <span class="seg-time-readout"><span id="segElapsed">00:00</span> / <span id="segTotal">00:00</span></span>
+          </div>
+          <div id="segBarTrack" class="seg-bar-track" title="اضغط للتقديم داخل هذا الجزء فقط">
+            <div id="segBarFill" class="seg-bar-fill"></div>
+          </div>
+
+          <div class="controls-row">
+            <div class="btn-group">
+              <button id="prevBtn" class="btn" type="button">السابق</button>
+              <button id="replayBtn" class="btn" type="button">إعادة الجزء</button>
+              <button id="nextBtn" class="btn btn-primary" type="button">الجزء التالي ←</button>
+              <button id="doneBtn" class="btn" type="button">تحديد كمكتمل</button>
+            </div>
+
+            <div class="btn-group">
+              <div class="speed-group" aria-label="سرعة التشغيل">
+                <button class="speed-btn active" data-speed="1" type="button">1x</button>
+                <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+                <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+                <button class="speed-btn" data-speed="2" type="button">2x</button>
+              </div>
+              <a id="openYtBtn" class="btn" href="#" target="_blank" rel="noopener" title="فتح هذا الجزء على يوتيوب مباشرة">يوتيوب ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Card -->
+        <article class="details-card">
+          <div class="details-top">
+            <h1 id="clipTitle" class="clip-title">—</h1>
+          </div>
+
+          <div class="meta-badges">
+            <span id="clipLectureBadge" class="badge badge-cyan">—</span>
+            <span id="clipLangBadge" class="badge badge-ar">—</span>
+            <span id="clipRangeBadge" class="badge badge-muted" dir="ltr">—</span>
+            <span id="clipChannelBadge" class="badge badge-muted">—</span>
+          </div>
+
+          <div id="clipNote" class="clip-note"></div>
+
+          <div class="toggles-row">
+            <label class="toggle">
+              <input id="autoNextToggle" type="checkbox" checked />
+              <span>انتقال تلقائي للجزء التالي فور انتهاء الجزء الحالي</span>
+            </label>
+            <label class="toggle">
+              <input id="lockRangeToggle" type="checkbox" checked />
+              <span>حصر التشغيل داخل الدقائق المطلوبة فقط</span>
+            </label>
+            <label class="toggle">
+              <input id="autoNextLectureToggle" type="checkbox" />
+              <span>الانتقال تلقائياً للّكشر التالي عند انتهاء القائمة</span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sidebar Playlist -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <div id="sidebarTitle" class="sidebar-title">—</div>
+            <div id="sidebarStats" class="sidebar-stats">0 / 0</div>
+          </div>
+          <div class="lecture-progress-track">
+            <div id="lectureProgressFill" class="lecture-progress-fill"></div>
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" data-lang="all" type="button">الكل</button>
+            <button class="filter-pill" data-lang="ar" type="button">عربي فقط</button>
+            <button class="filter-pill" data-lang="en" type="button">أجنبي فقط</button>
+            <button id="resetProgressBtn" class="filter-pill" type="button" style="margin-right:auto; color:#fca5a5;">تصفير التقدم</button>
+          </div>
+          <div id="searchBanner" class="search-banner"></div>
+        </div>
+        <div id="playlistContainer" class="playlist-scroll"></div>
+      </aside>
+    </main>
+
+    <footer class="footer-note">
+      تُحفظ علامات الإكمال تلقائياً داخل متصفحك. كل مقطع يُشغَّل من مشغل يوتيوب الرسمي فقط ضمن الدقائق المطلوبة لملازمك الخمسة.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LECTURES = [
+      {
+        id: "lec1",
+        short: "لكشر 1",
+        title: "الاحتمالات والاحتمال الشرطي",
+        subtitle: "Probability & Conditional Probability • 14 صفحة",
+        clips: [
+          {
+            id: "l1-1",
+            videoId: "GmJJ2iZz08c",
+            start: 301,
+            end: 1467,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "التجربة العشوائية، فضاء العينة S، المتقطع والمستمر"
+          },
+          {
+            id: "l1-2",
+            videoId: "GmJJ2iZz08c",
+            start: 1467,
+            end: 2488,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "الأحداث البسيطة والمركبة، الاتحاد، التقاطع، والمتممة"
+          },
+          {
+            id: "l1-3",
+            videoId: "GmJJ2iZz08c",
+            start: 2488,
+            end: 3204,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "أشكال فن، العمليات على المجموعات، وقانون دي مورغان",
+            note: "قانون دي مورغان يفيدك مباشرةً بواجب ص13: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ."
+          },
+          {
+            id: "l1-4",
+            videoId: "NrdCDmSAn7c",
+            start: 2745,
+            end: 4912,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "قانون الاحتمال الأساسي: عدد النتائج المطلوبة ÷ الكلي"
+          },
+          {
+            id: "l1-5",
+            videoId: "raeVQxzY7iE",
+            start: 91,
+            end: 1058,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "قواعد الجمع، قانون 3 أحداث مع شكل فن، والمتممة"
+          },
+          {
+            id: "l1-6",
+            videoId: "raeVQxzY7iE",
+            start: 1058,
+            end: 2474,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "الاحتمال الشرطي P(A|B) ومثال جدول التوافق (Contingency Table)"
+          },
+          {
+            id: "l1-7",
+            videoId: "raeVQxzY7iE",
+            start: 3717,
+            end: 4804,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "استخراج P(A ∩ B) = P(B|A) × P(A) من الاحتمال الشرطي + مثال",
+            note: "هذا نفس القانون المستخدم في أمثلة الدوائر على التوالي والتوازي (ص9–10) ومثال الطالب والدراسة (ص13–14)."
+          },
+          {
+            id: "l1-8",
+            videoId: "pcsQ4NNlWc8",
+            start: 983,
+            end: 1231,
+            lang: "en",
+            channel: "TUTOR THINK",
+            title: "إيجاد P(Aᶜ | Bᶜ) باستعمال قانون دي مورغان والاتحاد",
+            note: "يشرح اشتقاق القانون الرمزي بالكامل مطابقاً لطلب واجب ص13."
+          }
+        ]
+      },
+      {
+        id: "lec2",
+        short: "لكشر 2",
+        title: "طرق العد",
+        subtitle: "Counting Techniques • 13 صفحة",
+        clips: [
+          {
+            id: "l2-1",
+            videoId: "9ds5Q6Dbmfg",
+            start: 195,
+            end: 720,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "مبدأ العد والضرب الأساسي"
+          },
+          {
+            id: "l2-2",
+            videoId: "9ds5Q6Dbmfg",
+            start: 720,
+            end: 1170,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "الاختيار مع التكرار وبدونه"
+          },
+          {
+            id: "l2-3",
+            videoId: "9ds5Q6Dbmfg",
+            start: 1170,
+            end: 1705,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "المضروب n! وقانون التباديل P(n,r)"
+          },
+          {
+            id: "l2-4",
+            videoId: "9ds5Q6Dbmfg",
+            start: 1705,
+            end: 2270,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "التوافيق C(n,r)"
+          },
+          {
+            id: "l2-5",
+            videoId: "g_L3KrkGzCM",
+            start: 74,
+            end: 1242,
+            lang: "en",
+            channel: "Gisele Tannous",
+            title: "خصائص التوافيق، التماثل، وعلاقة باسكال (ص8)",
+            note: "يطابق جدول ص8: C(n,0)=C(n,n)=1 و C(n,1)=n والتماثل وعلاقة باسكال."
+          },
+          {
+            id: "l2-6",
+            videoId: "9ds5Q6Dbmfg",
+            start: 2270,
+            end: 2580,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "التباديل للعناصر المتكررة والمتشابهة (Multinomial)"
+          },
+          {
+            id: "l2-7",
+            videoId: "9ds5Q6Dbmfg",
+            start: 2580,
+            end: 3278,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "تكوين الأرقام بشروط (الصفر بالبداية، الزوجي، التكرار)"
+          },
+          {
+            id: "l2-8",
+            videoId: "ORO-hz40zNA",
+            start: 7136,
+            end: 7648,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "تكوين الأرقام بشروط (القسمة على 5 وعدم البدء بصفر)"
+          },
+          {
+            id: "l2-9",
+            videoId: "ORO-hz40zNA",
+            start: 6515,
+            end: 7123,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "مسائل الترتيب معاً وغير متجاورين (طريقة الكتلة)"
+          },
+          {
+            id: "l2-10",
+            videoId: "NHmdEKaYHtU",
+            start: 18,
+            end: 228,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "ترتيب كتب 4 مواد بحيث تكون كتب نفس المادة سويةً (ص6 و ص13)"
+          },
+          {
+            id: "l2-11",
+            videoId: "-X-A0QtC04Q",
+            start: 0,
+            end: 363,
+            lang: "en",
+            channel: "Hi-Q Learning",
+            title: "طريقة الفراغات: لا يتجاور ولدان (ص6 مثال 8)"
+          },
+          {
+            id: "l2-12",
+            videoId: "uJTQZ8iTB9Y",
+            start: 4,
+            end: 497,
+            lang: "en",
+            channel: "Feel Free to Learn",
+            title: "ترتيب حروف الكلمات: حروف العلة بالمواقع الفردية (مثل REMAINS)"
+          },
+          {
+            id: "l2-13",
+            videoId: "Trjn3es1uJY",
+            start: 37,
+            end: 103,
+            lang: "en",
+            channel: "RankDeterminant",
+            title: "مسائل على الأقل وعلى الأكثر: القاعدتان الأساسيتان"
+          },
+          {
+            id: "l2-14",
+            videoId: "Trjn3es1uJY",
+            start: 182,
+            end: 401,
+            lang: "en",
+            channel: "RankDeterminant",
+            title: "اختيار لجان من عدة مجموعات بصيغة على الأقل وعلى الأكثر (ص11–12)",
+            note: "نفس الفكرة تُطبّق على مثال اختيار الأسئلة من قسمين ومثال الرسوب بمادة واحدة على الأقل."
+          },
+          {
+            id: "l2-15",
+            videoId: "9ds5Q6Dbmfg",
+            start: 3278,
+            end: 3470,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "مثال شامل يجمع التباديل والتوافيق سويةً"
+          }
+        ]
+      },
+      {
+        id: "lec3",
+        short: "لكشر 3",
+        title: "النزعة المركزية والتشتت",
+        subtitle: "Measures of Tendency & Dispersion • 17 صفحة",
+        clips: [
+          {
+            id: "l3-1",
+            videoId: "6L1VLseZsq4",
+            start: 469,
+            end: 1275,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "بناء جدول التوزيع التكراري الكمي (المدى، طول الفئة، التكرار، مركز الفئة)"
+          },
+          {
+            id: "l3-2",
+            videoId: "6L1VLseZsq4",
+            start: 1275,
+            end: 2011,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "جداول التكرار المتجمع الصاعد والهابط"
+          },
+          {
+            id: "l3-3",
+            videoId: "ulbxrvCwWyA",
+            start: 0,
+            end: 598,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "المدرج التكراري (Histogram) والمضلع التكراري (Frequency Polygon)"
+          },
+          {
+            id: "l3-4",
+            videoId: "ulbxrvCwWyA",
+            start: 678,
+            end: 829,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "المنحنى التكراري المتجمع الصاعد (Ogive)"
+          },
+          {
+            id: "l3-5",
+            videoId: "XEEICLFjpX4",
+            start: 451,
+            end: 624,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "مخطط الأعمدة (Bar Chart) والمخطط الدائري (Pie Chart)"
+          },
+          {
+            id: "l3-6",
+            videoId: "XEEICLFjpX4",
+            start: 710,
+            end: 794,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "مثال تطبيقي على Bar Chart و Pie Chart"
+          },
+          {
+            id: "l3-7",
+            videoId: "NcgRa0uotXs",
+            start: 0,
+            end: 363,
+            lang: "en",
+            channel: "MySecretMathTutor",
+            title: "مخطط الانتشار (Scatter Plot)"
+          },
+          {
+            id: "l3-8",
+            videoId: "DFX-p5tMCQU",
+            start: 0,
+            end: 515,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "الوسط الحسابي للبيانات غير المبوبة والمبوبة"
+          },
+          {
+            id: "l3-9",
+            videoId: "DFX-p5tMCQU",
+            start: 764,
+            end: 1661,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "الوسيط للبيانات غير المبوبة والمبوبة بقانون الملزمة"
+          },
+          {
+            id: "l3-10",
+            videoId: "DFX-p5tMCQU",
+            start: 1661,
+            end: 1939,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "المنوال للبيانات غير المبوبة والمبوبة بقانون الملزمة"
+          },
+          {
+            id: "l3-11",
+            videoId: "wOUZm_38VTw",
+            start: 0,
+            end: 311,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "مقدمة التشتت والمدى (Range)"
+          },
+          {
+            id: "l3-12",
+            videoId: "wOUZm_38VTw",
+            start: 311,
+            end: 1115,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "الانحراف المتوسط (غير المبوب والمبوب)"
+          },
+          {
+            id: "l3-13",
+            videoId: "wOUZm_38VTw",
+            start: 1115,
+            end: 1221,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "قانون التباين والانحراف المعياري غير المبوب بالقسمة على n"
+          },
+          {
+            id: "l3-14",
+            videoId: "wOUZm_38VTw",
+            start: 1275,
+            end: 1499,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "مثال تباين غير مبوب بالقسمة على n"
+          },
+          {
+            id: "l3-15",
+            videoId: "wOUZm_38VTw",
+            start: 1526,
+            end: 1702,
+            lang: "ar",
+            channel: "Bilal Riad",
+            title: "الانحراف المعياري غير المبوب بالقسمة على n"
+          },
+          {
+            id: "l3-16",
+            videoId: "Sp5D7xUNwNw",
+            start: 13,
+            end: 527,
+            lang: "en",
+            channel: "ScholarGen",
+            title: "التباين والانحراف المعياري للجدول التكراري بالقسمة على n (مطابق لص15)",
+            note: "يقسم على n = Σf بالضبط مثل قانون ملزمتك: V = Σf(X − X̄)² / n."
+          },
+          {
+            id: "l3-17",
+            videoId: "PM3uJ5XnCHg",
+            start: 0,
+            end: 381,
+            lang: "en",
+            channel: "Jacob Sichamba Online Math",
+            title: "التباين والانحراف المعياري للفئات ومراكزها بالقسمة على n (ص16)",
+            note: "يقسم على n = Σf باستخدام الصيغة المختصرة المكافئة: Σfx²/Σf − x̄²."
+          }
+        ]
+      },
+      {
+        id: "lec4",
+        short: "لكشر 4",
+        title: "التوزيعات الاحتمالية",
+        subtitle: "Probability Distributions • 24 صفحة",
+        clips: [
+          {
+            id: "l4-1",
+            videoId: "zWDzNUTfk9s",
+            start: 2503,
+            end: 2957,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "تعريف المتغير العشوائي (المتقطع والمستمر)"
+          },
+          {
+            id: "l4-2",
+            videoId: "zWDzNUTfk9s",
+            start: 2957,
+            end: 4413,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "دالة الكتلة الاحتمالية PMF، شروطها، بناء جدولها، واحتمالات الفترات"
+          },
+          {
+            id: "l4-3",
+            videoId: "8X8D20NdSK4",
+            start: 0,
+            end: 1572,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "المتوسط (التوقع)، التباين، والانحراف المعياري للمتغير المتقطع"
+          },
+          {
+            id: "l4-4",
+            videoId: "8X8D20NdSK4",
+            start: 2199,
+            end: 3845,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "المتغير المستمر، PDF، P(X=c)=0، التكاملات، والدوال متعددة التعريف"
+          },
+          {
+            id: "l4-5",
+            videoId: "crwvc-eW8t8",
+            start: 2610,
+            end: 3169,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "المتوسط والتباين والانحراف المعياري للمتغير المستمر + مثال"
+          },
+          {
+            id: "l4-6",
+            videoId: "_PmGo-CS13c",
+            start: 372,
+            end: 2279,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "توزيع ذو الحدين (Binomial): الشروط، القانون، الأمثلة، np و npq"
+          },
+          {
+            id: "l4-7",
+            videoId: "UgfYBON3GhI",
+            start: 600,
+            end: 3176,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "التوزيع الطبيعي، المنحنى الجرسي، PDF، التحويل إلى Z، وجدول Z"
+          },
+          {
+            id: "l4-8",
+            videoId: "bH1OgUoi23w",
+            start: 914,
+            end: 3783,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "أمثلة محلولة على N(μ, σ²) وإيجاد القيمة الحرجة c"
+          },
+          {
+            id: "l4-9",
+            videoId: "bH1OgUoi23w",
+            start: 4002,
+            end: 4304,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "مثال إضافي لإيجاد الحد الحرج من جدول Z"
+          },
+          {
+            id: "l4-10",
+            videoId: "5H9JbSSytgs",
+            start: 0,
+            end: 875,
+            lang: "en",
+            channel: "Quant Quill",
+            title: "قراءة جدول Z بطريقة المساحة من الوسط (0 إلى z)",
+            note: "يشرح نفس طريقة الجدول المذكورة في مثال ص23 (مثل P(0 < Z < 1) = 0.3413)."
+          },
+          {
+            id: "l4-11",
+            videoId: "0qQEz74FfTI",
+            start: 0,
+            end: 582,
+            lang: "en",
+            channel: "jbstatistics",
+            title: "إيجاد القيمة الحرجة c عكسياً من جدول (0 إلى z) والفترة المتماثلة"
+          }
+        ]
+      },
+      {
+        id: "lec5",
+        short: "لكشر 5",
+        title: "التوزيع الاحتمالي المشترك",
+        subtitle: "Joint Probability Distribution • 21 صفحة",
+        clips: [
+          {
+            id: "l5-1",
+            videoId: "crwvc-eW8t8",
+            start: 3169,
+            end: 4159,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "التوزيع المشترك المتقطع p(x,y)، شروطه، وأمثلة الجداول"
+          },
+          {
+            id: "l5-2",
+            videoId: "mUwodELYYDo",
+            start: 530,
+            end: 910,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "مثال جدول مشترك متقطع مع شروط متباينات ومجاميع (مثل ص3–4)"
+          },
+          {
+            id: "l5-3",
+            videoId: "crwvc-eW8t8",
+            start: 4159,
+            end: 4451,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "الدوال الهامشية المتقطعة P(X) و P(Y)"
+          },
+          {
+            id: "l5-4",
+            videoId: "APvrmntE_hA",
+            start: 1972,
+            end: 3978,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "التوزيع المشترك المستمر f(x,y)، التكامل المزدوج، وحساب الاحتمالات"
+          },
+          {
+            id: "l5-5",
+            videoId: "APvrmntE_hA",
+            start: 3978,
+            end: 4255,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "الدوال الهامشية المستمرة f(x) و f(y)"
+          },
+          {
+            id: "l5-6",
+            videoId: "APvrmntE_hA",
+            start: 40,
+            end: 230,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "مفهوم الاستقلالية بين متغيرين عشوائيين"
+          },
+          {
+            id: "l5-7",
+            videoId: "APvrmntE_hA",
+            start: 290,
+            end: 794,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "مثال متقطع لحساب الهامشيات واختبار الاستقلالية"
+          },
+          {
+            id: "l5-8",
+            videoId: "mUwodELYYDo",
+            start: 4380,
+            end: 4550,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال مستقل)"
+          },
+          {
+            id: "l5-9",
+            videoId: "mUwodELYYDo",
+            start: 4734,
+            end: 4830,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال غير مستقل)"
+          },
+          {
+            id: "l5-10",
+            videoId: "mUwodELYYDo",
+            start: 5160,
+            end: 5332,
+            lang: "ar",
+            channel: "Dr. Taha Khalaf",
+            title: "اختبار الاستقلالية لمنطقة تكامل غير مستطيلة"
+          },
+          {
+            id: "l5-11",
+            videoId: "RfeZkQ4A9zY",
+            start: 142,
+            end: 1156,
+            lang: "en",
+            channel: "Afzalina Azmee",
+            title: "القانون العام لتوقع دالة من متغيرين E[h(X,Y)] (متقطع ومستمر)"
+          },
+          {
+            id: "l5-12",
+            videoId: "APvrmntE_hA",
+            start: 794,
+            end: 1368,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "التغاير Cov(X,Y) = E(XY) − E(X)E(Y) ومثال متقطع"
+          },
+          {
+            id: "l5-13",
+            videoId: "APvrmntE_hA",
+            start: 1368,
+            end: 1972,
+            lang: "ar",
+            channel: "Dr. Ahmed Hagag",
+            title: "معامل الارتباط ρ وخصائصه (−1 ≤ ρ ≤ 1) ومثال متقطع"
+          },
+          {
+            id: "l5-14",
+            videoId: "34dJoIJOamU",
+            start: 20,
+            end: 875,
+            lang: "en",
+            channel: "DK W",
+            title: "مثال مستمر كامل للتغاير Cov(X,Y) والارتباط ρ بتكامل مزدوج (ص15–18)"
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "cybermath_tube_state_v1";
+    const TOTAL_ALL_CLIPS = LECTURES.reduce((acc, l) => acc + l.clips.length, 0);
+
+    let state = loadState();
+    let player = null;
+    let ytReady = false;
+    let pendingLoad = null;
+    let monitorTimer = null;
+    let advancingLock = false;
+    let currentSpeed = 1;
+    let langFilter = "all";
+    let searchQuery = "";
+    let toastTimer = null;
+    let lastLoadedClipId = null;
+    let lastLoadTime = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            lectureId: parsed.lectureId || "lec1",
+            clipId: parsed.clipId || "l1-1",
+            completed: parsed.completed || {},
+            autoNext: parsed.autoNext !== false,
+            lockRange: parsed.lockRange !== false,
+            autoNextLecture: Boolean(parsed.autoNextLecture)
+          };
+        }
+      } catch (_) {}
+      return {
+        lectureId: "lec1",
+        clipId: "l1-1",
+        completed: {},
+        autoNext: true,
+        lockRange: true,
+        autoNextLecture: false
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function fmtTime(sec) {
+      sec = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function fmtDurationAr(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      if (h > 0) return `${h} س ${m} د`;
+      return `${m} د`;
+    }
+
+    function ytDirectUrl(clip) {
+      return `https://www.youtube.com/watch?v=${clip.videoId}&t=${clip.start}s`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+    }
+
+    function getLecture(id) {
+      return LECTURES.find((l) => l.id === id) || LECTURES[0];
+    }
+
+    function findClipLocation(clipId) {
+      for (let li = 0; li < LECTURES.length; li++) {
+        const ci = LECTURES[li].clips.findIndex((c) => c.id === clipId);
+        if (ci !== -1) return { lecIndex: li, clipIndex: ci, lecture: LECTURES[li], clip: LECTURES[li].clips[ci] };
+      }
+      return { lecIndex: 0, clipIndex: 0, lecture: LECTURES[0], clip: LECTURES[0].clips[0] };
+    }
+
+    function getVisibleEntries() {
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        const results = [];
+        for (const lec of LECTURES) {
+          for (const clip of lec.clips) {
+            if (langFilter !== "all" && clip.lang !== langFilter) continue;
+            const hay = `${clip.title} ${clip.channel} ${clip.note || ""} ${lec.title} ${lec.short}`.toLowerCase();
+            if (hay.includes(q)) results.push({ lecture: lec, clip });
+          }
+        }
+        return results;
+      }
+      const lec = getLecture(state.lectureId);
+      return lec.clips
+        .filter((c) => langFilter === "all" || c.lang === langFilter)
+        .map((clip) => ({ lecture: lec, clip }));
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("lectureTabs");
+      container.innerHTML = "";
+      for (const lec of LECTURES) {
+        const totalDur = lec.clips.reduce((s, c) => s + (c.end - c.start), 0);
+        const doneCount = lec.clips.filter((c) => state.completed[c.id]).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lecture-tab" + (lec.id === state.lectureId ? " active" : "");
+        btn.innerHTML = `
+          <div class="lecture-tab-top">
+            <span class="tab-badge">${lec.short}</span>
+            <span>${lec.title}</span>
+          </div>
+          <div class="lecture-tab-meta">${lec.clips.length} أجزاء • ${fmtDurationAr(totalDur)} • مكتمل ${doneCount}/${lec.clips.length}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.lectureId = lec.id;
+          const targetClip = lec.clips.find((c) => langFilter === "all" || c.lang === langFilter) || lec.clips[0];
+          searchQuery = "";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("searchClear").style.display = "none";
+          selectClip(targetClip.id, true);
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function renderSidebar() {
+      const lec = getLecture(state.lectureId);
+      const entries = getVisibleEntries();
+      const doneInLec = lec.clips.filter((c) => state.completed[c.id]).length;
+      const doneAll = LECTURES.reduce((acc, l) => acc + l.clips.filter((c) => state.completed[c.id]).length, 0);
+
+      document.getElementById("overallProgressText").textContent = `${doneAll} / ${TOTAL_ALL_CLIPS} جزء`;
+      document.getElementById("sidebarTitle").textContent = searchQuery.trim()
+        ? `نتائج البحث (${entries.length})`
+        : `${lec.short}: ${lec.title}`;
+      document.getElementById("sidebarStats").textContent = `${doneInLec} / ${lec.clips.length}`;
+      document.getElementById("lectureProgressFill").style.width = `${lec.clips.length ? (doneInLec / lec.clips.length) * 100 : 0}%`;
+
+      const banner = document.getElementById("searchBanner");
+      if (searchQuery.trim()) {
+        banner.classList.add("show");
+        banner.textContent = `بحث عبر كل الملازم الخمسة عن: «${searchQuery.trim()}»`;
+      } else {
+        banner.classList.remove("show");
+      }
+
+      const list = document.getElementById("playlistContainer");
+      list.innerHTML = "";
+
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="empty-state">لا توجد أجزاء مطابقة للبحث أو الفلتر الحالي.</div>`;
+        return;
+      }
+
+      entries.forEach(({ lecture, clip }, idx) => {
+        const isActive = clip.id === state.clipId;
+        const isDone = Boolean(state.completed[clip.id]);
+        const item = document.createElement("div");
+        item.className = "clip-item" + (isActive ? " active" : "") + (isDone ? " done" : "");
+        item.dataset.clipId = clip.id;
+
+        const dur = fmtTime(clip.end - clip.start);
+        const range = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
+        const langLabel = clip.lang === "ar" ? "عربي" : "أجنبي";
+
+        item.innerHTML = `
+          <div class="clip-index">${isDone ? "✓" : idx + 1}</div>
+          <div class="clip-body">
+            <div class="clip-item-title">${clip.title}</div>
+            <div class="clip-item-meta">
+              <span class="badge ${clip.lang === "ar" ? "badge-ar" : "badge-en"}" style="padding:0 7px;font-size:0.66rem;">${langLabel}</span>
+              ${searchQuery.trim() ? `<span style="color:#67e8f9;font-weight:700;">${lecture.short}</span>` : ""}
+              <span class="clip-item-time">${range}</span>
+              <span>(${dur})</span>
+            </div>
+          </div>
+          <button type="button" class="clip-check" title="${isDone ? "إلغاء الإكمال" : "تحديد كمكتمل"}">${isDone ? "✓" : ""}</button>
+        `;
+
+        item.addEventListener("click", (e) => {
+          if (e.target.closest(".clip-check")) {
+            e.stopPropagation();
+            toggleComplete(clip.id);
+            return;
+          }
+          state.lectureId = lecture.id;
+          selectClip(clip.id, true);
+        });
+
+        list.appendChild(item);
+      });
+
+      const activeEl = list.querySelector(".clip-item.active");
+      if (activeEl) {
+        activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function renderDetails() {
+      const { lecture, clip, clipIndex } = findClipLocation(state.clipId);
+      const isDone = Boolean(state.completed[clip.id]);
+
+      document.getElementById("clipTitle").textContent = clip.title;
+      document.getElementById("clipLectureBadge").textContent = `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
+
+      const langBadge = document.getElementById("clipLangBadge");
+      langBadge.className = "badge " + (clip.lang === "ar" ? "badge-ar" : "badge-en");
+      langBadge.textContent = clip.lang === "ar" ? "شرح عربي" : "شرح أجنبي";
+
+      document.getElementById("clipRangeBadge").textContent = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
+      document.getElementById("clipChannelBadge").textContent = clip.channel;
+
+      const noteEl = document.getElementById("clipNote");
+      if (clip.note) {
+        noteEl.textContent = clip.note;
+        noteEl.classList.add("show");
+      } else {
+        noteEl.classList.remove("show");
+      }
+
+      document.getElementById("segTotal").textContent = fmtTime(clip.end - clip.start);
+      document.getElementById("segElapsed").textContent = "00:00";
+      document.getElementById("segBarFill").style.width = "0%";
+
+      const ytUrl = ytDirectUrl(clip);
+      document.getElementById("openYtBtn").href = ytUrl;
+      document.getElementById("overlayYtLink").href = ytUrl;
+
+      const doneBtn = document.getElementById("doneBtn");
+      if (isDone) {
+        doneBtn.textContent = "مكتمل ✓";
+        doneBtn.classList.add("btn-success");
+      } else {
+        doneBtn.textContent = "تحديد كمكتمل";
+        doneBtn.classList.remove("btn-success");
+      }
+
+      const nextLoc = getNextClip(false);
+      document.getElementById("nextBtn").disabled = !nextLoc;
+      document.getElementById("prevBtn").disabled = !getPrevClip();
+    }
+
+    function getCurrentPlaylist() {
+      const entries = getVisibleEntries();
+      const idx = entries.findIndex((e) => e.clip.id === state.clipId);
+      if (idx !== -1) return { entries, idx };
+      const lec = getLecture(state.lectureId);
+      const fallback = lec.clips.map((clip) => ({ lecture: lec, clip }));
+      return { entries: fallback, idx: fallback.findIndex((e) => e.clip.id === state.clipId) };
+    }
+
+    function getNextClip(allowNextLecture = state.autoNextLecture) {
+      const { entries, idx } = getCurrentPlaylist();
+      if (idx !== -1 && idx + 1 < entries.length) {
+        return entries[idx + 1];
+      }
+      if (allowNextLecture && !searchQuery.trim()) {
+        const curLecIdx = LECTURES.findIndex((l) => l.id === state.lectureId);
+        if (curLecIdx !== -1 && curLecIdx + 1 < LECTURES.length) {
+          const nextLec = LECTURES[curLecIdx + 1];
+          const first = nextLec.clips.find((c) => langFilter === "all" || c.lang === langFilter) || nextLec.clips[0];
+          return { lecture: nextLec, clip: first };
+        }
+      }
+      return null;
+    }
+
+    function getPrevClip() {
+      const { entries, idx } = getCurrentPlaylist();
+      if (idx > 0) return entries[idx - 1];
+      return null;
+    }
+
+    function hideOverlay() {
+      document.getElementById("playerOverlay").classList.remove("show");
+    }
+
+    function showOverlay(title, desc) {
+      document.getElementById("overlayTitle").textContent = title;
+      document.getElementById("overlayDesc").textContent = desc;
+      document.getElementById("playerOverlay").classList.add("show");
+    }
+
+    function loadClipIntoPlayer(clip, autoplay = true) {
+      hideOverlay();
+      advancingLock = false;
+      lastLoadedClipId = clip.id;
+      lastLoadTime = Date.now();
+
+      if (!ytReady || !player || typeof player.loadVideoById !== "function") {
+        pendingLoad = { clip, autoplay };
+        return;
+      }
+
+      const payload = {
+        videoId: clip.videoId,
+        startSeconds: clip.start,
+        endSeconds: clip.end
+      };
+
+      if (autoplay) {
+        player.loadVideoById(payload);
+      } else {
+        player.cueVideoById(payload);
+      }
+
+      setTimeout(() => {
+        try {
+          if (player && typeof player.setPlaybackRate === "function") {
+            player.setPlaybackRate(currentSpeed);
+          }
+        } catch (_) {}
+      }, 600);
+    }
+
+    function selectClip(clipId, autoplay = true) {
+      const loc = findClipLocation(clipId);
+      state.lectureId = loc.lecture.id;
+      state.clipId = loc.clip.id;
+      saveState();
+      renderTabs();
+      renderDetails();
+      renderSidebar();
+      loadClipIntoPlayer(loc.clip, autoplay);
+    }
+
+    function toggleComplete(clipId) {
+      if (state.completed[clipId]) {
+        delete state.completed[clipId];
+      } else {
+        state.completed[clipId] = true;
+      }
+      saveState();
+      renderTabs();
+      renderDetails();
+      renderSidebar();
+    }
+
+    function handleSegmentFinished() {
+      if (advancingLock) return;
+      advancingLock = true;
+
+      const { clip } = findClipLocation(state.clipId);
+      if (!state.completed[clip.id]) {
+        state.completed[clip.id] = true;
+        saveState();
+        renderTabs();
+        renderSidebar();
+        renderDetails();
+      }
+
+      if (!state.autoNext) {
+        try { player.pauseVideo(); } catch (_) {}
+        showToast("انتهى هذا الجزء المطلوب وتم تحديده كمكتمل.");
+        advancingLock = false;
+        return;
+      }
+
+      const next = getNextClip(state.autoNextLecture);
+      if (next) {
+        const lecChanged = next.lecture.id !== state.lectureId;
+        showToast(lecChanged ? `خلصت اللكشر! جاري الانتقال إلى ${next.lecture.short}...` : `خلص هذا الجزء — جاري الانتقال للجزء التالي...`);
+        setTimeout(() => {
+          selectClip(next.clip.id, true);
+        }, 450);
+      } else {
+        try { player.pauseVideo(); } catch (_) {}
+        showToast("مبروك! خلصت جميع أجزاء هذا اللكشر.");
+        advancingLock = false;
+      }
+    }
+
+    function startMonitor() {
+      clearInterval(monitorTimer);
+      monitorTimer = setInterval(() => {
+        if (!player || !ytReady || typeof player.getCurrentTime !== "function") return;
+        const { clip } = findClipLocation(state.clipId);
+        if (lastLoadedClipId !== clip.id) return;
+
+        let cur = 0;
+        let pState = -1;
+        try {
+          cur = player.getCurrentTime();
+          pState = player.getPlayerState();
+        } catch (_) {
+          return;
+        }
+
+        const total = Math.max(1, clip.end - clip.start);
+        const rel = Math.max(0, Math.min(total, cur - clip.start));
+        document.getElementById("segElapsed").textContent = fmtTime(rel);
+        document.getElementById("segBarFill").style.width = `${(rel / total) * 100}%`;
+
+        // Enforce exact range boundaries while playing
+        if (pState === YT.PlayerState.PLAYING) {
+          if (cur >= clip.end - 0.35) {
+            handleSegmentFinished();
+          } else if (state.lockRange && cur < clip.start - 2.5) {
+            player.seekTo(clip.start, true);
+          }
+        }
+      }, 250);
+    }
+
+    // YouTube IFrame API bootstrap
+    window.onYouTubeIframeAPIReady = function () {
+      const { clip } = findClipLocation(state.clipId);
+      const playerConfig = {
+        videoId: clip.videoId,
+        playerVars: {
+          start: clip.start,
+          end: clip.end,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          iv_load_policy: 3,
+          autoplay: 0
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            lastLoadedClipId = clip.id;
+            startMonitor();
+            if (pendingLoad) {
+              const p = pendingLoad;
+              pendingLoad = null;
+              loadClipIntoPlayer(p.clip, p.autoplay);
+            }
+          },
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED) {
+              if (Date.now() - lastLoadTime > 1200) {
+                handleSegmentFinished();
+              }
+            } else if (ev.data === YT.PlayerState.PLAYING) {
+              hideOverlay();
+              advancingLock = false;
+              const active = findClipLocation(state.clipId).clip;
+              const cur = player.getCurrentTime();
+              if (state.lockRange && (cur < active.start - 2 || cur >= active.end - 0.3)) {
+                player.seekTo(active.start, true);
+              }
+            }
+          },
+          onError: (ev) => {
+            const code = ev.data;
+            if (code === 101 || code === 150) {
+              showOverlay(
+                "صاحب القناة مانع التضمين داخل المواقع",
+                "هذا الفيديو يشتغل مباشرةً على يوتيوب فقط. اضغط الزر بالأسفل لفتحه من الدقيقة المطلوبة، أو انتقل للجزء التالي."
+              );
+            } else if (code === 153) {
+              showOverlay(
+                "مطلوب التشغيل عبر start.bat (localhost)",
+                "يوتيوب يمنع تشغيل المشغّل المدمج من ملف file:// مباشرةً. شغّل start.bat من نفس المجلد، أو افتح الجزء مباشرةً على يوتيوب."
+              );
+            } else {
+              showOverlay(
+                "تعذّر تحميل هذا الفيديو مؤقتاً",
+                "تحقق من اتصال الإنترنت، أو افتح الجزء مباشرةً على يوتيوب من الزر بالأسفل."
+              );
+            }
+          }
+        }
+      };
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        playerConfig.playerVars.origin = window.location.origin;
+      }
+
+      player = new YT.Player("yt-player", playerConfig);
+    };
+
+    // UI Events
+    function bindEvents() {
+      document.getElementById("autoNextToggle").checked = state.autoNext;
+      document.getElementById("lockRangeToggle").checked = state.lockRange;
+      document.getElementById("autoNextLectureToggle").checked = state.autoNextLecture;
+
+      document.getElementById("autoNextToggle").addEventListener("change", (e) => {
+        state.autoNext = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("lockRangeToggle").addEventListener("change", (e) => {
+        state.lockRange = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("autoNextLectureToggle").addEventListener("change", (e) => {
+        state.autoNextLecture = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        const prev = getPrevClip();
+        if (prev) selectClip(prev.clip.id, true);
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        const next = getNextClip(false);
+        if (next) selectClip(next.clip.id, true);
+      });
+
+      document.getElementById("overlayNextBtn").addEventListener("click", () => {
+        const next = getNextClip(true);
+        if (next) selectClip(next.clip.id, true);
+      });
+
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        const { clip } = findClipLocation(state.clipId);
+        if (ytReady && player) {
+          advancingLock = false;
+          player.seekTo(clip.start, true);
+          player.playVideo();
+        }
+      });
+
+      document.getElementById("doneBtn").addEventListener("click", () => {
+        toggleComplete(state.clipId);
+      });
+
+      document.getElementById("segBarTrack").addEventListener("click", (e) => {
+        if (!ytReady || !player) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const { clip } = findClipLocation(state.clipId);
+        const target = clip.start + ratio * (clip.end - clip.start);
+        advancingLock = false;
+        player.seekTo(target, true);
+        player.playVideo();
+      });
+
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSpeed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (ytReady && player && typeof player.setPlaybackRate === "function") {
+            player.setPlaybackRate(currentSpeed);
+          }
+        });
+      });
+
+      document.querySelectorAll(".filter-pill[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          langFilter = btn.dataset.lang;
+          document.querySelectorAll(".filter-pill[data-lang]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSidebar();
+          renderDetails();
+        });
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        searchClear.style.display = searchQuery ? "block" : "none";
+        renderSidebar();
+        renderDetails();
+      });
+
+      searchClear.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        searchClear.style.display = "none";
+        renderSidebar();
+        renderDetails();
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        if (confirm("متأكد تريد تصفير علامات الإكمال لكل الملازم؟")) {
+          state.completed = {};
+          saveState();
+          renderTabs();
+          renderSidebar();
+          renderDetails();
+          showToast("تم تصفير التقدم.");
+        }
+      });
+
+      // Keyboard shortcuts (ignore while typing in search)
+      document.addEventListener("keydown", (e) => {
+        if (document.activeElement === searchInput) return;
+        if (e.key === "ArrowLeft") {
+          const next = getNextClip(false);
+          if (next) selectClip(next.clip.id, true);
+        } else if (e.key === "ArrowRight") {
+          const prev = getPrevClip();
+          if (prev) selectClip(prev.clip.id, true);
+        } else if (e.key.toLowerCase() === "r") {
+          const { clip } = findClipLocation(state.clipId);
+          if (ytReady && player) {
+            advancingLock = false;
+            player.seekTo(clip.start, true);
+            player.playVideo();
+          }
+        }
+      });
+    }
+
+    // Init
+    if (window.location.protocol === "file:") {
+      document.getElementById("fileWarning").style.display = "block";
+    }
+
+    bindEvents();
+    renderTabs();
+    renderDetails();
+    renderSidebar();
+
+    // Load official YouTube IFrame API
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  </script>
+</body>
+</html>
