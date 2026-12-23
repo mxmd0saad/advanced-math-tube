@@ -505,6 +505,28 @@
       color: #fde68a;
     }
 
+    .badge-pdf {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.42);
+      color: #e9d5ff;
+    }
+
+    .clip-item-section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #e9d5ff;
+      padding: 8px 6px 4px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-overlay.is-pdf-doc h3 {
+      color: #a5f3fc;
+    }
+
     .clip-note {
       background: rgba(6, 182, 212, 0.08);
       border-right: 3px solid var(--accent);
@@ -1355,6 +1377,39 @@
                 title: "P(A)=1/2, P(B)=1/3, P(A∩B)=1/4 — حساب المطاليب الخمسة",
                 body: "• <span class=\"math\">P(A|B) = (1/4) / (1/3) = 3/4</span><br>• <span class=\"math\">P(B|A) = (1/4) / (1/2) = 1/2</span><br>• <span class=\"math\">P(A ∪ B) = 1/2 + 1/3 − 1/4 = (6+4−3)/12 = 7/12</span><br>• من دي مورغان: <span class=\"math\">P(Aᶜ ∩ Bᶜ) = P((A∪B)ᶜ) = 1 − 7/12 = 5/12</span><br>• <span class=\"math\">P(Aᶜ | Bᶜ) = (5/12) / (1 − 1/3) = (5/12) / (2/3) = 15/24 = 5/8</span><br>• <span class=\"math\">P(Bᶜ | Aᶜ) = (5/12) / (1 − 1/2) = (5/12) / (1/2) = 5/6</span>",
                 answer: "3/4 | 1/2 | 7/12 | 5/8 | 5/6"
+              }
+            ]
+          },
+          {
+            id: "l1-extra",
+            type: "pdf-only",
+            sectionLabel: "أسئلة إضافية من الدكتور",
+            pdf: "lec1_extra.pdf",
+            start: 0,
+            end: 0,
+            lang: "ar",
+            channel: "أ.م.د. أحمد يونس",
+            pages: [1, 2, 3],
+            title: "أسئلة إضافية من الدكتور (Q1 – Q3) مع الحل النموذجي",
+            note: "ملف مستقل بصيغة ملزمة الجامعة (3 صفحات) يحتوي نص الأسئلة الثلاثة كاملة مع الحل النموذجي المفصل وجدول الملخص.",
+            guide: [
+              {
+                label: "Q1 — ص1",
+                title: "ثلاثة سويتشات شبكة مستقلة (احتمال فشل الواحد = 0.01)",
+                body: "المسار يتعطل إذا تعطل أي سويتش واحد. نحسب احتمال عمل الثلاثة معاً ثم نأخذ المتممة:<br>• <span class=\"math\">P(S₁)=P(S₂)=P(S₃)=1−0.01=0.99</span><br>• <span class=\"math\">P(path works)=(0.99)³=0.970299</span><br>• <span class=\"math\">P(path fails)=1−0.970299=0.029701</span>",
+                answer: "≈ 0.0297 (أو 2.97%)"
+              },
+              {
+                label: "Q2 — ص2",
+                title: "مركزي بيانات احتياطيين (A: 99% uptime، B: 97% uptime)",
+                body: "النظام لا يفشل إلا إذا فشل المركزان معاً:<br>• <span class=\"math\">P(A fails)=1−0.99=0.01</span>، <span class=\"math\">P(B fails)=1−0.97=0.03</span><br>• <span class=\"math\">P(both fail)=0.01×0.03=0.0003</span><br>• <span class=\"math\">P(available)=1−0.0003=0.9997</span>",
+                answer: "0.9997 (أو 99.97%)"
+              },
+              {
+                label: "Q3 — ص3",
+                title: "جدار حماية بـ 100 قاعدة (5% redundant، 10% shadowed، 2% كليهما)",
+                body: "المطلوب احتمال أن تكون القاعدة <strong>shadowed</strong> بشرط أنها <strong>redundant</strong>:<br>• <span class=\"math\">P(Sh | R) = P(Sh ∩ R) / P(R) = 0.02 / 0.05 = 0.4</span><br>(بالتحقق من العدد: قاعدتين من أصل 5 = <span class=\"math\">2/5 = 0.4</span>).",
+                answer: "0.4 (أو 40%)"
               }
             ]
           }
@@ -2293,6 +2348,7 @@
     }
 
     function ytDirectUrl(clip) {
+      if (clip.type === "pdf-only") return clip.pdf || "#";
       return `https://www.youtube.com/watch?v=${clip.videoId}&t=${clip.start}s`;
     }
 
@@ -2412,28 +2468,36 @@
       }
 
       entries.forEach(({ lecture, clip }, idx) => {
+        if (clip.sectionLabel) {
+          const secHead = document.createElement("div");
+          secHead.className = "clip-item-section-label";
+          secHead.textContent = clip.sectionLabel;
+          list.appendChild(secHead);
+        }
+
         const isActive = clip.id === state.clipId;
         const isDone = Boolean(state.completed[clip.id]);
+        const isPdfOnly = clip.type === "pdf-only";
         const item = document.createElement("div");
         item.className = "clip-item" + (isActive ? " active" : "") + (isDone ? " done" : "");
         item.dataset.clipId = clip.id;
 
         const dur = fmtTime(clip.end - clip.start);
         const range = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
-        const langLabel = clip.lang === "ar" ? "عربي" : "أجنبي";
+        const langLabel = isPdfOnly ? "ملف أسئلة" : (clip.lang === "ar" ? "عربي" : "أجنبي");
+        const langClass = isPdfOnly ? "badge-pdf" : (clip.lang === "ar" ? "badge-ar" : "badge-en");
         const pShort = formatPagesShort(clip.pages);
         const hasGuide = Array.isArray(clip.guide) && clip.guide.length > 0;
 
         item.innerHTML = `
-          <div class="clip-index">${isDone ? "✓" : idx + 1}</div>
+          <div class="clip-index">${isDone ? "✓" : (isPdfOnly ? "PDF" : idx + 1)}</div>
           <div class="clip-body">
             <div class="clip-item-title">${clip.title}</div>
             <div class="clip-item-meta">
-              <span class="badge ${clip.lang === "ar" ? "badge-ar" : "badge-en"}" style="padding:0 7px;font-size:0.66rem;">${langLabel}</span>
+              <span class="badge ${langClass}" style="padding:0 7px;font-size:0.66rem;">${langLabel}</span>
               ${pShort ? `<span class="clip-item-pages">${pShort}</span>` : ""}
-              ${hasGuide ? `<span class="clip-has-guide">+ شرح</span>` : ""}
-              <span class="clip-item-time">${range}</span>
-              <span>(${dur})</span>
+              ${hasGuide ? `<span class="clip-has-guide">+ حل</span>` : ""}
+              ${isPdfOnly ? "" : `<span class="clip-item-time">${range}</span><span>(${dur})</span>`}
             </div>
           </div>
           <button type="button" class="clip-check" title="${isDone ? "إلغاء الإكمال" : "تحديد كمكتمل"}">${isDone ? "✓" : ""}</button>
@@ -2487,15 +2551,23 @@
     function renderDetails() {
       const { lecture, clip, clipIndex } = findClipLocation(state.clipId);
       const isDone = Boolean(state.completed[clip.id]);
+      const isPdfOnly = clip.type === "pdf-only";
 
       document.getElementById("clipTitle").textContent = clip.title;
-      document.getElementById("clipLectureBadge").textContent = `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
+      document.getElementById("clipLectureBadge").textContent = isPdfOnly
+        ? `${lecture.short} • ${clip.sectionLabel || "أسئلة إضافية"}`
+        : `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
 
       const langBadge = document.getElementById("clipLangBadge");
-      langBadge.className = "badge " + (clip.lang === "ar" ? "badge-ar" : "badge-en");
-      langBadge.textContent = clip.lang === "ar" ? "شرح عربي" : "شرح أجنبي";
+      if (isPdfOnly) {
+        langBadge.className = "badge badge-pdf";
+        langBadge.textContent = "ملف PDF مع الحل النموذجي";
+      } else {
+        langBadge.className = "badge " + (clip.lang === "ar" ? "badge-ar" : "badge-en");
+        langBadge.textContent = clip.lang === "ar" ? "شرح عربي" : "شرح أجنبي";
+      }
 
-      document.getElementById("clipRangeBadge").textContent = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
+      document.getElementById("clipRangeBadge").textContent = isPdfOnly ? "ملف بدون فيديو" : `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
       document.getElementById("clipChannelBadge").textContent = clip.channel;
 
       const noteEl = document.getElementById("clipNote");
@@ -2510,7 +2582,7 @@
       const openPdfBtn = document.getElementById("openPdfBtn");
       const pagesBadge = document.getElementById("clipPagesBadge");
       const pageJumps = document.getElementById("pageJumps");
-      const lecPdf = lecture.pdf || "";
+      const lecPdf = clip.pdf || lecture.pdf || "";
       const uniqPages = Array.isArray(clip.pages) ? [...new Set(clip.pages)].sort((a, b) => a - b) : [];
 
       pageJumps.innerHTML = "";
@@ -2543,13 +2615,18 @@
       // Render extra explanations underneath
       renderGuide(clip);
 
-      document.getElementById("segTotal").textContent = fmtTime(clip.end - clip.start);
-      document.getElementById("segElapsed").textContent = "00:00";
-      document.getElementById("segBarFill").style.width = "0%";
+      document.getElementById("segTotal").textContent = isPdfOnly ? "—" : fmtTime(clip.end - clip.start);
+      document.getElementById("segElapsed").textContent = isPdfOnly ? "PDF" : "00:00";
+      document.getElementById("segBarFill").style.width = isPdfOnly ? "100%" : "0%";
 
       const ytUrl = ytDirectUrl(clip);
-      document.getElementById("openYtBtn").href = ytUrl;
-      document.getElementById("overlayYtLink").href = ytUrl;
+      const openYtBtn = document.getElementById("openYtBtn");
+      openYtBtn.href = ytUrl;
+      openYtBtn.textContent = isPdfOnly ? "افتح الملف ↗" : "يوتيوب ↗";
+      openYtBtn.title = isPdfOnly ? "فتح ملف الأسئلة الإضافية" : "فتح هذا الجزء على يوتيوب مباشرة";
+      const overlayLink = document.getElementById("overlayYtLink");
+      overlayLink.href = ytUrl;
+      overlayLink.textContent = isPdfOnly ? "فتح الملف بصفحة كاملة ↗" : "افتح على يوتيوب من الدقيقة المطلوبة ↗";
 
       const doneBtn = document.getElementById("doneBtn");
       if (isDone) {
@@ -2597,20 +2674,34 @@
     }
 
     function hideOverlay() {
-      document.getElementById("playerOverlay").classList.remove("show");
+      const ov = document.getElementById("playerOverlay");
+      ov.classList.remove("show", "is-pdf-doc");
     }
 
-    function showOverlay(title, desc) {
+    function showOverlay(title, desc, isPdfDoc = false) {
+      const ov = document.getElementById("playerOverlay");
       document.getElementById("overlayTitle").textContent = title;
       document.getElementById("overlayDesc").textContent = desc;
-      document.getElementById("playerOverlay").classList.add("show");
+      ov.classList.toggle("is-pdf-doc", isPdfDoc);
+      ov.classList.add("show");
     }
 
     function loadClipIntoPlayer(clip, autoplay = true) {
-      hideOverlay();
       advancingLock = false;
       lastLoadedClipId = clip.id;
       lastLoadTime = Date.now();
+
+      if (clip.type === "pdf-only") {
+        try { if (player && typeof player.pauseVideo === "function") player.pauseVideo(); } catch (_) {}
+        showOverlay(
+          clip.sectionLabel || "أسئلة إضافية من الدكتور",
+          "هذا القسم عبارة عن ملف PDF مكتوب بصيغة الملزمة مع الحل النموذجي الكامل (بدون فيديو) — انزل للأسفل حتى تقراه أو افتحه بصفحة كاملة.",
+          true
+        );
+        return;
+      }
+
+      hideOverlay();
 
       if (!ytReady || !player || typeof player.loadVideoById !== "function") {
         pendingLoad = { clip, autoplay };
@@ -2700,6 +2791,7 @@
       monitorTimer = setInterval(() => {
         if (!player || !ytReady || typeof player.getCurrentTime !== "function") return;
         const { clip } = findClipLocation(state.clipId);
+        if (clip.type === "pdf-only") return;
         if (lastLoadedClipId !== clip.id) return;
 
         let cur = 0;
@@ -2729,11 +2821,14 @@
     // YouTube IFrame API bootstrap
     window.onYouTubeIframeAPIReady = function () {
       const { clip } = findClipLocation(state.clipId);
+      const initVid = clip.type === "pdf-only" ? "GmJJ2iZz08c" : clip.videoId;
+      const initStart = clip.type === "pdf-only" ? 301 : clip.start;
+      const initEnd = clip.type === "pdf-only" ? 1467 : clip.end;
       const playerConfig = {
-        videoId: clip.videoId,
+        videoId: initVid,
         playerVars: {
-          start: clip.start,
-          end: clip.end,
+          start: initStart,
+          end: initEnd,
           rel: 0,
           modestbranding: 1,
           playsinline: 1,
@@ -2832,6 +2927,10 @@
 
       document.getElementById("replayBtn").addEventListener("click", () => {
         const { clip } = findClipLocation(state.clipId);
+        if (clip.type === "pdf-only") {
+          document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
         if (ytReady && player) {
           advancingLock = false;
           player.seekTo(clip.start, true);
@@ -2912,6 +3011,7 @@
     renderTabs();
     renderDetails();
     renderSidebar();
+    loadClipIntoPlayer(findClipLocation(state.clipId).clip, false);
 
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
