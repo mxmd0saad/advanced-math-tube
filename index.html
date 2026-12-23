@@ -920,7 +920,7 @@
     </div>
 
     <!-- Lecture Tabs -->
-    <nav id="lectureTabs" class="lecture-tabs" aria-label="اختيار اللكشر"></nav>
+    <nav id="lectureTabs" class="lecture-tabs" aria-label="Select lecture"></nav>
 
     <!-- Main Layout -->
     <main class="layout">
@@ -994,7 +994,7 @@
             </label>
             <label class="toggle">
               <input id="autoNextLectureToggle" type="checkbox" />
-              <span>الانتقال تلقائياً للّكشر التالي عند انتهاء القائمة</span>
+              <span>الانتقال تلقائياً للـ lecture التالي عند انتهاء القائمة</span>
             </label>
           </div>
         </article>
@@ -1033,7 +1033,7 @@
     const LECTURES = [
       {
         id: "lec1",
-        short: "لكشر 1",
+        short: "Lecture 1",
         title: "الاحتمالات والاحتمال الشرطي",
         subtitle: "Probability & Conditional Probability • 14 صفحة",
         clips: [
@@ -1116,7 +1116,7 @@
       },
       {
         id: "lec2",
-        short: "لكشر 2",
+        short: "Lecture 2",
         title: "طرق العد",
         subtitle: "Counting Techniques • 13 صفحة",
         clips: [
@@ -1261,7 +1261,7 @@
       },
       {
         id: "lec3",
-        short: "لكشر 3",
+        short: "Lecture 3",
         title: "النزعة المركزية والتشتت",
         subtitle: "Measures of Tendency & Dispersion • 17 صفحة",
         clips: [
@@ -1424,7 +1424,7 @@
       },
       {
         id: "lec4",
-        short: "لكشر 4",
+        short: "Lecture 4",
         title: "التوزيعات الاحتمالية",
         subtitle: "Probability Distributions • 24 صفحة",
         clips: [
@@ -1532,7 +1532,7 @@
       },
       {
         id: "lec5",
-        short: "لكشر 5",
+        short: "Lecture 5",
         title: "التوزيع الاحتمالي المشترك",
         subtitle: "Joint Probability Distribution • 21 صفحة",
         clips: [
@@ -2036,13 +2036,13 @@
       const next = getNextClip(state.autoNextLecture);
       if (next) {
         const lecChanged = next.lecture.id !== state.lectureId;
-        showToast(lecChanged ? `خلصت اللكشر! جاري الانتقال إلى ${next.lecture.short}...` : `خلص هذا الجزء — جاري الانتقال للجزء التالي...`);
+        showToast(lecChanged ? `خلصت الـ lecture! جاري الانتقال إلى ${next.lecture.short}...` : `خلص هذا الجزء — جاري الانتقال للجزء التالي...`);
         setTimeout(() => {
           selectClip(next.clip.id, true);
         }, 450);
       } else {
         try { player.pauseVideo(); } catch (_) {}
-        showToast("مبروك! خلصت جميع أجزاء هذا اللكشر.");
+        showToast("مبروك! خلصت جميع أجزاء هذا الـ lecture.");
         advancingLock = false;
       }
     }
