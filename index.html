@@ -1176,14 +1176,321 @@
       transform: translateY(0);
     }
 
+    /* Mobile segmented tabs (hidden on desktop) */
+    .mobile-tabs {
+      display: none;
+    }
+
+    .mobile-clip-heading {
+      display: none;
+    }
+
     @media (max-width: 1060px) {
-      .layout {
-        grid-template-columns: 1fr;
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
       }
 
-      .sidebar {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .player-column,
+      .sidebar,
+      .details-card,
+      .segment-progress-card,
+      .mobile-clip-heading,
+      .mobile-tabs,
+      .lecture-tabs,
+      .header {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      /* Mobile-first clean app layout: video + controls → compact title → 3-tab switcher */
+      .app {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px 10px 28px;
+        overflow-x: hidden;
+      }
+
+      .header {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .header-actions {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+      }
+
+      .overall-pill {
+        padding: 5px 10px;
+        font-size: 0.72rem;
+        gap: 6px;
+      }
+
+      .lecture-tabs {
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .lecture-tab {
+        padding: 7px 12px;
+        border-radius: 10px;
+        scroll-snap-align: start;
+      }
+
+      .lecture-tab-top {
+        font-size: 0.8rem;
+        gap: 6px;
+      }
+
+      .lecture-tab-meta {
+        font-size: 0.66rem;
+      }
+
+      .player-column {
+        gap: 10px;
+      }
+
+      .player-shell {
+        border-radius: 12px;
+      }
+
+      .player-overlay {
+        padding: 16px;
+        gap: 10px;
+      }
+
+      .player-overlay h3 {
+        font-size: 0.96rem;
+      }
+
+      .player-overlay p {
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .segment-progress-card {
+        padding: 10px 11px;
+        gap: 8px;
+        border-radius: 12px;
+      }
+
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .controls-row .btn-group:first-child {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .controls-row .btn-group:first-child .btn {
+        justify-content: center;
+        padding: 8px 4px;
+        font-size: 0.73rem;
+        white-space: nowrap;
+      }
+
+      .controls-row .btn-group:last-child {
+        justify-content: space-between;
+      }
+
+      .speed-group {
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .speed-btn {
+        flex: 1;
+        text-align: center;
+        padding: 5px 4px;
+      }
+
+      .mobile-clip-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .mobile-clip-heading-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--text);
+      }
+
+      .mobile-clip-heading-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      .mobile-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 5px;
+        position: sticky;
+        top: 6px;
+        z-index: 30;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .mobile-tab-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        border-radius: 9px;
+        padding: 8px 4px;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: all 0.16s ease;
+        white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .mobile-tab-btn.active {
+        background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(16, 185, 129, 0.16));
+        border-color: var(--border-strong);
+        color: #f8fafc;
+      }
+
+      .mobile-tab-count {
+        font-size: 0.66rem;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mobile-tab-btn.active .mobile-tab-count {
+        background: var(--accent);
+        color: #031318;
+        font-weight: 800;
+      }
+
+      /* Toggle visibility cleanly by active mobile tab */
+      .layout .sidebar,
+      .layout .details-card .details-desktop-top,
+      .layout .details-card .meta-badges,
+      .layout .details-card .clip-note,
+      .layout .details-card .toggles-row,
+      .layout .details-card .pdf-section,
+      .layout .details-card .guide-section {
+        display: none;
+      }
+
+      .layout[data-mobile-tab="clips"] .details-card {
+        display: none;
+      }
+
+      .layout[data-mobile-tab="clips"] .sidebar {
+        display: flex;
         position: static;
-        max-height: 520px;
+        max-height: none;
+        border-radius: 12px;
+      }
+
+      .layout[data-mobile-tab="clips"] .playlist-scroll {
+        overflow-y: visible;
+        padding: 8px;
+      }
+
+      .layout[data-mobile-tab="pdf"] .details-card {
+        display: flex;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        gap: 10px;
+      }
+
+      .layout[data-mobile-tab="pdf"] .details-card .pdf-section {
+        display: block;
+        margin-top: 0;
+      }
+
+      .layout[data-mobile-tab="guide"] .details-card {
+        display: flex;
+        padding: 12px;
+        gap: 10px;
+        border-radius: 12px;
+      }
+
+      .layout[data-mobile-tab="guide"] .details-card .details-desktop-top,
+      .layout[data-mobile-tab="guide"] .details-card .meta-badges,
+      .layout[data-mobile-tab="guide"] .details-card .toggles-row {
+        display: flex;
+      }
+
+      .layout[data-mobile-tab="guide"] .details-card .clip-note.show {
+        display: block;
+      }
+
+      .layout[data-mobile-tab="guide"] .details-card .guide-section.show {
+        display: block;
+      }
+
+      .sidebar-header {
+        padding: 11px 12px;
+        gap: 8px;
+      }
+
+      .clip-item {
+        padding: 10px 9px;
+      }
+
+      .clip-item-title {
+        font-size: 0.83rem;
+      }
+
+      .toggles-row {
+        flex-direction: column;
+        gap: 10px;
       }
     }
 
@@ -1195,20 +1502,37 @@
         max-width: 1100px;
         width: 1100px;
       }
+      .pdf-section-head {
+        padding: 9px 10px;
+      }
+      .pdf-toolbar {
+        padding: 7px 10px;
+        justify-content: center;
+      }
+      .guide-list {
+        padding: 10px;
+      }
+      .guide-card {
+        padding: 10px 11px;
+      }
     }
 
-    @media (max-width: 640px) {
-      .app {
-        padding: 12px 12px 28px;
-      }
-
-      .header-actions {
-        max-width: 100%;
-        width: 100%;
-      }
-
+    @media (max-width: 480px) {
       .clip-title {
-        font-size: 1.02rem;
+        font-size: 1rem;
+      }
+      .mobile-tab-btn {
+        font-size: 0.75rem;
+        padding: 8px 4px;
+        gap: 4px;
+      }
+      .controls-row .btn-group:first-child .btn {
+        font-size: 0.68rem;
+        padding: 7px 2px;
+      }
+      .pdf-page-img.zoomed {
+        max-width: 900px;
+        width: 900px;
       }
     }
   </style>
@@ -1240,7 +1564,7 @@
     <nav id="lectureTabs" class="lecture-tabs" aria-label="اختيار اللكشر"></nav>
 
     <!-- Main Layout -->
-    <main class="layout">
+    <main id="mainLayout" class="layout" data-mobile-tab="clips">
       <!-- Player Column -->
       <section class="player-column">
         <div class="player-shell">
@@ -1285,9 +1609,30 @@
           </div>
         </div>
 
+        <!-- Compact Mobile Clip Heading + 3-Tab Switcher -->
+        <div class="mobile-clip-heading">
+          <div id="mobileClipTitle" class="mobile-clip-heading-title">—</div>
+          <div id="mobileClipMeta" class="mobile-clip-heading-meta"></div>
+        </div>
+
+        <div class="mobile-tabs" role="tablist" aria-label="أقسام العرض">
+          <button id="mTabClips" class="mobile-tab-btn active" data-mtab="clips" type="button" role="tab">
+            <span>المقاطع</span>
+            <span id="mTabClipsCount" class="mobile-tab-count">0</span>
+          </button>
+          <button id="mTabPdf" class="mobile-tab-btn" data-mtab="pdf" type="button" role="tab">
+            <span>الملزمة</span>
+            <span id="mTabPdfCount" class="mobile-tab-count">—</span>
+          </button>
+          <button id="mTabGuide" class="mobile-tab-btn" data-mtab="guide" type="button" role="tab">
+            <span>الشرح</span>
+            <span id="mTabGuideCount" class="mobile-tab-count">0</span>
+          </button>
+        </div>
+
         <!-- Details Card -->
         <article class="details-card">
-          <div class="details-top">
+          <div class="details-top details-desktop-top">
             <h1 id="clipTitle" class="clip-title">—</h1>
           </div>
 
@@ -2894,9 +3239,9 @@
       const doneInLec = lec.clips.filter((c) => state.completed[c.id]).length;
       const doneAll = LECTURES.reduce((acc, l) => acc + l.clips.filter((c) => state.completed[c.id]).length, 0);
 
-      document.getElementById("overallProgressText").textContent = `${doneAll} / ${TOTAL_ALL_CLIPS} جزء`;
+      document.getElementById("overallProgressText").innerHTML = `<span dir="ltr" style="display:inline-block;">${doneAll} / ${TOTAL_ALL_CLIPS}</span> جزء`;
       document.getElementById("sidebarTitle").textContent = (lec.id === "rubric" || lec.id === "mid-b") ? lec.title : `${lec.short}: ${lec.title}`;
-      document.getElementById("sidebarStats").textContent = `${doneInLec} / ${lec.clips.length}`;
+      document.getElementById("sidebarStats").innerHTML = `<span dir="ltr" style="display:inline-block;">${doneInLec} / ${lec.clips.length}</span>`;
       document.getElementById("lectureProgressFill").style.width = `${lec.clips.length ? (doneInLec / lec.clips.length) * 100 : 0}%`;
 
       const list = document.getElementById("playlistContainer");
@@ -2988,13 +3333,36 @@
       `).join("");
     }
 
+    let mobileTab = "clips";
+
+    function setMobileTab(tab) {
+      mobileTab = tab;
+      const layout = document.getElementById("mainLayout");
+      if (layout) layout.dataset.mobileTab = tab;
+      document.querySelectorAll(".mobile-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mtab === tab);
+      });
+    }
+
     function renderDetails() {
       const { lecture, clip, clipIndex } = findClipLocation(state.clipId);
       const isDone = Boolean(state.completed[clip.id]);
       const isPdfOnly = clip.type === "pdf-only";
 
       document.getElementById("clipTitle").textContent = clip.title;
-      document.getElementById("clipLectureBadge").textContent = lecBadgeText(lecture, clip, clipIndex);
+      document.getElementById("mobileClipTitle").textContent = clip.title;
+      const lecTxt = lecBadgeText(lecture, clip, clipIndex);
+      document.getElementById("clipLectureBadge").textContent = lecTxt;
+
+      const mMeta = document.getElementById("mobileClipMeta");
+      const mRange = isPdfOnly ? "صور داخل الموقع" : `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
+      mMeta.innerHTML = `<span class="badge badge-cyan" style="padding:1px 8px;font-size:0.68rem;">${lecTxt}</span><span dir="ltr">${mRange}</span><span>• ${clip.channel}</span>`;
+
+      document.getElementById("mTabClipsCount").textContent = `${lecture.clips.length}`;
+      const uniqPagesForTab = Array.isArray(clip.pages) ? [...new Set(clip.pages)].sort((a, b) => a - b) : [];
+      document.getElementById("mTabPdfCount").textContent = uniqPagesForTab.length ? formatPagesShort(uniqPagesForTab) : "الكل";
+      const guideCount = Array.isArray(clip.guide) ? clip.guide.length : 0;
+      document.getElementById("mTabGuideCount").textContent = guideCount > 0 ? `${guideCount}` : "•";
 
       const langBadge = document.getElementById("clipLangBadge");
       if (isPdfOnly) {
@@ -3187,6 +3555,9 @@
       renderTabs();
       renderDetails();
       renderSidebar();
+      if (loc.clip.type === "pdf-only") {
+        setMobileTab("pdf");
+      }
       loadClipIntoPlayer(loc.clip, autoplay);
     }
 
@@ -3378,6 +3749,7 @@
       document.getElementById("replayBtn").addEventListener("click", () => {
         const { clip } = findClipLocation(state.clipId);
         if (clip.type === "pdf-only") {
+          if (window.innerWidth <= 1060) setMobileTab("pdf");
           document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
@@ -3457,6 +3829,7 @@
         const { clip } = findClipLocation(state.clipId);
         if (clip.type === "pdf-only") {
           e.preventDefault();
+          if (window.innerWidth <= 1060) setMobileTab("pdf");
           document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
@@ -3465,8 +3838,16 @@
         const { clip } = findClipLocation(state.clipId);
         if (clip.type === "pdf-only") {
           e.preventDefault();
+          if (window.innerWidth <= 1060) setMobileTab("pdf");
           document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
         }
+      });
+
+      document.querySelectorAll(".mobile-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setMobileTab(btn.dataset.mtab);
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
       });
 
       document.getElementById("pdfPrevPageBtn").addEventListener("click", () => {
@@ -3523,7 +3904,9 @@
     renderTabs();
     renderDetails();
     renderSidebar();
-    loadClipIntoPlayer(findClipLocation(state.clipId).clip, false);
+    const initClip = findClipLocation(state.clipId).clip;
+    if (initClip.type === "pdf-only") setMobileTab("pdf");
+    loadClipIntoPlayer(initClip, false);
 
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
