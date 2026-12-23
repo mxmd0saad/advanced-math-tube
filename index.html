@@ -697,7 +697,7 @@
       font-family: inherit;
       font-size: 0.94rem;
       font-weight: 800;
-      text-decoration: none;
+      cursor: pointer;
       transition: all 0.18s ease;
     }
 
@@ -706,6 +706,76 @@
       border-color: var(--accent);
       color: #fff;
       transform: translateY(-1px);
+    }
+
+    /* Full Lecture In-Site Image Gallery Modal */
+    .lecture-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.96);
+      display: none;
+      flex-direction: column;
+      z-index: 210;
+    }
+
+    .lecture-modal.show {
+      display: flex;
+    }
+
+    .lecture-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .lecture-modal-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #e0f2fe;
+    }
+
+    .lecture-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-card-hover) transparent;
+    }
+
+    .lecture-modal-page {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lecture-modal-page-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+
+    .lecture-modal-page img {
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      display: block;
     }
 
     /* Image Lightbox */
@@ -1268,7 +1338,7 @@
             </div>
             <div id="pdfFrameWrap" class="pdf-frame-wrap">
               <img id="pdfPageImg" class="pdf-page-img" alt="صفحة الملزمة" />
-              <a id="openPdfBtn" class="open-full-pdf-btn" href="#" target="_blank" rel="noopener noreferrer">افتح الملزمة</a>
+              <button id="openPdfBtn" class="open-full-pdf-btn" type="button">افتح الملزمة كاملة (صور داخل الموقع)</button>
             </div>
           </div>
 
@@ -1319,6 +1389,14 @@
     <div class="img-lightbox-scroll">
       <img id="lbImg" alt="عرض صفحة الملزمة" />
     </div>
+  </div>
+
+  <div id="lectureModal" class="lecture-modal" role="dialog" aria-modal="true" aria-label="عرض الملزمة كاملة داخل الموقع">
+    <div class="lecture-modal-head">
+      <div id="lectureModalTitle" class="lecture-modal-title">الملزمة كاملة</div>
+      <button id="lectureModalCloseBtn" class="btn btn-primary btn-sm" type="button">إغلاق ×</button>
+    </div>
+    <div id="lectureModalBody" class="lecture-modal-body"></div>
   </div>
 
   <script>
@@ -2611,8 +2689,47 @@
       return `ص ${ranges.join("، ")}`;
     }
 
+    function openFullLectureModal(lecPdf, startPage = 1) {
+      if (!lecPdf) return;
+      const total = PDF_PAGE_COUNTS[lecPdf] || 1;
+      const modal = document.getElementById("lectureModal");
+      const title = document.getElementById("lectureModalTitle");
+      const body = document.getElementById("lectureModalBody");
+      const { lecture } = findClipLocation(state.clipId);
+      title.textContent = `${lecture.title} — (${total} ${total === 1 ? "صفحة" : "صفحات"})`;
+
+      body.innerHTML = "";
+      for (let i = 1; i <= total; i++) {
+        const wrap = document.createElement("div");
+        wrap.className = "lecture-modal-page";
+        wrap.id = `modal-page-${i}`;
+        const num = document.createElement("div");
+        num.className = "lecture-modal-page-num";
+        num.textContent = `صفحة ${i} من ${total}`;
+        const im = document.createElement("img");
+        im.loading = i <= startPage + 1 && i >= startPage - 1 ? "eager" : "lazy";
+        im.src = pageImgPath(lecPdf, i);
+        im.alt = `صفحة ${i}`;
+        wrap.appendChild(num);
+        wrap.appendChild(im);
+        body.appendChild(wrap);
+      }
+
+      modal.classList.add("show");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => {
+        const target = document.getElementById(`modal-page-${startPage}`);
+        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      }, 60);
+    }
+
+    function closeFullLectureModal() {
+      document.getElementById("lectureModal").classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
     function ytDirectUrl(clip) {
-      if (clip.type === "pdf-only") return clip.pdf || "#";
+      if (clip.type === "pdf-only") return "#";
       return `https://www.youtube.com/watch?v=${clip.videoId}&t=${clip.start}s`;
     }
 
@@ -2719,8 +2836,8 @@
       if (targetPage + 1 <= pdfTotalPages) preloadImg(pageImgPath(lecPdf, targetPage + 1));
       if (targetPage - 1 >= 1) preloadImg(pageImgPath(lecPdf, targetPage - 1));
 
-      openPdfBtn.href = lecPdf;
       openPdfBtn.style.display = "flex";
+      openPdfBtn.textContent = pdfTotalPages === 1 ? "عرض الصفحة بحجم كبير داخل الموقع" : "افتح الملزمة كاملة (صور داخل الموقع)";
       toolbar.style.display = "flex";
 
       const label = `صفحة ${targetPage} / ${pdfTotalPages}`;
@@ -2746,7 +2863,7 @@
         const doneCount = lec.clips.filter((c) => state.completed[c.id]).length;
         let metaText = "";
         if (videoCount === 0 && pdfOnlyCount > 0) {
-          metaText = `ملف PDF • شرح كامل • مكتمل ${doneCount}/${lec.clips.length}`;
+          metaText = `صور داخل الموقع • شرح كامل • مكتمل ${doneCount}/${lec.clips.length}`;
         } else if (pdfOnlyCount > 0) {
           metaText = `${videoCount} أجزاء + أسئلة • ${fmtDurationAr(totalDur)} • مكتمل ${doneCount}/${lec.clips.length}`;
         } else {
@@ -2807,13 +2924,13 @@
 
         const dur = fmtTime(clip.end - clip.start);
         const range = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
-        const langLabel = isPdfOnly ? "ملف أسئلة" : (clip.lang === "ar" ? "عربي" : "أجنبي");
+        const langLabel = isPdfOnly ? "أسئلة + حل" : (clip.lang === "ar" ? "عربي" : "أجنبي");
         const langClass = isPdfOnly ? "badge-pdf" : (clip.lang === "ar" ? "badge-ar" : "badge-en");
         const pShort = formatPagesShort(clip.pages);
         const hasGuide = Array.isArray(clip.guide) && clip.guide.length > 0;
 
         item.innerHTML = `
-          <div class="clip-index">${isDone ? "✓" : (isPdfOnly ? "PDF" : idx + 1)}</div>
+          <div class="clip-index">${isDone ? "✓" : (isPdfOnly ? "ص" : idx + 1)}</div>
           <div class="clip-body">
             <div class="clip-item-title">${clip.title}</div>
             <div class="clip-item-meta">
@@ -2882,7 +2999,7 @@
       const langBadge = document.getElementById("clipLangBadge");
       if (isPdfOnly) {
         langBadge.className = "badge badge-pdf";
-        langBadge.textContent = "ملف PDF مع الحل النموذجي";
+        langBadge.textContent = "صور داخل الموقع + الحل النموذجي";
       } else {
         langBadge.className = "badge " + (clip.lang === "ar" ? "badge-ar" : "badge-en");
         langBadge.textContent = clip.lang === "ar" ? "شرح عربي" : "شرح أجنبي";
@@ -2942,12 +3059,24 @@
 
       const ytUrl = ytDirectUrl(clip);
       const openYtBtn = document.getElementById("openYtBtn");
-      openYtBtn.href = ytUrl;
-      openYtBtn.textContent = isPdfOnly ? "افتح الملف ↗" : "يوتيوب ↗";
-      openYtBtn.title = isPdfOnly ? "فتح ملف الأسئلة الإضافية" : "فتح هذا الجزء على يوتيوب مباشرة";
       const overlayLink = document.getElementById("overlayYtLink");
-      overlayLink.href = ytUrl;
-      overlayLink.textContent = isPdfOnly ? "فتح الملف بصفحة كاملة ↗" : "افتح على يوتيوب من الدقيقة المطلوبة ↗";
+      if (isPdfOnly) {
+        openYtBtn.href = "#pdfFrameWrap";
+        openYtBtn.removeAttribute("target");
+        openYtBtn.textContent = "عرض الصفحات ↓";
+        openYtBtn.title = "عرض صور الصفحات داخل الموقع";
+        overlayLink.href = "#pdfFrameWrap";
+        overlayLink.removeAttribute("target");
+        overlayLink.textContent = "عرض الصفحات بالأسفل ↓";
+      } else {
+        openYtBtn.href = ytUrl;
+        openYtBtn.setAttribute("target", "_blank");
+        openYtBtn.textContent = "يوتيوب ↗";
+        openYtBtn.title = "فتح هذا الجزء على يوتيوب مباشرة";
+        overlayLink.href = ytUrl;
+        overlayLink.setAttribute("target", "_blank");
+        overlayLink.textContent = "افتح على يوتيوب من الدقيقة المطلوبة ↗";
+      }
 
       const doneBtn = document.getElementById("doneBtn");
       if (isDone) {
@@ -3016,7 +3145,7 @@
         try { if (player && typeof player.pauseVideo === "function") player.pauseVideo(); } catch (_) {}
         showOverlay(
           clip.sectionLabel || "أسئلة إضافية من الدكتور",
-          "هذا القسم عبارة عن ملف PDF مكتوب بصيغة الملزمة مع الحل النموذجي الكامل (بدون فيديو) — انزل للأسفل حتى تقراه أو افتحه بصفحة كاملة.",
+          "هذا القسم معروض كصور واضحة داخل الموقع مع الحل النموذجي الكامل (بدون فيديو) — انزل للأسفل حتى تقراه بدون ما تخرج من الموقع.",
           true
         );
         return;
@@ -3316,6 +3445,30 @@
       };
       const closeLightbox = () => lightbox.classList.remove("show");
 
+      document.getElementById("openPdfBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl) openFullLectureModal(pdfCurrentUrl, pdfCurrentPage);
+      });
+      document.getElementById("lectureModalCloseBtn").addEventListener("click", closeFullLectureModal);
+      document.getElementById("lectureModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeFullLectureModal();
+      });
+
+      document.getElementById("openYtBtn").addEventListener("click", (e) => {
+        const { clip } = findClipLocation(state.clipId);
+        if (clip.type === "pdf-only") {
+          e.preventDefault();
+          document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      document.getElementById("overlayYtLink").addEventListener("click", (e) => {
+        const { clip } = findClipLocation(state.clipId);
+        if (clip.type === "pdf-only") {
+          e.preventDefault();
+          document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
       document.getElementById("pdfPrevPageBtn").addEventListener("click", () => {
         if (pdfCurrentUrl && pdfCurrentPage > 1) setPdfPage(pdfCurrentUrl, pdfCurrentPage - 1, true);
       });
@@ -3342,6 +3495,7 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           document.getElementById("imgLightbox").classList.remove("show");
+          closeFullLectureModal();
           return;
         }
         if (e.key === "ArrowLeft") {
