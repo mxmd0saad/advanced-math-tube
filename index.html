@@ -2268,6 +2268,65 @@
             ]
           }
         ]
+      },
+      {
+        id: "rubric",
+        short: "الروبرك",
+        title: "سؤال الروبرك",
+        subtitle: "حل مسألة كلمات المرور • طرق العد وحساب الزمن",
+        pdf: "rubric.pdf",
+        clips: [
+          {
+            id: "rubric-1",
+            type: "pdf-only",
+            sectionLabel: "سؤال الروبرك",
+            pdf: "rubric.pdf",
+            start: 0,
+            end: 0,
+            lang: "ar",
+            channel: "Taqy aqeel",
+            pages: [1],
+            title: "سؤال الروبرك: حل مسألة كلمات المرور (طرق العد + زمن Brute Force)",
+            note: "اضغط على «سؤال الروبرك» واقرأ الملف بالأسفل ووياه الشرح الكامل خطوة بخطوة لكلتا صيغتي السؤال (على الأقل، وواحد فقط والبقية).",
+            guide: [
+              {
+                label: "1 — فهم المعطيات",
+                title: "شنو الشروط اللي منطينا إياها السؤال؟",
+                body: "• طول كلمة المرور = <strong>8 خانات</strong>.<br>• الرموز المتاحة = <strong>26 حرف كبير</strong> (<span class=\"math\">A–Z</span>) + <strong>10 أرقام</strong> (<span class=\"math\">0–9</span>) = <strong>36 رمز</strong>.<br>• <strong>القيد الوحيد:</strong> ممنوع تبدأ كلمة المرور بـ <span class=\"math\">J</span> أو <span class=\"math\">K</span> (يعني بالخانة الأولى فقط نحذف حرفين).<br>• <strong>التكرار مسموح</strong> (يعني كل خانة مستقلة عن اللي قبلها).<br>• سرعة التخمين (<span class=\"math\">Brute Force</span>) = <span class=\"math\">1,000,000</span> محاولة بالثانية."
+              },
+              {
+                label: "2 — فضاء العينة |S|",
+                title: "شلون نحسب كل كلمات المرور الممكنة؟",
+                body: "• <strong>الخانة الأولى:</strong> <span class=\"math\">36 − 2 = 34</span> احتمال (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> ممنوعين بالبداية).<br>• <strong>الخانات من 2 إلى 8 (7 خانات):</strong> كل وحدة تاخذ أي رمز من الـ <span class=\"math\">36</span> (لأن الحظر بالبداية فقط والتكرار مسموح).<br>• بمبدأ الضرب: <span class=\"math\">|S| = 34 × 36⁷</span>.",
+                answer: "|S| = 2,664,381,579,264"
+              },
+              {
+                label: "3 — الصيغة الأولى: على الأقل",
+                title: "حرف واحد ورقم واحد «على الأقل» (Complement Rule)",
+                body: "إذا عدّيت كل الحالات (1 حرف، 2 حرف، ...، 7 حرف) راح يطول الحل. الأسهل نستخدم <strong>قانون المتممة</strong>: نأخذ <strong>الكل |S|</strong> ونطرح منه <strong>الحالتين المرفوضتين</strong>:<br>• <strong>A (حروف فقط — ولا رقم):</strong> الخانة الأولى <span class=\"math\">24</span> (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> ممنوعين من الـ26 حرف)، وباقي 7 خانات تاخذ <span class=\"math\">26</span> ⇒ <span class=\"math\">A = 24 × 26⁷ = 192,763,444,224</span>.<br>• <strong>B (أرقام فقط — ولا حرف):</strong> الخانة الأولى تاخذ كل الـ <span class=\"math\">10</span> أرقام (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> حروف مو أرقام، ما تأثر على الأرقام!) ⇒ <span class=\"math\">B = 10⁸ = 100,000,000</span>.<br>• نطرح: <span class=\"math\">N = |S| − A − B</span>.",
+                answer: "N = 2,471,518,135,040 كلمة مرور صالحة"
+              },
+              {
+                label: "4 — حساب الزمن (Brute Force)",
+                title: "شكد أقصى وقت يحتاج المخترق لتجربة كل الاحتمالات؟",
+                body: "• الزمن بالثواني = عدد الاحتمالات ÷ سرعة المحاولات بالثانية:<br><span class=\"math\">T = 2,471,518,135,040 / 1,000,000 = 2,471,518.13504 sec</span><br>• نحول للأيام نقسم على عدد ثواني اليوم (<span class=\"math\">24 × 60 × 60 = 86,400</span>):<br><span class=\"math\">T(days) = 2,471,518.13504 / 86,400 ≈ 28.6055</span>.",
+                answer: "≈ 28.61 days (الزمن الأقصى بدون تكرار المحاولات)"
+              },
+              {
+                label: "5 — الصيغة الثانية (تنبيه امتحاني!)",
+                warn: true,
+                title: "إذا قال: «واحد فقط والبقية من النوع الآخر»",
+                body: "هنا ما نطرح من الكل — نحسب <strong>حالتين منفصلتين</strong> ونجمعهن (وننتبه لأن الخانة الأولى إلهة قيد على <span class=\"math\">J</span> و <span class=\"math\">K</span>):<br><strong>أ) رقم واحد فقط و7 حروف (<span class=\"math\">N₁</span>):</strong><br>• الرقم الوحيد بالخانة <strong>الأولى</strong>: الخانة الأولى <span class=\"math\">10</span> (ماكو حظر على الأرقام) وباقي 7 خانات حروف <span class=\"math\">26⁷</span> ⇒ <span class=\"math\">10 × 26⁷</span>.<br>• الرقم الوحيد بوحدة من الخانات <strong>السبع الباقية</strong>: عدنا <span class=\"math\">7</span> أماكن إله، الخانة الأولى لازم حرف بدون <span class=\"math\">J,K</span> (<span class=\"math\">24</span>)، الرقم (<span class=\"math\">10</span>)، وباقي 6 خانات حروف (<span class=\"math\">26⁶</span>) ⇒ <span class=\"math\">7 × 24 × 10 × 26⁶</span>.<br>⇒ <span class=\"math\">N₁ = 599,296,605,440</span>.<br><br><strong>ب) حرف واحد فقط و7 أرقام (<span class=\"math\">N₂</span>):</strong><br>• الحرف الوحيد بالخانة <strong>الأولى</strong>: ياخذ <span class=\"math\">24</span> حرف (بدون <span class=\"math\">J,K</span>) وباقي 7 خانات أرقام <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">24 × 10⁷</span>.<br>• الحرف الوحيد بوحدة من الخانات <strong>السبع الباقية</strong>: عدنا <span class=\"math\">7</span> أماكن إله، وياخذ أي حرف من الـ<span class=\"math\">26</span> (لأن مو بالبداية!) وباقي 7 خانات أرقام <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">7 × 26 × 10⁷</span>.<br>⇒ <span class=\"math\">N₂ = 2,060,000,000</span>.<br><br>• المجموع: <span class=\"math\">N = N₁ + N₂ = 601,356,605,440</span><br>• الزمن: <span class=\"math\">601,356.60544 / 86,400 ≈ 6.9601 days</span>.",
+                answer: "N = 601,356,605,440  |  T ≈ 6.96 days"
+              },
+              {
+                label: "خلاصة الفرق بالامتحان",
+                title: "شلون ما تغلط بين الصيغتين؟",
+                body: "• إذا شفت عبارة <strong>«حرف ورقم على الأقل» (at least)</strong> ← استخدم <strong>الطرح من الكل (المتممة)</strong>: <span class=\"math\">|S| − حروف فقط − أرقام فقط</span>.<br>• إذا شفت عبارة <strong>«واحد فقط والبقية من النوع الآخر»</strong> ← افصل مكان الرمز الوحيد (<strong>بالأولى</strong> أو <strong>بغير الأولى</strong>) لكل نوع ثم اجمع."
+              }
+            ]
+          }
+        ]
       }
     ];
 
@@ -2399,6 +2458,12 @@
       return { lecIndex: 0, clipIndex: 0, lecture: LECTURES[0], clip: LECTURES[0].clips[0] };
     }
 
+    function lecBadgeText(lecture, clip, clipIndex) {
+      if (lecture.id === "rubric") return "سؤال الروبرك";
+      if (clip.type === "pdf-only") return `${lecture.short} • ${clip.sectionLabel || "أسئلة إضافية"}`;
+      return `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
+    }
+
     function getVisibleEntries() {
       const lec = getLecture(state.lectureId);
       return lec.clips
@@ -2454,8 +2519,18 @@
       const container = document.getElementById("lectureTabs");
       container.innerHTML = "";
       for (const lec of LECTURES) {
-        const totalDur = lec.clips.reduce((s, c) => s + (c.end - c.start), 0);
+        const videoCount = lec.clips.filter((c) => c.type !== "pdf-only").length;
+        const pdfOnlyCount = lec.clips.filter((c) => c.type === "pdf-only").length;
+        const totalDur = lec.clips.reduce((s, c) => s + (c.type === "pdf-only" ? 0 : (c.end - c.start)), 0);
         const doneCount = lec.clips.filter((c) => state.completed[c.id]).length;
+        let metaText = "";
+        if (videoCount === 0 && pdfOnlyCount > 0) {
+          metaText = `ملف PDF • شرح كامل • مكتمل ${doneCount}/${lec.clips.length}`;
+        } else if (pdfOnlyCount > 0) {
+          metaText = `${videoCount} أجزاء + أسئلة • ${fmtDurationAr(totalDur)} • مكتمل ${doneCount}/${lec.clips.length}`;
+        } else {
+          metaText = `${lec.clips.length} أجزاء • ${fmtDurationAr(totalDur)} • مكتمل ${doneCount}/${lec.clips.length}`;
+        }
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "lecture-tab" + (lec.id === state.lectureId ? " active" : "");
@@ -2464,7 +2539,7 @@
             <span class="tab-badge">${lec.short}</span>
             <span>${lec.title}</span>
           </div>
-          <div class="lecture-tab-meta">${lec.clips.length} أجزاء • ${fmtDurationAr(totalDur)} • مكتمل ${doneCount}/${lec.clips.length}</div>
+          <div class="lecture-tab-meta">${metaText}</div>
         `;
         btn.addEventListener("click", () => {
           state.lectureId = lec.id;
@@ -2482,7 +2557,7 @@
       const doneAll = LECTURES.reduce((acc, l) => acc + l.clips.filter((c) => state.completed[c.id]).length, 0);
 
       document.getElementById("overallProgressText").textContent = `${doneAll} / ${TOTAL_ALL_CLIPS} جزء`;
-      document.getElementById("sidebarTitle").textContent = `${lec.short}: ${lec.title}`;
+      document.getElementById("sidebarTitle").textContent = lec.id === "rubric" ? lec.title : `${lec.short}: ${lec.title}`;
       document.getElementById("sidebarStats").textContent = `${doneInLec} / ${lec.clips.length}`;
       document.getElementById("lectureProgressFill").style.width = `${lec.clips.length ? (doneInLec / lec.clips.length) * 100 : 0}%`;
 
@@ -2581,9 +2656,7 @@
       const isPdfOnly = clip.type === "pdf-only";
 
       document.getElementById("clipTitle").textContent = clip.title;
-      document.getElementById("clipLectureBadge").textContent = isPdfOnly
-        ? `${lecture.short} • ${clip.sectionLabel || "أسئلة إضافية"}`
-        : `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
+      document.getElementById("clipLectureBadge").textContent = lecBadgeText(lecture, clip, clipIndex);
 
       const langBadge = document.getElementById("clipLangBadge");
       if (isPdfOnly) {
