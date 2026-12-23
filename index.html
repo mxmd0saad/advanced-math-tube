@@ -1858,7 +1858,7 @@
       const pages = clip.pages || null;
       if (lecPdf && pages && pages.length === 2) {
         const [p1, p2] = pages;
-        const label = (p1 === p2) ? `???? ${p1}` : `???? ${p1} ? ${p2}`;
+        const label = (p1 === p2) ? `???? ${p1}` : `????? ${p1} ? ${p2}`;
         pagesBadge.textContent = label;
         const src = `${lecPdf}#page=${p1}&view=FitH`;
         if (pdfFrame.dataset.src !== src) {
