@@ -2459,6 +2459,52 @@
             ]
           }
         ]
+      },
+      {
+        id: "mid-b",
+        short: "المد B",
+        title: "سؤال المد المسائي شعبة B",
+        subtitle: "SIEM Alert — Bayes' Theorem • صفحة واحدة",
+        pdf: "mid_evening_b.pdf",
+        clips: [
+          {
+            id: "mid-b-1",
+            type: "pdf-only",
+            sectionLabel: "سؤال المد المسائي شعبة B",
+            pdf: "mid_evening_b.pdf",
+            start: 0,
+            end: 0,
+            lang: "ar",
+            channel: "سؤال مشابه للمد",
+            pages: [1],
+            title: "سؤال المد المسائي شعبة B: تنبيه SIEM (قاعدة بايز)",
+            note: "سؤال مشابه لسؤال المد للمسائي شعبة B حول تنبيه Multiple Failed Logins وحساب احتمالية أن يكون الهجوم حقيقياً باستخدام قاعدة بايز (Bayes' Theorem).",
+            guide: [
+              {
+                label: "1 — المعطيات",
+                title: "تعريف الأحداث والقيم",
+                body: "• <span class=\"math\">A</span> = هجوم حقيقي، <span class=\"math\">Aᶜ</span> = لا يوجد هجوم (طبيعي)، <span class=\"math\">F</span> = التنبيه اشتغل (alert fired).<br>• احتمال الهجوم الحقيقي: <span class=\"math\">P(A) = 0.05</span> ← المتممة: <span class=\"math\">P(Aᶜ) = 1 − 0.05 = 0.95</span>.<br>• <span class=\"math\">True Positive Rate</span>: <span class=\"math\">P(F | A) = 0.90</span>.<br>• <span class=\"math\">False Positive Rate</span>: <span class=\"math\">P(F | Aᶜ) = 0.15</span>."
+              },
+              {
+                label: "2 — الاحتمال الكلي",
+                title: "حساب احتمال أن يضرب التنبيه P(F)",
+                body: "نجمع مساري إطلاق التنبيه (إما مع هجوم حقيقي أو إنذار كاذب):<br><span class=\"math\">P(F) = P(F|A)·P(A) + P(F|Aᶜ)·P(Aᶜ)</span><br><span class=\"math\">P(F) = (0.90 × 0.05) + (0.15 × 0.95) = 0.045 + 0.1425</span>",
+                answer: "P(F) = 0.1875"
+              },
+              {
+                label: "3 — قاعدة بايز",
+                title: "احتمال الهجوم الحقيقي بشرط إطلاق التنبيه P(A | F)",
+                body: "<span class=\"math\">P(A | F) = (P(F|A) × P(A)) / P(F) = 0.045 / 0.1875</span>",
+                answer: "P(A | F) = 0.24 (أي 24%)"
+              },
+              {
+                label: "فكرة سريعة بالامتحان",
+                title: "ليش النتيجة 24% مو 90%؟",
+                body: "لو عدنا <strong>10,000</strong> حدث: 500 هجوم حقيقي يطلق منها <strong>450</strong> تنبيه صح، و9,500 حالة طبيعية يطلق منها <strong>1,425</strong> إنذار كاذب! المجموع <strong>1,875</strong> تنبيه ⇒ الحقيقية منها فقط <span class=\"math\">450 / 1,875 = 24%</span>. (تسمى Base-Rate Fallacy)."
+              }
+            ]
+          }
+        ]
       }
     ];
 
@@ -2592,6 +2638,7 @@
 
     function lecBadgeText(lecture, clip, clipIndex) {
       if (lecture.id === "rubric") return "سؤال الروبرك";
+      if (lecture.id === "mid-b") return "سؤال المد المسائي شعبة B";
       if (clip.type === "pdf-only") return `${lecture.short} • ${clip.sectionLabel || "أسئلة إضافية"}`;
       return `${lecture.short} • جزء ${clipIndex + 1} من ${lecture.clips.length}`;
     }
@@ -2612,7 +2659,8 @@
       "lec5.pdf": 21,
       "lec1_extra.pdf": 3,
       "lec2_extra.pdf": 2,
-      "rubric.pdf": 1
+      "rubric.pdf": 1,
+      "mid_evening_b.pdf": 1
     };
     let pdfCurrentUrl = "";
     let pdfCurrentPage = 1;
@@ -2730,7 +2778,7 @@
       const doneAll = LECTURES.reduce((acc, l) => acc + l.clips.filter((c) => state.completed[c.id]).length, 0);
 
       document.getElementById("overallProgressText").textContent = `${doneAll} / ${TOTAL_ALL_CLIPS} جزء`;
-      document.getElementById("sidebarTitle").textContent = lec.id === "rubric" ? lec.title : `${lec.short}: ${lec.title}`;
+      document.getElementById("sidebarTitle").textContent = (lec.id === "rubric" || lec.id === "mid-b") ? lec.title : `${lec.short}: ${lec.title}`;
       document.getElementById("sidebarStats").textContent = `${doneInLec} / ${lec.clips.length}`;
       document.getElementById("lectureProgressFill").style.width = `${lec.clips.length ? (doneInLec / lec.clips.length) * 100 : 0}%`;
 
