@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>CyberMath Tube — الرياضيات المتقدمة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,11 +91,11 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #0891b2, #10b981);
-      display: grid;
-      place-items: center;
+      object-fit: cover;
       box-shadow: 0 6px 22px var(--accent-glow);
       flex-shrink: 0;
+      display: block;
+      background: #071019;
     }
 
     .brand-title {
@@ -891,11 +893,7 @@
     <!-- Header -->
     <header class="header">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M8 5.5L19 12L8 18.5V5.5Z" fill="#031318" />
-          </svg>
-        </div>
+        <img class="brand-logo" src="logo.png" alt="CyberMath Tube logo" width="44" height="44" />
         <div>
           <div class="brand-title">CyberMath <span>Tube</span></div>
           <div class="brand-sub">الرياضيات المتقدمة • هندسة الشبكات والأمن السيبراني — الجامعة العراقية (المرحلة الثالثة)</div>
