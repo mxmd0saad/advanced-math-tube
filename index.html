@@ -912,6 +912,36 @@
       margin: 0 2px;
     }
 
+    .guide-card-body .g-sub {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #a7f3d0;
+      margin: 6px 0 4px;
+    }
+
+    .guide-card-body .g-sub:first-child {
+      margin-top: 0;
+    }
+
+    .guide-card-body .g-step {
+      position: relative;
+      padding: 4px 12px 4px 0;
+      border-right: 2px solid rgba(56, 189, 248, 0.28);
+      margin: 4px 2px;
+      line-height: 1.85;
+    }
+
+    .guide-card-body .g-note {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.09);
+      border-right: 2px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-size: 0.81rem;
+      line-height: 1.75;
+    }
+
     .guide-card-answer {
       margin-top: 2px;
       padding: 7px 11px;
@@ -1421,24 +1451,27 @@
               {
                 label: "ص2–3 — أمثلة سريعة",
                 title: "فضاء العينة لحجر النرد و3 أطفال بعائلة",
-                body: "• حجر النرد <span class=\"math\">S={1,2,3,4,5,6}</span>: الزوجية <span class=\"math\">{2,4,6}</span>، مضاعفات 3 <span class=\"math\">{3,6}</span>، الأولية <span class=\"math\">{2,3,5}</span>.<br>• 3 أطفال (<span class=\"math\">2³ = 8</span>): <span class=\"math\">S = {sss, ssd, sds, dss, sdd, dsd, dds, ddd}</span>."
+                body: "<div class=\"g-sub\">المثال الأول: رمي حجر نرد واحد متزن</div><div class=\"g-step\"><strong>فضاء العينة الكلي:</strong> <span class=\"math\">S = {1, 2, 3, 4, 5, 6}</span>، وعدد النتائج <span class=\"math\">n(S) = 6</span>.</div><div class=\"g-step\"><strong>حدث الأعداد الزوجية:</strong> <span class=\"math\">E₁ = {2, 4, 6}</span> ← احتماله <span class=\"math\">3/6 = 0.5</span>.</div><div class=\"g-step\"><strong>حدث مضاعفات 3:</strong> <span class=\"math\">E₂ = {3, 6}</span> ← احتماله <span class=\"math\">2/6 = 1/3 ≈ 0.333</span>.</div><div class=\"g-step\"><strong>حدث الأعداد الأولية:</strong> <span class=\"math\">E₃ = {2, 3, 5}</span> ← احتماله <span class=\"math\">3/6 = 0.5</span>. <em>(تنبيه: الرقم 1 مو عدد أولي!)</em></div><div class=\"g-sub\">المثال الثاني: عائلة عدها 3 أطفال (s = ولد، d = بنت)</div><div class=\"g-step\"><strong>قاعدة العد:</strong> كل طفل إله احتمالين (<span class=\"math\">s</span> أو <span class=\"math\">d</span>) وعدد الأطفال 3 ← <span class=\"math\">n(S) = 2 × 2 × 2 = 2³ = 8</span> نتائج.</div><div class=\"g-step\"><strong>كتابة كل الترتيبات (الترتيب مهم حسب التسلسل الزمني):</strong> 3 أولاد (<span class=\"math\">sss</span>)، ولدين وبنت (<span class=\"math\">ssd, sds, dss</span>)، ولد وبنتين (<span class=\"math\">sdd, dsd, dds</span>)، 3 بنات (<span class=\"math\">ddd</span>).</div>",
+                answer: "<span class=\"math\">S = {sss, ssd, sds, dss, sdd, dsd, dds, ddd}</span> (<span class=\"math\">n(S) = 8</span>)"
               },
               {
                 label: "ص4 — مثال",
                 title: "مثال 400 شخص بمؤتمر مرقمين من 1 إلى 400",
-                body: "1) الرقم يكون 123: رقم واحد من 400 = <span class=\"math\">1/400 = 0.0025</span>.<br>2) نفس الأرقام الثلاثة (111، 222، 333): 3 أرقام فقط (لأن 444 خارج 400) = <span class=\"math\">3/400 = 0.0075</span>.<br>3) ينتهي بـ 9 (9، 19، 29، ...، 399): بكل 10 أرقام واحد ينتهي بـ 9، يعني <span class=\"math\">400/10 = 40</span> رقم = <span class=\"math\">40/400 = 0.1</span>."
+                body: "<div class=\"g-sub\">المعطيات: فضاء العينة <span class=\"math\">S = {1, 2, ..., 400}</span> إذن <span class=\"math\">n(S) = 400</span> — القانون: <span class=\"math\">P(E) = n(E) / n(S)</span></div><div class=\"g-step\"><strong>1) أن يكون الرقم المسحوب 123:</strong> يوجد رقم واحد فقط اسمه 123 ← <span class=\"math\">n(E₁) = 1</span> ← <span class=\"math\">P(E₁) = 1 / 400 = 0.0025</span> (0.25%).</div><div class=\"g-step\"><strong>2) أن تكون الأرقام الثلاثة متشابهة:</strong> الأرقام المطلوبة هي <span class=\"math\">{111, 222, 333}</span> فقط! <em>(الرقم 444 خارج الـ 400، فما نحسبه)</em> ← <span class=\"math\">n(E₂) = 3</span> ← <span class=\"math\">P(E₂) = 3 / 400 = 0.0075</span> (0.75%).</div><div class=\"g-step\"><strong>3) أن ينتهي الرقم بـ 9:</strong> الأرقام هي <span class=\"math\">{9, 19, 29, ..., 399}</span>. بكل عشرة أرقام (1–10، 11–20، ...) يوجد رقم واحد ينتهي بـ 9 ← عددها <span class=\"math\">400 ÷ 10 = 40</span> ← <span class=\"math\">P(E₃) = 40 / 400 = 1/10 = 0.1</span> (10%).</div>",
+                answer: "1) <span class=\"math\">0.0025</span>  |  2) <span class=\"math\">0.0075</span>  |  3) <span class=\"math\">0.1</span>"
               },
               {
                 label: "ص5 — مثال",
                 title: "جدول 130 مصباح (Intensity × Useful life)",
-                body: "أ) مصباح غير مُرضي بأي معيار = كل الخانات اللي بيها Unsatisfactory: <span class=\"math\">(3 + 8 + 2) / 130 = 13/130 = 0.1</span>.<br>ب) هل يلبي طلب الزبون 95% مُرضي؟ المُرضي بكل المعيارين = <span class=\"math\">117/130 = 0.9 = 90%</span>، وهي أقل من 95%.",
-                answer: "لا يمكن للشركة تلبية الطلب (90% < 95%)."
+                body: "<div class=\"g-sub\">المعطيات: إجمالي المصابيح المفحوصة <span class=\"math\">n(S) = 130</span> مصباح.</div><div class=\"g-step\"><strong>أ) احتمال أن يكون المصباح غير مُرضٍ بأي معيار (أحدهما أو كليهما):</strong> نجمع الخانات الثلاث اللي بيها كلمة Unsatisfactory (تجنب التكرار! الخانة المشتركة تنجمع مرة وحدة بس):<br><span class=\"math\">n(E) = 3 + 8 + 2 = 13</span> مصباح ← <span class=\"math\">P(E) = 13 / 130 = 1/10 = 0.1</span> (أي 10%).</div><div class=\"g-step\"><strong>ب) هل تلبي الشركة طلب الزبون (95% مُرضية بكل المعيارين)؟</strong> عدد المصابيح المُرضية بكل المعيارين معاً = <span class=\"math\">130 − 13 = 117</span>.<br>نسبتها = <span class=\"math\">117 / 130 = 0.9 = 90%</span>. نقارن: <span class=\"math\">90% < 95%</span>.</div><div class=\"g-note\">ملاحظة امتحانية: كلمة <strong>either or both</strong> تعني اتحاد (الاتحاد يجمع كل الخانات الغير مُرضية بدون ما يكرر خانة «غير مُرضي بالاثنين»).</div>",
+                answer: "أ) <span class=\"math\">0.1</span> (10%)  |  ب) لا يمكن تلبية الطلب (<span class=\"math\">90% < 95%</span>)"
               },
               {
                 label: "ص5–6 — تنبيه بسيط",
-                warn: true,
                 title: "مثال رف الهاردات (7 هاردات: 4 سليمة G، 3 عاطلة D)",
-                body: "عدد طرق اختيار هاردين من 7 هو <span class=\"math\">C(7,2) = 21</span> زوج. بالملزمة ص6 انكتبت <span class=\"math\">(G2,D2)</span> مكررة مرتين بدل <span class=\"math\">(G3,G4)</span>، وبفرع (b) همين انكتبت مكررة — القاعدة الصح لفرع (b) هي: أي زوج بيه واحد سليم (4 خيارات) وواحد عاطل (3 خيارات)، يعني المجموع الكلي <span class=\"math\">4 × 3 = 12</span> زوج وتختار منهم أي 6."
+                warn: true,
+                body: "<div class=\"g-sub\">المعطيات: 4 هاردات سليمة (<span class=\"math\">G₁,G₂,G₃,G₄</span>) و3 عاطلة (<span class=\"math\">D₁,D₂,D₃</span>)، المجموع 7 — نسحب 2 بدون ترتيب وإرجاع.</div><div class=\"g-step\"><strong>1) حجم فضاء العينة الكلي:</strong> لأن الترتيب غير مهم نستخدم التوافيق: <span class=\"math\">n(S) = C(7,2) = (7 × 6) / 2 = 21</span> زوج.</div><div class=\"g-step\"><strong>2) فرع (b) — واحد سليم وواحد عاطل:</strong> نختار 1 سليم من 4 (<span class=\"math\">C(4,1) = 4</span>) و1 عاطل من 3 (<span class=\"math\">C(3,1) = 3</span>). بمبدأ الضرب: <span class=\"math\">4 × 3 = 12</span> زوج مختلف.</div><div class=\"g-note\"><strong>تنبيه على خطأ مطبعي بالملزمة ص6:</strong> انكتب الزوج <span class=\"math\">(G₂, D₂)</span> مرتين بالغلط بدل <span class=\"math\">(G₃, G₄)</span> في <span class=\"math\">S</span>، وكذلك انكتب مكرر بفرع (b). احفظ القاعدة العامة <span class=\"math\">C(7,2)=21</span> و <span class=\"math\">4×3=12</span> حتى ما تعتمد على القائمة المطبوعة.</div>",
+                answer: "<span class=\"math\">n(S) = 21</span>  |  واحد سليم وواحد عاطل = <span class=\"math\">12</span> زوج"
               }
             ]
           },
@@ -1465,19 +1498,20 @@
               {
                 label: "ص4 — مثال",
                 title: "مثال الطالب بكورسات Cybersecurity (Python & Network Security)",
-                body: "المعطى: <span class=\"math\">P(P ∪ N) = 0.7</span>، <span class=\"math\">P(P ∩ N) = 0.2</span>، واحتمال الرسوب بالبايثون <span class=\"math\">P(Pᶜ) = 0.6</span>.<br>1) النجاح بالبايثون: <span class=\"math\">P(P) = 1 − 0.6 = 0.4</span>.<br>2) النجاح بأمن الشبكات من قانون الاتحاد: <span class=\"math\">0.7 = 0.4 + P(N) − 0.2</span>.",
-                answer: "P(P) = 0.4  |  P(N) = 0.5"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">P</span> = النجاح بالبايثون، <span class=\"math\">N</span> = النجاح بأمن الشبكات.<br>معطى: <span class=\"math\">P(P ∪ N) = 0.7</span>، <span class=\"math\">P(P ∩ N) = 0.2</span>، واحتمال الرسوب بالبايثون <span class=\"math\">P(Pᶜ) = 0.6</span>.</div><div class=\"g-step\"><strong>1) حساب احتمال النجاح بالبايثون <span class=\"math\">P(P)</span>:</strong> النجاح متممة الرسوب، فنستخدم <span class=\"math\">P(P) = 1 − P(Pᶜ) = 1 − 0.6 = 0.4</span>.</div><div class=\"g-step\"><strong>2) حساب احتمال النجاح بأمن الشبكات <span class=\"math\">P(N)</span>:</strong> نستخدم قانون الاتحاد <span class=\"math\">P(P ∪ N) = P(P) + P(N) − P(P ∩ N)</span>.</div><div class=\"g-step\"><strong>3) نعوض ونحل المعادلة:</strong><br><span class=\"math\">0.7 = 0.4 + P(N) − 0.2</span><br><span class=\"math\">0.7 = 0.2 + P(N)</span> ← <span class=\"math\">P(N) = 0.7 − 0.2 = 0.5</span>.</div><div class=\"g-note\">تحقق سريع: 0.4 + 0.5 − 0.2 = 0.7 ✔ (يطابق المعطى بالضبط).</div>",
+                answer: "<span class=\"math\">P(P) = 0.4</span>  |  <span class=\"math\">P(N) = 0.5</span>"
               },
               {
                 label: "ص6 — مثالين",
                 title: "مثال المندوبين (أمريكي/صيني) ومثال P(Aᶜ)",
-                body: "• المندوبين: <span class=\"math\">P(A ∪ C) = 0.4 + 0.3 − 0.1 = 0.6</span>. لا أمريكي ولا صيني هي متممة الاتحاد: <span class=\"math\">1 − 0.6 = 0.4</span>.<br>• مثال P(Aᶜ): <span class=\"math\">0.85 = P(A) + 0.45 − 0.25 ⇒ P(A) = 0.65 ⇒ P(Aᶜ) = 1 − 0.65 = 0.35</span>."
+                body: "<div class=\"g-sub\">المثال الأول: مندوب لا أمريكي ولا صيني (neither A nor C)</div><div class=\"g-step\">المعطى: <span class=\"math\">P(A) = 0.4</span>، <span class=\"math\">P(C) = 0.3</span>، <span class=\"math\">P(A ∩ C) = 0.1</span>.</div><div class=\"g-step\"><strong>الخطوة 1 — الاتحاد (أمريكي أو صيني):</strong> <span class=\"math\">P(A ∪ C) = 0.4 + 0.3 − 0.1 = 0.6</span>.</div><div class=\"g-step\"><strong>الخطوة 2 — المتممة (لا هذا ولا ذاك):</strong> <span class=\"math\">P(Aᶜ ∩ Cᶜ) = P((A ∪ C)ᶜ) = 1 − 0.6 = 0.4</span>.</div><div class=\"g-sub\">المثال الثاني: إيجاد <span class=\"math\">P(Aᶜ)</span></div><div class=\"g-step\">المعطى: <span class=\"math\">P(A ∪ B) = 0.85</span>، <span class=\"math\">P(B) = 0.45</span>، <span class=\"math\">P(A ∩ B) = 0.25</span>.</div><div class=\"g-step\"><strong>الخطوة 1 — نطلع <span class=\"math\">P(A)</span> من قانون الاتحاد:</strong> <span class=\"math\">0.85 = P(A) + 0.45 − 0.25</span> ← <span class=\"math\">0.85 = P(A) + 0.20</span> ← <span class=\"math\">P(A) = 0.65</span>.</div><div class=\"g-step\"><strong>الخطوة 2 — نأخذ المتممة:</strong> <span class=\"math\">P(Aᶜ) = 1 − P(A) = 1 − 0.65 = 0.35</span>.</div>",
+                answer: "المندوبين: <span class=\"math\">0.4</span>  |  مثال <span class=\"math\">P(Aᶜ)</span>: <span class=\"math\">0.35</span>"
               },
               {
                 label: "ص7 — شكل فن",
                 title: "التحقق من قانون 3 أحداث P(A ∪ B ∪ C)",
-                body: "نجمع كل مناطق الدائرة الواحدة للحصول على <span class=\"math\">P(A)=0.5</span> و <span class=\"math\">P(B)=0.4</span> و <span class=\"math\">P(C)=0.4</span>، وكل منطقتي تقاطع لنطلع <span class=\"math\">P(A∩B)=0.1</span> و <span class=\"math\">P(A∩C)=0.2</span> و <span class=\"math\">P(B∩C)=0.15</span>، والوسط <span class=\"math\">P(A∩B∩C)=0.04</span>. نعوض بالطرف الأيمن: <span class=\"math\">0.5+0.4+0.4−0.1−0.2−0.15+0.04 = 0.89</span>، وهو نفس مجموع الـ 7 أرقام بالرسم.",
-                answer: "L.H.S = R.H.S = 0.89"
+                body: "<div class=\"g-sub\">القانون: <span class=\"math\">P(A∪B∪C) = P(A) + P(B) + P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)</span></div><div class=\"g-step\"><strong>1) الطرف الأيسر (L.H.S):</strong> نجمع الـ 7 مناطق المنفصلة داخل الدوائر الثلاث مباشرةً من الرسم = <span class=\"math\">0.89</span>.</div><div class=\"g-step\"><strong>2) نحسب كل دائرة كاملة (بكل مناطقها الأربعة):</strong><br><span class=\"math\">P(A) = 0.5</span>، <span class=\"math\">P(B) = 0.4</span>، <span class=\"math\">P(C) = 0.4</span>.</div><div class=\"g-step\"><strong>3) نحسب التقاطعات الثنائية (المنطقة الوسطى داخلة بكل تقاطع ثنائي!):</strong><br><span class=\"math\">P(A∩B) = 0.1</span>، <span class=\"math\">P(A∩C) = 0.2</span>، <span class=\"math\">P(B∩C) = 0.15</span>، والتقاطع الثلاثي الوسط = <span class=\"math\">0.04</span>.</div><div class=\"g-step\"><strong>4) نعوض بالطرف الأيمن (R.H.S):</strong><br><span class=\"math\">(0.5 + 0.4 + 0.4) − (0.1 + 0.2 + 0.15) + 0.04 = 1.3 − 0.45 + 0.04 = 0.89</span>.</div><div class=\"g-note\">ليش نضيف التقاطع الثلاثي بالآخر؟ لأننا جمعناه 3 مرات (مع A و B و C) ثم طرحناه 3 مرات (مع كل تقاطع ثنائي)، فما بقى منه ولا نسخة — فنرجّع نضيفه مرة وحدة!</div>",
+                answer: "<span class=\"math\">L.H.S = R.H.S = 0.89</span>"
               }
             ]
           },
@@ -1504,18 +1538,20 @@
               {
                 label: "ص8 — جدول الأقراص",
                 title: "Polycarbonate Plastic Disks (100 قرص)",
-                body: "المطلوب بعد الكلمة <strong>given that</strong> هو اللي ينحط بالمقام! فـ <span class=\"math\">P(A|B) = (70/100)/(79/100) = 70/79</span> (لأن B في المقام)، بينما <span class=\"math\">P(B|A) = 70/86</span> (لأن A في المقام)."
+                body: "<div class=\"g-sub\">القاعدة الذهبية بالاحتمال الشرطي: الشي اللي يجي بعد كلمة <strong>given that</strong> ينزل مباشرةً بالمقام! القانون: <span class=\"math\">P(X | Y) = P(X ∩ Y) / P(Y)</span></div><div class=\"g-step\"><strong>المعطيات من الجدول (المجموع 100):</strong> <span class=\"math\">n(A∩B) = 70</span>، مجموع عمود/صف <span class=\"math\">A = 86</span>، مجموع عمود/صف <span class=\"math\">B = 79</span>.</div><div class=\"g-step\"><strong>1) حساب <span class=\"math\">P(A | B)</span>:</strong> الشرط هو B ← نحط <span class=\"math\">P(B) = 79/100</span> بالمقام.<br><span class=\"math\">P(A | B) = (70/100) ÷ (79/100) = 70/79 ≈ 0.8861</span> (88.6%).</div><div class=\"g-step\"><strong>2) حساب <span class=\"math\">P(B | A)</span>:</strong> الشرط هو A ← نحط <span class=\"math\">P(A) = 86/100</span> بالمقام.<br><span class=\"math\">P(B | A) = (70/100) ÷ (86/100) = 70/86 ≈ 0.8140</span> (81.4%).</div><div class=\"g-note\">لاحظ الفرق: البسط نفسه (<span class=\"math\">70</span>) بس المقام يتغير حسب الشرط، ولهذا <span class=\"math\">P(A|B) ≠ P(B|A)</span>!</div>",
+                answer: "<span class=\"math\">P(A|B) = 70/79 ≈ 0.886</span>  |  <span class=\"math\">P(B|A) = 70/86 ≈ 0.814</span>"
               },
               {
                 label: "ص10–12 — أمثلة",
                 title: "التوربين (Oil/Filter)، الطائرة (D/A)، وجدول الحيوانات الأليفة",
-                body: "• التوربين: <span class=\"math\">P(F|O) = 0.20/0.25 = 0.80</span> و <span class=\"math\">P(O|F) = 0.20/0.40 = 0.50</span>.<br>• الطائرة: <span class=\"math\">P(A|D) = 0.78/0.83 ≈ 0.94</span> و <span class=\"math\">P(D|A) = 0.78/0.82 ≈ 0.95</span>.<br>• جدول Pets: بما إن الشرط إنه يملك حيوان أليف (<span class=\"math\">P(O)=0.86</span>)، فالناتج <span class=\"math\">P(M|O) = 0.41/0.86 ≈ 0.477</span> (الملزمة مقطّعتها 0.47)."
+                body: "<div class=\"g-sub\">1) مثال التوربين (ص10–11): Oil Change (O) & Filter (F)</div><div class=\"g-step\">المعطى: <span class=\"math\">P(O) = 0.25</span>، <span class=\"math\">P(F) = 0.40</span>، <span class=\"math\">P(O ∩ F) = 0.20</span>.</div><div class=\"g-step\">• احتمال فلتر بشرط تغيير زيت: <span class=\"math\">P(F | O) = 0.20 / 0.25 = 0.80</span> (80%).</div><div class=\"g-step\">• احتمال تغيير زيت بشرط فلتر: <span class=\"math\">P(O | F) = 0.20 / 0.40 = 0.50</span> (50%).</div><div class=\"g-sub\">2) مثال الطائرة (ص11–12): Departed (D) & Arrived (A)</div><div class=\"g-step\">المعطى: <span class=\"math\">P(D) = 0.83</span>، <span class=\"math\">P(A) = 0.82</span>، <span class=\"math\">P(D ∩ A) = 0.78</span>.</div><div class=\"g-step\">• وصلت بالوقت بشرط غادرت بالوقت: <span class=\"math\">P(A | D) = 0.78 / 0.83 ≈ 0.9398 ≈ 0.94</span>.</div><div class=\"g-step\">• غادرت بالوقت بشرط وصلت بالوقت: <span class=\"math\">P(D | A) = 0.78 / 0.82 ≈ 0.9512 ≈ 0.95</span>.</div><div class=\"g-sub\">3) جدول الحيوانات الأليفة Pets (ص12)</div><div class=\"g-step\">المعطى: <span class=\"math\">P(M ∩ O) = 0.41</span> (ذكر ويملك حيوان)، <span class=\"math\">P(O) = 0.41 + 0.45 = 0.86</span> (كل المالكين).</div><div class=\"g-step\">• المطلوب: احتمال إنه ذكر بشرط إنه يملك حيوان: <span class=\"math\">P(M | O) = 0.41 / 0.86 ≈ 0.4767</span> (الملزمة قصّت العشر وكتبته <span class=\"math\">0.47</span>، والدقيق <span class=\"math\">0.48</span>).</div>",
+                answer: "التوربين: <span class=\"math\">0.80, 0.50</span>  |  الطائرة: <span class=\"math\">0.94, 0.95</span>  |  Pets: <span class=\"math\">0.477</span>"
               },
               {
                 label: "ص13 — واجب 1",
                 title: "حل الواجب 1: مسألتي امتحان (35% حلوا الأولى، 15% حلوا الاثنين)",
-                body: "نريد احتمال أن يحل الطالب الثانية <strong>بشرط</strong> إنه حل الأولى: <span class=\"math\">P(P2 | P1) = P(P1 ∩ P2) / P(P1) = 0.15 / 0.35 = 3/7</span>.",
-                answer: "≈ 0.4286 (أي 42.86%)"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">P(P₁) = 0.35</span> (حلوا المسألة الأولى)، <span class=\"math\">P(P₁ ∩ P₂) = 0.15</span> (حلوا الاثنين معاً).</div><div class=\"g-step\"><strong>1) نحدد المطلوب:</strong> احتمال أن يحل الطالب المسألة الثانية <em>بشرط</em> إنه حل الأولى ← يعني نريد <span class=\"math\">P(P₂ | P₁)</span>.</div><div class=\"g-step\"><strong>2) نطبق قانون الاحتمال الشرطي:</strong> <span class=\"math\">P(P₂ | P₁) = P(P₁ ∩ P₂) / P(P₁)</span>.</div><div class=\"g-step\"><strong>3) نعوض الأرقام ونبسط:</strong> <span class=\"math\">0.15 / 0.35 = 15 / 35 = 3 / 7 ≈ 0.4286</span>.</div>",
+                answer: "<span class=\"math\">3/7 ≈ 0.4286</span> (أي <span class=\"math\">42.86%</span>)"
               }
             ]
           },
@@ -1533,20 +1569,21 @@
               {
                 label: "ص9 — واجب الدائرة على التوازي",
                 title: "راديو ومفتاحين A و B على التوازي (Radio Parallel)",
-                body: "الراديو يشتغل إذا انغلق A <strong>أو</strong> B <strong>أو</strong> الاثنين، يعني نريد <span class=\"math\">P(A ∪ B)</span>.<br>المعطى: <span class=\"math\">P(A)=0.8</span>، <span class=\"math\">P(B)=0.6</span>، <span class=\"math\">P(B|A)=0.5</span>.<br>1) نطلع التقاطع من قانون الضرب: <span class=\"math\">P(A ∩ B) = P(B|A) × P(A) = 0.5 × 0.8 = 0.4</span>.<br>2) نعوض بقانون الاتحاد: <span class=\"math\">P(A ∪ B) = 0.8 + 0.6 − 0.4</span>.",
-                answer: "P(A ∪ B) = 1.0 (أي 100%)"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">P(A) = 0.8</span>، <span class=\"math\">P(B) = 0.6</span>، <span class=\"math\">P(B | A) = 0.5</span>.</div><div class=\"g-step\"><strong>1) فهم الدائرة:</strong> لأن المفتاحين على <strong>التوازي (Parallel)</strong>، التيار يمر والراديو يشتغل إذا انغلق <span class=\"math\">A</span> <strong>أو</strong> <span class=\"math\">B</span> <strong>أو</strong> الاثنين ← يعني المطلوب هو <strong>الاتحاد</strong> <span class=\"math\">P(A ∪ B)</span>.</div><div class=\"g-step\"><strong>2) نطلع التقاطع من قانون الضرب الشرطي:</strong><br><span class=\"math\">P(A ∩ B) = P(B | A) × P(A) = 0.5 × 0.8 = 0.4</span>.</div><div class=\"g-step\"><strong>3) نعوض بقانون الاتحاد:</strong><br><span class=\"math\">P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.8 + 0.6 − 0.4 = 1.0</span>.</div><div class=\"g-note\">انتبه: التوازي = <strong>OR / اتحاد ∪</strong>، بينما التوالي = <strong>AND / تقاطع ∩</strong>.</div>",
+                answer: "<span class=\"math\">P(A ∪ B) = 1.0</span> (أي <span class=\"math\">100%</span>)"
               },
               {
                 label: "ص9 — تنبيه مهم جداً + واجب الشبكة",
-                warn: true,
                 title: "مثال المدخنين (Smokers) وواجب مستخدمي الشبكة (Telecom)",
-                body: "صيغة السؤال تقول: 60% من الناس مدخنين (<span class=\"math\">P(S)=0.6</span>) و<strong>10% من المدخنين</strong> عدهم سرطان رئة، هذا معناه احتمال شرطي <span class=\"math\">P(L|S)=0.1</span> مو تقاطع! والمطلوب نسبة اللي هم الاثنين معاً: <span class=\"math\">P(S ∩ L) = P(L|S) × P(S) = 0.1 × 0.6 = 0.06</span> (6%). الملزمة خلطت واعتبرت 0.1 هي التقاطع وقسمت عليها.<br><strong>واجب Telecom (نفس الأرقام بالضبط):</strong> <span class=\"math\">P(D ∩ I) = P(I|D) × P(D) = 0.1 × 0.6</span>.",
-                answer: "P(D ∩ I) = 0.06 (أي 6%)"
+                warn: true,
+                body: "<div class=\"g-sub\">أ) مثال المدخنين (ليش بالملزمة غلط؟)</div><div class=\"g-step\">صيغة السؤال تقول: 60% من الناس مدخنين ← <span class=\"math\">P(S) = 0.6</span>.</div><div class=\"g-step\">وتقول: <strong>10% من المدخنين</strong> عدهم سرطان رئة ← لأن النسبة مأخوذة <em>من المدخنين فقط</em> (مو من كل الناس)، فهي احتمال شرطي <span class=\"math\">P(L | S) = 0.1</span> وليس تقاطع!</div><div class=\"g-step\">المطلوب نسبة الناس اللي هم مدخنين <strong>ومصابين معاً</strong> (تقاطع): نضرب ما نقسم!<br><span class=\"math\">P(S ∩ L) = P(L | S) × P(S) = 0.1 × 0.6 = 0.06</span> (أي 6%).</div><div class=\"g-sub\">ب) واجب Telecom (نفس الفكرة والأرقام بالضبط)</div><div class=\"g-step\">المعطى: <span class=\"math\">P(D) = 0.6</span>، و <span class=\"math\">P(I | D) = 0.1</span>.</div><div class=\"g-step\">نطبق قانون الضرب الشرطي: <span class=\"math\">P(D ∩ I) = P(I | D) × P(D) = 0.1 × 0.6 = 0.06</span>.</div><div class=\"g-note\">الملزمة خلطت واعتبرت 0.1 هي التقاطع وقسمت <span class=\"math\">0.1 / 0.6</span>. إذا كتبت بالامتحان الحل الصحيح، اكتب القانون بوضوح حتى يبين إنك فاهم المعنى الإنجليزي للجملة.</div>",
+                answer: "<span class=\"math\">P(S ∩ L) = P(D ∩ I) = 0.06</span> (أي <span class=\"math\">6%</span>)"
               },
               {
                 label: "ص10 و ص13–14",
                 title: "الدائرة على التوالي + مثال الطالب والدراسة",
-                body: "• التوالي: لازم الاثنين ينغلقون، يعني <span class=\"math\">P(A ∩ B) = P(B|A) × P(A) = 0.7 × 0.8 = 0.56</span>.<br>• الطالب: يدرس وينجح <span class=\"math\">P(S∩P) = 0.8×0.7 = 0.56</span>؛ ما يدرس وينجح <span class=\"math\">P(Sᶜ) = 1−0.7 = 0.3 ⇒ P(Sᶜ∩P) = 0.3×0.3 = 0.09</span>."
+                body: "<div class=\"g-sub\">1) الدائرة على التوالي (Series — ص10)</div><div class=\"g-step\">بالتوالي لازم المفتاحين ينغلقون <strong>معاً</strong> ← المطلوب <span class=\"math\">P(A ∩ B)</span>.</div><div class=\"g-step\">المعطى: <span class=\"math\">P(A) = 0.8</span>، <span class=\"math\">P(B | A) = 0.7</span>.</div><div class=\"g-step\">الحل: <span class=\"math\">P(A ∩ B) = P(B | A) × P(A) = 0.7 × 0.8 = 0.56</span> (56%).</div><div class=\"g-sub\">2) مثال الطالب والدراسة (ص13–14)</div><div class=\"g-step\">المعطى: احتمال يدرس <span class=\"math\">P(S) = 0.7</span> ← ما يدرس <span class=\"math\">P(Sᶜ) = 1 − 0.7 = 0.3</span>.<br>احتمال ينجح إذا درس <span class=\"math\">P(P | S) = 0.8</span>، وينجح إذا ما درس <span class=\"math\">P(P | Sᶜ) = 0.3</span>.</div><div class=\"g-step\">• <strong>يدرس وينجح معاً:</strong> <span class=\"math\">P(S ∩ P) = P(P | S) × P(S) = 0.8 × 0.7 = 0.56</span>.</div><div class=\"g-step\">• <strong>ما يدرس وينجح معاً:</strong> <span class=\"math\">P(Sᶜ ∩ P) = P(P | Sᶜ) × P(Sᶜ) = 0.3 × 0.3 = 0.09</span>.</div><div class=\"g-step\">• <strong>(فائدة إضافية) احتمال النجاح الكلي:</strong> <span class=\"math\">0.56 + 0.09 = 0.65</span> (65%).</div>",
+                answer: "التوالي: <span class=\"math\">0.56</span>  |  الطالب: <span class=\"math\">0.56</span> و <span class=\"math\">0.09</span>"
               }
             ]
           },
@@ -1563,8 +1600,8 @@
               {
                 label: "ص13 — واجب 2 (حل كامل)",
                 title: "P(A)=1/2, P(B)=1/3, P(A∩B)=1/4 — حساب المطاليب الخمسة",
-                body: "• <span class=\"math\">P(A|B) = (1/4) / (1/3) = 3/4</span><br>• <span class=\"math\">P(B|A) = (1/4) / (1/2) = 1/2</span><br>• <span class=\"math\">P(A ∪ B) = 1/2 + 1/3 − 1/4 = (6+4−3)/12 = 7/12</span><br>• من دي مورغان: <span class=\"math\">P(Aᶜ ∩ Bᶜ) = P((A∪B)ᶜ) = 1 − 7/12 = 5/12</span><br>• <span class=\"math\">P(Aᶜ | Bᶜ) = (5/12) / (1 − 1/3) = (5/12) / (2/3) = 15/24 = 5/8</span><br>• <span class=\"math\">P(Bᶜ | Aᶜ) = (5/12) / (1 − 1/2) = (5/12) / (1/2) = 5/6</span>",
-                answer: "3/4 | 1/2 | 7/12 | 5/8 | 5/6"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">P(A) = 1/2</span>، <span class=\"math\">P(B) = 1/3</span>، <span class=\"math\">P(A ∩ B) = 1/4</span>.</div><div class=\"g-step\"><strong>1) <span class=\"math\">P(A | B)</span>:</strong> <span class=\"math\">P(A∩B) / P(B) = (1/4) ÷ (1/3) = (1/4) × 3 = 3/4</span>.</div><div class=\"g-step\"><strong>2) <span class=\"math\">P(B | A)</span>:</strong> <span class=\"math\">P(A∩B) / P(A) = (1/4) ÷ (1/2) = (1/4) × 2 = 2/4 = 1/2</span>.</div><div class=\"g-step\"><strong>3) <span class=\"math\">P(A ∪ B)</span>:</strong> نوحد المقامات على 12:<br><span class=\"math\">1/2 + 1/3 − 1/4 = 6/12 + 4/12 − 3/12 = 7/12</span>.</div><div class=\"g-step\"><strong>تمهيد لفرعي 4 و5 (قانون دي مورغان):</strong><br><span class=\"math\">P(Aᶜ ∩ Bᶜ) = P((A ∪ B)ᶜ) = 1 − P(A ∪ B) = 1 − 7/12 = 5/12</span>.</div><div class=\"g-step\"><strong>4) <span class=\"math\">P(Aᶜ | Bᶜ)</span>:</strong> أولاً <span class=\"math\">P(Bᶜ) = 1 − 1/3 = 2/3</span>.<br><span class=\"math\">(5/12) ÷ (2/3) = (5/12) × (3/2) = 15/24 = 5/8</span>.</div><div class=\"g-step\"><strong>5) <span class=\"math\">P(Bᶜ | Aᶜ)</span>:</strong> أولاً <span class=\"math\">P(Aᶜ) = 1 − 1/2 = 1/2</span>.<br><span class=\"math\">(5/12) ÷ (1/2) = (5/12) × 2 = 10/12 = 5/6</span>.</div>",
+                answer: "<span class=\"math\">3/4</span> | <span class=\"math\">1/2</span> | <span class=\"math\">7/12</span> | <span class=\"math\">5/8</span> | <span class=\"math\">5/6</span>"
               }
             ]
           },
@@ -1584,20 +1621,20 @@
               {
                 label: "Q1 — ص1",
                 title: "ثلاثة سويتشات شبكة مستقلة (احتمال فشل الواحد = 0.01)",
-                body: "المسار يتعطل إذا تعطل أي سويتش واحد. نحسب احتمال عمل الثلاثة معاً ثم نأخذ المتممة:<br>• <span class=\"math\">P(S₁)=P(S₂)=P(S₃)=1−0.01=0.99</span><br>• <span class=\"math\">P(path works)=(0.99)³=0.970299</span><br>• <span class=\"math\">P(path fails)=1−0.970299=0.029701</span>",
-                answer: "≈ 0.0297 (أو 2.97%)"
+                body: "<div class=\"g-sub\">الفكرة الأساسية: كلمة <strong>if ANY single switch fails</strong> تعني إننا نستخدم <strong>قانون المتممة</strong>: بدل ما نعد 7 حالات فشل، نحسب الحالة الوحيدة اللي بيها المسار يشتغل (الثلاثة شغالين معاً) ونطرحها من 1.</div><div class=\"g-step\"><strong>1) احتمال عمل كل سويتش:</strong> <span class=\"math\">P(S₁ works) = P(S₂ works) = P(S₃ works) = 1 − 0.01 = 0.99</span>.</div><div class=\"g-step\"><strong>2) احتمال عمل الثلاثة معاً:</strong> لأن السويتشات <strong>مستقلة (independent)</strong> نضرب الاحتمالات:<br><span class=\"math\">P(path works) = 0.99 × 0.99 × 0.99 = (0.99)³ = 0.970299</span>.</div><div class=\"g-step\"><strong>3) احتمال فشل المسار (المتممة):</strong><br><span class=\"math\">P(path fails) = 1 − 0.970299 = 0.029701 ≈ 0.0297</span>.</div><div class=\"g-note\">انتبه: مو تضرب 0.01 × 3 مباشرةً لأن هذا يهمل احتمالات فشل 2 أو 3 سويتشات معاً — الحل الصحيح بالمتممة دائماً!</div>",
+                answer: "<span class=\"math\">≈ 0.0297</span> (أو <span class=\"math\">2.97%</span>)"
               },
               {
                 label: "Q2 — ص2",
                 title: "مركزي بيانات احتياطيين (A: 99% uptime، B: 97% uptime)",
-                body: "النظام لا يفشل إلا إذا فشل المركزان معاً:<br>• <span class=\"math\">P(A fails)=1−0.99=0.01</span>، <span class=\"math\">P(B fails)=1−0.97=0.03</span><br>• <span class=\"math\">P(both fail)=0.01×0.03=0.0003</span><br>• <span class=\"math\">P(available)=1−0.0003=0.9997</span>",
-                answer: "0.9997 (أو 99.97%)"
+                body: "<div class=\"g-sub\">الفكرة الأساسية: كلمة <strong>BOTH fail simultaneously</strong> تعني النظام يسقط فقط لما يفشل المركزان معاً. والتوافر (Availability) هو متممة فشل الاثنين.</div><div class=\"g-step\"><strong>1) احتمال فشل كل مركز:</strong><br><span class=\"math\">P(A fails) = 1 − 0.99 = 0.01</span><br><span class=\"math\">P(B fails) = 1 − 0.97 = 0.03</span>.</div><div class=\"g-step\"><strong>2) احتمال فشلهما معاً (استقلالية ⇒ ضرب):</strong><br><span class=\"math\">P(both fail) = 0.01 × 0.03 = 0.0003</span> (أي 0.03%).</div><div class=\"g-step\"><strong>3) التوافر الكلي للنظام (المتممة):</strong><br><span class=\"math\">P(available) = 1 − 0.0003 = 0.9997</span>.</div>",
+                answer: "<span class=\"math\">0.9997</span> (أو <span class=\"math\">99.97%</span>)"
               },
               {
                 label: "Q3 — ص3",
                 title: "جدار حماية بـ 100 قاعدة (5% redundant، 10% shadowed، 2% كليهما)",
-                body: "المطلوب احتمال أن تكون القاعدة <strong>shadowed</strong> بشرط أنها <strong>redundant</strong>:<br>• <span class=\"math\">P(Sh | R) = P(Sh ∩ R) / P(R) = 0.02 / 0.05 = 0.4</span><br>(بالتحقق من العدد: قاعدتين من أصل 5 = <span class=\"math\">2/5 = 0.4</span>).",
-                answer: "0.4 (أو 40%)"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">P(R) = 0.05</span>، <span class=\"math\">P(Sh) = 0.10</span>، <span class=\"math\">P(R ∩ Sh) = 0.02</span>. (عدد القواعد 100 يفيدنا فقط للتحقق الذهني).</div><div class=\"g-step\"><strong>1) ترجمة السؤال لصيغة رياضية:</strong> «إذا كانت القاعدة <em>redundant</em>، شنو احتمال إنها همين <em>shadowed</em>؟» ← الشرط <span class=\"math\">R</span> ينزل بالمقام ⇒ نريد <span class=\"math\">P(Sh | R)</span>.</div><div class=\"g-step\"><strong>2) نطبق قانون الاحتمال الشرطي:</strong><br><span class=\"math\">P(Sh | R) = P(Sh ∩ R) / P(R) = 0.02 / 0.05 = 2/5 = 0.4</span>.</div><div class=\"g-step\"><strong>3) التحقق بالأعداد الفعلية:</strong> من 100 قاعدة، عدنا 5 redundant و2 منهن أيضاً shadowed ← النسبة <span class=\"math\">2 ÷ 5 = 0.4 = 40%</span>.</div>",
+                answer: "<span class=\"math\">0.4</span> (أو <span class=\"math\">40%</span>)"
               }
             ]
           }
@@ -1623,12 +1660,14 @@
               {
                 label: "ص2–3 — أمثلة 1 و 2 و 3",
                 title: "السائح، خوارزميات التشفير، وجدول 4 حصص",
-                body: "• مثال 1 (سفن × طيران) ومثال 2 (5 خوارزميات × 4 بروتوكولات): <span class=\"math\">5 × 4 = 20</span> طريقة.<br>• مثال 3 (جدول 4 مواد لـ 4 حصص بدون تكرار): أول مادة لها 4 أماكن، الثانية 3، الثالثة 2، الرابعة 1 ⇒ <span class=\"math\">4×3×2×1 = 24</span>."
+                body: "<div class=\"g-sub\">قاعدة الضرب الأساسية: إذا عدنا مراحل متتابعة بخيارات <span class=\"math\">m₁, m₂, ...</span> فنضربها سويةً.</div><div class=\"g-step\"><strong>مثال 1 (السائح):</strong> 5 سفن للذهاب × 4 طائرات للرجوع = <span class=\"math\">5 × 4 = 20</span> رحلة مختلفة.</div><div class=\"g-step\"><strong>مثال 2 (التشفير):</strong> 5 خوارزميات تشفير × 4 بروتوكولات تأكيد = <span class=\"math\">5 × 4 = 20</span> طريقة لنقل البيانات.</div><div class=\"g-step\"><strong>مثال 3 (جدول 4 مواد لـ 4 حصص بدون تكرار):</strong> المادة الأولى عدها 4 حصص فاضية، الثانية تبقى إلها 3، الثالثة 2، الرابعة 1 ← <span class=\"math\">4 × 3 × 2 × 1 = 4! = 24</span> جدول.</div>",
+                answer: "مثال 1 و2: <span class=\"math\">20</span>  |  مثال 3: <span class=\"math\">24</span>"
               },
               {
                 label: "ص3 — مثال 3 (الثاني)",
                 title: "أرقام من 3 خانات من {2,3,5,6,7,9} تقبل القسمة على 5",
-                body: "حتى يقبل الرقم القسمة على 5، لازم خانة الآحاد تكون <strong>5</strong> (خيار واحد فقط).<br>1) بدون تكرار: الآحاد = 1، العشرات = 5، المئات = 4 ⇒ <span class=\"math\">4 × 5 × 1 = 20</span>.<br>2) مع التكرار: الآحاد = 1، العشرات = 6، المئات = 6 ⇒ <span class=\"math\">6 × 6 × 1 = 36</span>."
+                body: "<div class=\"g-sub\">المجموعة فيها <strong>6 أرقام</strong>: <span class=\"math\">{2, 3, 5, 6, 7, 9}</span>. شرط القسمة على 5: لازم <strong>خانة الآحاد</strong> تنتهي بـ 0 أو 5، وهنا متوفر <strong>الرقم 5 فقط</strong> (دائماً نملأ الخانة المشروطة أولاً!).</div><div class=\"g-step\"><strong>الحالة 1 — بدون تكرار:</strong><br>• الآحاد = <strong>1</strong> خيار (فقط الرقم 5).<br>• العشرات = <strong>5</strong> خيارات (من الـ 5 أرقام الباقية).<br>• المئات = <strong>4</strong> خيارات (بقى 4 أرقام).<br>الناتج: <span class=\"math\">4 × 5 × 1 = 20</span> رقم.</div><div class=\"g-step\"><strong>الحالة 2 — مع التكرار:</strong><br>• الآحاد = <strong>1</strong> خيار (الرقم 5).<br>• العشرات = <strong>6</strong> خيارات، والمئات = <strong>6</strong> خيارات (لأن مسموح نكرر حتى الـ 5).<br>الناتج: <span class=\"math\">6 × 6 × 1 = 36</span> رقم.</div>",
+                answer: "بدون تكرار: <span class=\"math\">20</span>  |  مع التكرار: <span class=\"math\">36</span>"
               }
             ]
           },
@@ -1675,7 +1714,8 @@
               {
                 label: "ص4–5 — أمثلة 4 و 5",
                 title: "كلمات من 3 حروف بدون علة + 5 مفاتيح تشفير على سيرفرين",
-                body: "• مثال 4: الحروف الإنجليزية 26، حروف العلة 5، الساكنة 21 ⇒ <span class=\"math\">P(21,3) = 21×20×19 = 7980</span>.<br>• مثال 5: توزيع 5 مفاتيح مختلفة على سيرفرين (الترتيب مهم لأن كل سيرفر إله مفتاحه) ⇒ <span class=\"math\">P(5,2) = 5×4 = 20</span>."
+                body: "<div class=\"g-sub\">قانون التباديل (الترتيب مهم): <span class=\"math\">P(n, r) = n! / (n − r)! = n × (n−1) × ...</span> (ننزل <span class=\"math\">r</span> خطوات).</div><div class=\"g-step\"><strong>مثال 4 (كلمات 3 حروف بدون علة وبدون تكرار):</strong><br>• كل الحروف الإنجليزية = 26، حروف العلة (<span class=\"math\">A,E,I,O,U</span>) = 5 ← الحروف الساكنة = <span class=\"math\">26 − 5 = 21</span>.<br>• نختار ونرتب 3 حروف من 21: <span class=\"math\">P(21, 3) = 21 × 20 × 19 = 7,980</span> كلمة.</div><div class=\"g-step\"><strong>مثال 5 (5 مفاتيح تشفير على سيرفرين):</strong><br>• السيرفر الأول مختلف عن الثاني (الترتيب مهم! مفتاح A لسيرفر 1 ومفتاح B لسيرفر 2 يختلف عن العكس).<br>• نستخدم التباديل: <span class=\"math\">P(5, 2) = 5 × 4 = 20</span> طريقة.</div>",
+                answer: "مثال 4: <span class=\"math\">7,980</span>  |  مثال 5: <span class=\"math\">20</span>"
               }
             ]
           },
@@ -1711,9 +1751,10 @@
             guide: [
               {
                 label: "ص8 — تنبيه مطبعي",
-                warn: true,
                 title: "تصحيح صيغة علاقة باسكال بالجدول",
-                body: "بالملزمة ص8 مكتوبة بالغلط <span class=\"math\">C(n, -1r-1) + C(n, -1r)</span>. الصيغة الصحيحة (والمطبقة بالمثال نفسه بصفها) هي: <span class=\"math\">C(n, r) = C(n−1, r−1) + C(n−1, r)</span>."
+                warn: true,
+                body: "<div class=\"g-sub\">العلاقة الصحيحة (مع تحقق رقمي):</div><div class=\"g-step\">الصيغة المطبوعة غلط بالملزمة ص8 هي: <span class=\"math\">C(n, -1r-1) + C(n, -1r)</span>.</div><div class=\"g-step\">الصيغة الصحيحة: <span class=\"math\">C(n, r) = C(n−1, r−1) + C(n−1, r)</span>.</div><div class=\"g-step\"><strong>مثال التحقق من الملزمة نفسها:</strong> عند <span class=\"math\">n=5, r=2</span>:<br>الطرف الأيمن = <span class=\"math\">C(4,1) + C(4,2) = 4 + 6 = 10</span>، والطرف الأيسر = <span class=\"math\">C(5,2) = (5×4)/2 = 10</span> ✔.</div>",
+                answer: "<span class=\"math\">C(n, r) = C(n−1, r−1) + C(n−1, r)</span>"
               }
             ]
           },
@@ -1730,7 +1771,8 @@
               {
                 label: "ص5 و ص7 — أمثلة 6 و 13 و 14",
                 title: "باسورد من 8 رموز، خطوط سميكة/متوسطة/رفيعة، وترتيب 2,2,2,2,4,5,3,3",
-                body: "• مثال 6 (4 حروف كبيرة + 2 أرقام + 2 رموز): <span class=\"math\">8! / (4!×2!×2!) = 420</span>.<br>• مثال 13 (4+3+2 = 9 خطوط): <span class=\"math\">9! / (4!×3!×2!) = 1260</span>.<br>• مثال 14 (الرقم 2 مكرر 4 مرات، 3 مكرر مرتين، 4 و5 مرة وحدة): <span class=\"math\">8! / (4!×2!×2!)</span> — تنبيه: الرقم 4 و5 مختلفين! فالصحيح رياضياً هو <span class=\"math\">8! / (4!×2!×1!×1!) = 840</span>، بينما الملزمة حطت <span class=\"math\">2!</span> بدل <span class=\"math\">1!×1!</span> وطلعت 420 (انتبه وراجع دكتورك بهذا الرقم!)."
+                body: "<div class=\"g-sub\">قانون التباديل للعناصر المتكررة: <span class=\"math\">n! / (n₁! × n₂! × ... × nₖ!)</span> حيث <span class=\"math\">n = n₁+n₂+...+nₖ</span>.</div><div class=\"g-step\"><strong>مثال 6 (باسورد 8 رموز: 4 حروف كبيرة، 2 أرقام، 2 رموز):</strong><br><span class=\"math\">8! / (4! × 2! × 2!) = 40,320 / (24 × 2 × 2) = 40,320 / 96 = 420</span>.</div><div class=\"g-step\"><strong>مثال 13 (9 خطوط: 4 سميكة، 3 متوسطة، 2 رفيعة):</strong><br><span class=\"math\">9! / (4! × 3! × 2!) = 362,880 / (24 × 6 × 2) = 362,880 / 288 = 1,260</span>.</div><div class=\"g-step\"><strong>مثال 14 (الأرقام: 2, 2, 2, 2, 4, 5, 3, 3):</strong> نعد تكرار كل رقم: الرقم <strong>2</strong> مكرر <strong>4</strong> مرات، الرقم <strong>3</strong> مكرر <strong>2</strong> مرتين، الرقم <strong>4</strong> مرة <strong>1</strong>، والرقم <strong>5</strong> مرة <strong>1</strong>.<br>• <strong>الصحيح رياضياً:</strong> <span class=\"math\">8! / (4! × 2! × 1! × 1!) = 40,320 / 48 = 840</span>.</div><div class=\"g-note\">تنبيه لمثال 14 بالملزمة ص7: الملزمة قسمت على <span class=\"math\">4!×2!×2!</span> وطلعت <span class=\"math\">420</span> كأن 4 و5 متشابهين! بالامتحان راجع صياغة دكتورك وانتبه إن 4 و5 مختلفين.</div>",
+                answer: "مثال 6: <span class=\"math\">420</span>  |  مثال 13: <span class=\"math\">1,260</span>  |  مثال 14: <span class=\"math\">840</span> (بالملزمة <span class=\"math\">420</span>)"
               }
             ]
           },
@@ -1757,8 +1799,8 @@
               {
                 label: "ص7 — مثال 12",
                 title: "رمز ZIP من 5 خانات (0..9) بدون تكرار ولا يبدأ بـ 0",
-                body: "الخانة الأولى ما تاخذ 0، يعني 9 خيارات (<span class=\"math\">1..9</span>). باقي 4 خانات من أصل 9 أرقام متبقية (رجع الصفر ضمنها!) ⇒ <span class=\"math\">9 × P(9,4) = 9 × (9!/5!) = 9 × 3024</span>.",
-                answer: "27,216 رمز"
+                body: "<div class=\"g-sub\">المعطيات: 10 أرقام متاحة (<span class=\"math\">0..9</span>)، طول الرمز 5 خانات، ممنوع التكرار، وممنوع تبدأ الخانة الأولى بصفر.</div><div class=\"g-step\"><strong>1) الخانة الأولى (المشروطة):</strong> ما تاخذ 0 ← يبقى <span class=\"math\">1..9</span> يعني <strong>9 خيارات</strong>.</div><div class=\"g-step\"><strong>2) الخانات الـ 4 المتبقية:</strong> بعد ما أخذنا رقم واحد للأولى، بقى عندنا <strong>9 أرقام</strong> (8 من <span class=\"math\">1..9</span> + الصفر اللي رجع مسموح هنا!). نرتب 4 منها بالتباديل: <span class=\"math\">P(9, 4) = 9 × 8 × 7 × 6 = 3,024</span>.</div><div class=\"g-step\"><strong>3) نضرب:</strong> <span class=\"math\">9 × 3,024 = 27,216</span>.</div><div class=\"g-note\">غلطة شائعة: بعض الطلاب يظنون الخانة الثانية تاخذ 8! لا — الصفر ما انأخذ بالأولى، فينضم للمتاح بالثانية ويصير عدد المتاح 9 مو 8.</div>",
+                answer: "<span class=\"math\">27,216</span> رمز ZIP"
               }
             ]
           },
@@ -1785,8 +1827,8 @@
               {
                 label: "ص5 — مثال 7",
                 title: "4 راوترات معاً + 5 سويتشات في صف واحد",
-                body: "نعتبر الـ 4 راوترات <strong>كتلة وحدة</strong>، فيصير عدنا <span class=\"math\">1 + 5 = 6</span> وحدات تترتب بـ <span class=\"math\">6!</span>. وبداخل الكتلة الـ 4 راوترات تترتب بيناتها بـ <span class=\"math\">4!</span>.",
-                answer: "6! × 4! = 720 × 24 = 17,280"
+                body: "<div class=\"g-sub\">طريقة الكتلة (Block Method): أي عناصر لازم تبقى «معاً» نربطها بحبل ونعتبرها <strong>عنصر واحد</strong>.</div><div class=\"g-step\"><strong>1) نربط الـ 4 راوترات ككتلة وحدة:</strong> يصير عدنا <span class=\"math\">1</span> (كتلة الراوترات) + <span class=\"math\">5</span> (سويتشات) = <strong>6 أشياء</strong>.</div><div class=\"g-step\"><strong>2) ترتيب الأشياء الـ 6 في الصف:</strong> <span class=\"math\">6! = 6×5×4×3×2×1 = 720</span> طريقة.</div><div class=\"g-step\"><strong>3) الترتيب الداخلي داخل الكتلة:</strong> الـ 4 راوترات نفسها تتبدل أماكنها بيناتها بـ <span class=\"math\">4! = 4×3×2×1 = 24</span> طريقة.</div><div class=\"g-step\"><strong>4) نضرب:</strong> <span class=\"math\">720 × 24 = 17,280</span>.</div>",
+                answer: "<span class=\"math\">6! × 4! = 17,280</span>"
               }
             ]
           },
@@ -1803,13 +1845,14 @@
               {
                 label: "ص6 — أمثلة 9 و 10",
                 title: "ترتيب 4 أنواع كتب (3، 4، 5، 3) بحيث كل مادة سويةً",
-                body: "عدد ترتيب المجموعات الـ4 = <span class=\"math\">4!</span>، والترتيب الداخلي لكل مادة = <span class=\"math\">3! × 4! × 5! × 3!</span>. الناتج <span class=\"math\">24×6×24×120×6 = 2,488,320</span>."
+                body: "<div class=\"g-sub\">هنا كل مادة تترتب ككتلة، فنضرب (ترتيب الكتل) × (الترتيب الداخلي لكل كتلة):</div><div class=\"g-step\"><strong>1) ترتيب الـ 4 مواد ككتل على الرف:</strong> <span class=\"math\">4! = 24</span>.</div><div class=\"g-step\"><strong>2) الترتيب الداخلي لكل مادة:</strong> <span class=\"math\">3! = 6</span>، <span class=\"math\">4! = 24</span>، <span class=\"math\">5! = 120</span>، <span class=\"math\">3! = 6</span>.</div><div class=\"g-step\"><strong>3) نضرب كل الأرقام:</strong> <span class=\"math\">24 × 6 × 24 × 120 × 6 = 2,488,320</span>.</div>",
+                answer: "<span class=\"math\">2,488,320</span> طريقة"
               },
               {
                 label: "ص13 — مثال 23 (ما مشروح كامل بفيديو واحد)",
                 title: "اختيار 4 رياضيات، 3 كيمياء، 3 فيزياء، 4 اقتصاد من (5، 4، 3، 5)",
-                body: "الخطوة الأولى نختار الكتب بالتوافيق: <span class=\"math\">C(5,4)×C(4,3)×C(3,3)×C(5,4) = 5×4×1×5 = 100</span>.<br>1) <strong>الترتيب داخل المادة مو مهم:</strong> نرتب فقط الـ 4 مواد ككتل ⇒ <span class=\"math\">4! × 100 = 2,400</span>.<br>2) <strong>الترتيب داخل المادة مهم:</strong> نضرب كل مادة بمضروب عدد كتبها المختارة ⇒ <span class=\"math\">4! × (5×4!) × (4×3!) × (1×3!) × (5×4!)</span>.",
-                answer: "(1) 2,400  |  (2) 49,766,400"
+                body: "<div class=\"g-sub\">هالسؤال مرحلتين: أولاً <strong>اختيار</strong> (توافيق)، وثانياً <strong>ترتيب</strong> (تباديل/مضروب). انتبه دائماً للشرط: هل الترتيب داخل المادة مهم لو لا؟</div><div class=\"g-step\"><strong>الخطوة 1 — اختيار الكتب بالتوافيق (ثابتة للحالتين):</strong><br><span class=\"math\">C(5,4) = 5</span>، <span class=\"math\">C(4,3) = 4</span>، <span class=\"math\">C(3,3) = 1</span>، <span class=\"math\">C(5,4) = 5</span>.<br>عدد طرق الاختيار = <span class=\"math\">5 × 4 × 1 × 5 = 100</span>.</div><div class=\"g-step\"><strong>الحالة (1) — الترتيب داخل المادة غير مهم:</strong> نرتب فقط الـ 4 مواد ككتل (<span class=\"math\">4! = 24</span>) ونضرب بالاختيار:<br><span class=\"math\">24 × 100 = 2,400</span>.</div><div class=\"g-step\"><strong>الحالة (2) — الترتيب داخل المادة مهم:</strong> نضرب كل اختيار بمضروب عدد الكتب المختارة من نفس المادة:<br>• رياضيات: <span class=\"math\">5 × 4! = 5 × 24 = 120</span><br>• كيمياء: <span class=\"math\">4 × 3! = 4 × 6 = 24</span><br>• فيزياء: <span class=\"math\">1 × 3! = 1 × 6 = 6</span><br>• اقتصاد: <span class=\"math\">5 × 4! = 5 × 24 = 120</span><br>المجموع: <span class=\"math\">4! × (120 × 24 × 6 × 120) = 24 × 2,073,600 = 49,766,400</span>.</div>",
+                answer: "(1) <span class=\"math\">2,400</span>  |  (2) <span class=\"math\">49,766,400</span>"
               }
             ]
           },
@@ -1825,10 +1868,10 @@
             guide: [
               {
                 label: "ص6 — مثال 8 (تنبيه صياغة)",
-                warn: true,
                 title: "4 أولاد و 3 بنات بحيث لا يتجاور ولدان",
-                body: "الحل الموجود بالملزمة يرسم <span class=\"math\">G B G B G B G</span> (4 بنات و3 أولاد)، لكن الصيغة مكتوبة 4 أولاد و3 بنات، فالترتيب الصح هو <span class=\"math\">B G B G B G B</span> (تبديل أماكن فقط — ونفس الناتج الحسابي): 4 أولاد بـ <span class=\"math\">4!</span> و 3 بنات بـ <span class=\"math\">3!</span>.",
-                answer: "4! × 3! = 24 × 6 = 144"
+                warn: true,
+                body: "<div class=\"g-sub\">طريقة الفراغات (Gap Method): لمنع تجاور فئة معينة، نرتب الفئة <strong>الثانية</strong> أولاً ثم نضع الفئة المشروطة بالفراغات بينها.</div><div class=\"g-step\"><strong>1) نضع الـ 3 بنات (<span class=\"math\">G</span>) ونرتبهم:</strong> <span class=\"math\">G _ G _ G</span> ← عدنا فقط مكانين وسطيين + مكانين بالطرفين = <strong>4 فراغات</strong> بالضبط!</div><div class=\"g-step\"><strong>2) لأن عدنا 4 أولاد (<span class=\"math\">B</span>) و4 فراغات فقط:</strong> الشكل الإجباري الوحيد هو <span class=\"math\">B G B G B G B</span>.</div><div class=\"g-step\"><strong>3) نرتب الأولاد الـ 4 بـ <span class=\"math\">4! = 24</span>، ونرتب البنات الـ 3 بـ <span class=\"math\">3! = 6</span>.</strong></div><div class=\"g-step\"><strong>4) نضرب:</strong> <span class=\"math\">24 × 6 = 144</span>.</div><div class=\"g-note\">تنبيه على الملزمة ص6: الرسم المطبوع هو <span class=\"math\">G B G B G B G</span> (يعني 4 بنات و3 أولاد!) رغم النص يقول 4 أولاد و3 بنات. التبديل يبقي الجواب نفسه <span class=\"math\">144</span>، لكن بالامتحان ارسم <span class=\"math\">B G B G B G B</span>.</div>",
+                answer: "<span class=\"math\">4! × 3! = 144</span>"
               }
             ]
           },
@@ -1845,8 +1888,8 @@
               {
                 label: "ص6 — مثال 11",
                 title: "كلمة REMAINS — حروف العلة بالمواقع الفردية فقط",
-                body: "عدد الحروف 7، المواقع الفردية 4 (الأول، الثالث، الخامس، السابع). حروف العلة 3 (<span class=\"math\">E, A, I</span>) ترتب بـ 4 أماكن فردية: <span class=\"math\">P(4,3) = 4×3×2 = 24</span>. تبقى 4 أماكن للحروف الساكنة الـ4 (<span class=\"math\">R, M, N, S</span>): <span class=\"math\">P(4,4) = 4! = 24</span>.",
-                answer: "24 × 24 = 576"
+                body: "<div class=\"g-sub\">المعطيات: كلمة <span class=\"math\">REMAINS</span> فيها <strong>7 حروف مختلفة</strong>: 3 حروف علة (<span class=\"math\">E, A, I</span>) و4 حروف ساكنة (<span class=\"math\">R, M, N, S</span>).</div><div class=\"g-step\"><strong>1) نحدد المواقع الفردية من 1 إلى 7:</strong> المواقع الفردية هي <span class=\"math\">1, 3, 5, 7</span> ← عددها <strong>4 مواقع</strong>.</div><div class=\"g-step\"><strong>2) نضع حروف العلة الـ 3 داخل الـ 4 مواقع الفردية (الترتيب مهم):</strong><br><span class=\"math\">P(4, 3) = 4 × 3 × 2 = 24</span> طريقة.</div><div class=\"g-step\"><strong>3) نحسب الأماكن المتبقية للحروف الساكنة:</strong> من 7 مواقع أخذنا 3 ← بقى <strong>4 مواقع</strong> (3 زوجية + موقع فردي واحد فاضي). نرتب الـ 4 حروف ساكنة فيها:<br><span class=\"math\">P(4, 4) = 4! = 24</span> طريقة.</div><div class=\"g-step\"><strong>4) نضرب المرحلتين:</strong> <span class=\"math\">24 × 24 = 576</span>.</div><div class=\"g-note\">الفيديو يشرح نفس القاعدة بالضبط على كلمة DETAIL (المواقع الفردية = أولاً حروف العلة، ثم الباقي للساكنة).</div>",
+                answer: "<span class=\"math\">24 × 24 = 576</span> كلمة"
               }
             ]
           },
@@ -1873,19 +1916,20 @@
               {
                 label: "ص9–10 — أمثلة 15 إلى 19",
                 title: "PCB، الأقلام، السيرفرات، الشطرنج، وروابط الشبكة",
-                body: "• مثال 15 (5 قطع متماثلة بـ 8 أماكن): <span class=\"math\">C(8,5) = 56</span>.<br>• مثال 16 (أقلام) و17 (سيرفرات): <span class=\"math\">C(5,2)×C(3,2)×C(4,2) = 10×3×6 = 180</span>.<br>• مثال 18 (6 أصدقاء شطرنج) و19 (6 عقد شبكة links): كل مباراتين أو رابط بين 2 فقط ⇒ <span class=\"math\">C(6,2) = 15</span>."
+                body: "<div class=\"g-sub\">كل هالأمثلة تستخدم <strong>التوافيق C(n,r)</strong> لأن الترتيب ما يفرق!</div><div class=\"g-step\"><strong>مثال 15 (PCB — 5 قطع متماثلة بـ 8 أماكن):</strong> <span class=\"math\">C(8,5) = C(8,3) = (8×7×6)/(3×2×1) = 56</span>.</div><div class=\"g-step\"><strong>مثال 16 (أقلام) ومثال 17 (سيرفرات):</strong> نختار من كل نوع ثم نضرب:<br><span class=\"math\">C(5,2) × C(3,2) × C(4,2) = 10 × 3 × 6 = 180</span>.</div><div class=\"g-step\"><strong>مثال 18 (6 أصدقاء شطرنج) ومثال 19 (6 عقد شبكة):</strong> كل مباراة أو كل رابط مباشر (full-mesh link) يربط بين <strong>2 فقط</strong> ← <span class=\"math\">C(6,2) = (6×5)/2 = 15</span>.</div>",
+                answer: "مثال 15: <span class=\"math\">56</span>  |  16–17: <span class=\"math\">180</span>  |  18–19: <span class=\"math\">15</span>"
               },
               {
                 label: "ص11 — مثال 20",
                 title: "10 أسئلة (5 من A و5 من B)، نختار 6 (على الأقل 2 من كل قسم)",
-                body: "الحالات الممكنة: (2A و4B) أو (3A و3B) أو (4A و2B) ⇒ <span class=\"math\">C(5,2)C(5,4) + C(5,3)C(5,3) + C(5,4)C(5,2) = 50 + 100 + 50</span>.",
-                answer: "200 طريقة"
+                body: "<div class=\"g-sub\">نحصر كل الحالات الممكنة اللي تحقق الشرطين معاً (المجموع 6، ومن كل قسم ≥ 2)، ثم نجمعهم لأن الحالات متنافية (OR ⇒ +):</div><div class=\"g-step\"><strong>الحالة 1 (2 من A و4 من B):</strong> <span class=\"math\">C(5,2) × C(5,4) = 10 × 5 = 50</span>.</div><div class=\"g-step\"><strong>الحالة 2 (3 من A و3 من B):</strong> <span class=\"math\">C(5,3) × C(5,3) = 10 × 10 = 100</span>.</div><div class=\"g-step\"><strong>الحالة 3 (4 من A و2 من B):</strong> <span class=\"math\">C(5,4) × C(5,2) = 5 × 10 = 50</span>.</div><div class=\"g-step\"><strong>المجموع الكلي:</strong> <span class=\"math\">50 + 100 + 50 = 200</span> طريقة.</div><div class=\"g-note\">ليش ما أخذنا (1A و5B)؟ لأن الشرط يقول «على الأقل 2 من كل قسم»!</div>",
+                answer: "<span class=\"math\">200</span> طريقة"
               },
               {
                 label: "ص11–12 — مثال 21 و 22",
                 title: "لجنة 5 أشخاص (6 رجال، 4 نساء) + الرسوب في 4 مواد",
-                body: "• مثال 21 (على الأقل امرأتين): (2ن،3ر) + (3ن،2ر) + (4ن،1ر) = <span class=\"math\">120+60+6 = 186</span>.<br>• مثال 21 (على الأكثر امرأتين): (2ن،3ر) + (1ن،4ر) + (0ن،5ر) = <span class=\"math\">120+60+6 = 186</span>.<br>• مثال 22 (يرسب إذا رسب بمادة وحدة على الأقل من 4): <span class=\"math\">C(4,1)+C(4,2)+C(4,3)+C(4,4) = 4+6+4+1</span>.",
-                answer: "مثال 21: 186 و 186  |  مثال 22: 15"
+                body: "<div class=\"g-sub\">مثال 21 — لجنة من 5 (متاح: 6 رجال و4 نساء)</div><div class=\"g-step\"><strong>أ) على الأقل امرأتين (≥ 2 نساء):</strong><br>• 2ن،3ر: <span class=\"math\">C(4,2)×C(6,3) = 6×20 = 120</span><br>• 3ن،2ر: <span class=\"math\">C(4,3)×C(6,2) = 4×15 = 60</span><br>• 4ن،1ر: <span class=\"math\">C(4,4)×C(6,1) = 1×6 = 6</span><br>المجموع = <span class=\"math\">120 + 60 + 6 = 186</span>.</div><div class=\"g-step\"><strong>ب) على الأكثر امرأتين (≤ 2 نساء):</strong><br>• 2ن،3ر: <span class=\"math\">C(4,2)×C(6,3) = 6×20 = 120</span><br>• 1ن،4ر: <span class=\"math\">C(4,1)×C(6,4) = 4×15 = 60</span><br>• 0ن،5ر: <span class=\"math\">C(4,0)×C(6,5) = 1×6 = 6</span><br>المجموع = <span class=\"math\">120 + 60 + 6 = 186</span>.</div><div class=\"g-sub\">مثال 22 — طرق الرسوب في 4 مواد</div><div class=\"g-step\">الطالب يرسب إذا رسب بمادة <strong>واحدة على الأقل</strong> (1، 2، 3، أو 4 مواد):</div><div class=\"g-step\"><span class=\"math\">C(4,1) + C(4,2) + C(4,3) + C(4,4) = 4 + 6 + 4 + 1 = 15</span> طريقة. <em>(تحقق بالمتممة: <span class=\"math\">2⁴ − 1 = 16 − 1 = 15</span>!)</em></div>",
+                answer: "مثال 21: <span class=\"math\">186</span> و <span class=\"math\">186</span>  |  مثال 22: <span class=\"math\">15</span>"
               }
             ]
           },
@@ -1902,8 +1946,8 @@
               {
                 label: "ص12 — مثال",
                 title: "تكوين كلمات من 3 حروف ساكنة (من 5) و 2 علة (من 4)",
-                body: "أولاً نختار الحروف بالتوافيق: <span class=\"math\">C(5,3) = 10</span> و <span class=\"math\">C(4,2) = 6</span>. ثانياً نرتب الـ 5 حروف المختارة بالتباديل: <span class=\"math\">P(5,5) = 5! = 120</span>.",
-                answer: "120 × 6 × 10 = 7,200 كلمة"
+                body: "<div class=\"g-sub\">القاعدة الذهبية: أي سؤال يطلب «تشكيل كلمة/رمز» من مجموعتين: <strong>أولاً نختار (C)</strong>، ثم <strong>نرتب المختار (P / n!)</strong>.</div><div class=\"g-step\"><strong>1) اختيار 3 حروف ساكنة من 5:</strong> <span class=\"math\">C(5,3) = (5×4)/2 = 10</span>.</div><div class=\"g-step\"><strong>2) اختيار 2 حروف علة من 4:</strong> <span class=\"math\">C(4,2) = (4×3)/2 = 6</span>.</div><div class=\"g-step\"><strong>3) ترتيب الـ 5 حروف المختارة لتكوين كلمات:</strong> <span class=\"math\">P(5,5) = 5! = 120</span>.</div><div class=\"g-step\"><strong>4) نضرب الكل:</strong> <span class=\"math\">10 × 6 × 120 = 7,200</span> كلمة.</div>",
+                answer: "<span class=\"math\">7,200</span> كلمة"
               }
             ]
           },
@@ -1923,14 +1967,14 @@
               {
                 label: "Ex 1 — ص1",
                 title: "مختبر الألياف الضوئية (7 single-mode و 5 multi-mode)",
-                body: "نختار 3 من single-mode و 2 من multi-mode:<br>• (a) الاختيار فقط (توافيق × ضرب): <span class=\"math\">C(7,3) × C(5,2) = 35 × 10 = 350</span>.<br>• (b) الاختيار ثم الترتيب المتسلسل (<em>labeled sequence</em>): <span class=\"math\">P(5,5) × 350 = 120 × 350 = 42,000</span>.",
-                answer: "(a) 350  |  (b) 42,000"
+                body: "<div class=\"g-sub\">المطلوب: تكوين تجربة باستخدام 3 ألياف single-mode و2 multi-mode.</div><div class=\"g-step\"><strong>(a) الاختيار فقط (الترتيب غير مهم ⇒ توافيق × ضرب):</strong><br>• اختيار 3 من 7: <span class=\"math\">C(7,3) = (7×6×5)/(3×2×1) = 35</span>.<br>• اختيار 2 من 5: <span class=\"math\">C(5,2) = (5×4)/(2×1) = 10</span>.<br>• المجموع: <span class=\"math\">35 × 10 = 350</span> طريقة.</div><div class=\"g-step\"><strong>(b) الاختيار ثم الترتيب المتسلسل (<em>labeled sequence</em>):</strong><br>صار عدنا 5 ألياف مختارة، نرتبهم بـ <span class=\"math\">P(5,5) = 5! = 120</span> ← <span class=\"math\">120 × 350 = 42,000</span> ترتيب.</div>",
+                answer: "(a) <span class=\"math\">350</span>  |  (b) <span class=\"math\">42,000</span>"
               },
               {
                 label: "Ex 2 — ص2",
                 title: "ترتيب مكونات ضوئية على راك (مشابه لـ Example 23 ص13)",
-                body: "المتاح: 6، 5، 4، 3. المختار: 3، 4، 2، 3.<br>• (1) الترتيب داخل النوع غير مهم: <span class=\"math\">4! × (C(6,3)×C(5,4)×C(4,2)×C(3,3)) = 24 × 600 = 14,400</span>.<br>• (2) الترتيب داخل النوع مهم: <span class=\"math\">4! × (20×3!) × (5×4!) × (6×2!) × (1×3!) = 24×120×120×12×6</span>.",
-                answer: "(1) 14,400  |  (2) 24,883,200"
+                body: "<div class=\"g-sub\">المتاح: 6 transceivers، 5 patch cords، 4 splitters، 3 connectors.<br>المختار: 3، 4، 2، 3 — بحيث كل نوع متجمع سويةً (4 كتل).</div><div class=\"g-step\"><strong>الخطوة الثابتة — الاختيار بالتوافيق:</strong><br><span class=\"math\">C(6,3) = 20</span>، <span class=\"math\">C(5,4) = 5</span>، <span class=\"math\">C(4,2) = 6</span>، <span class=\"math\">C(3,3) = 1</span> ← <span class=\"math\">20 × 5 × 6 × 1 = 600</span>.</div><div class=\"g-step\"><strong>(1) الترتيب داخل النوع غير مهم:</strong> نرتب فقط الـ 4 كتل (<span class=\"math\">4! = 24</span>) × الاختيار:<br><span class=\"math\">24 × 600 = 14,400</span>.</div><div class=\"g-step\"><strong>(2) الترتيب داخل النوع مهم:</strong> نضرب كل توافيق بمضروب عدد العناصر المختارة منه:<br>• <span class=\"math\">20 × 3! = 20 × 6 = 120</span><br>• <span class=\"math\">5 × 4! = 5 × 24 = 120</span><br>• <span class=\"math\">6 × 2! = 6 × 2 = 12</span><br>• <span class=\"math\">1 × 3! = 1 × 6 = 6</span><br>المجموع: <span class=\"math\">4! × 120 × 120 × 12 × 6 = 24 × 1,036,800 = 24,883,200</span>.</div>",
+                answer: "(1) <span class=\"math\">14,400</span>  |  (2) <span class=\"math\">24,883,200</span>"
               }
             ]
           }
@@ -1956,7 +2000,7 @@
               {
                 label: "ص2–4 — خطوات الملزمة",
                 title: "أمثلة Brute-Force (l=5) و AES-256 Latency (l=0.2)",
-                body: "تبدأ بأصغر قيمة <span class=\"math\">S</span> ثم تضيف <span class=\"math\">l − 1</span> (بالأعداد العشرية مثل 0.2، الفئة 2.2 ← 2.3). مركز الفئة دائماً <span class=\"math\">(الحد الأدنى + الأعلى) / 2</span>. *(ملاحظة: ص2 تذكر أيضاً <span class=\"math\">l = L − S + 1</span> كصيغة إضافية إذا ما انطاك طول الفئة ولا عدد الفئات.)*"
+                body: "<div class=\"g-sub\">قاعدة بناء الفئات المتصلة خطوة بخطوة:</div><div class=\"g-step\"><strong>1) إذا كانت البيانات صحيحة (مثل Brute-Force، <span class=\"math\">l = 5</span>):</strong> نبدأ بأصغر قيمة <span class=\"math\">S</span> ثم نضيف <span class=\"math\">l − 1 = 4</span>. يعني الفئة الأولى <span class=\"math\">S</span> إلى <span class=\"math\">S + 4</span> (حتى تحتوي 5 أعداد صحيحة: <span class=\"math\">S, S+1, S+2, S+3, S+4</span>).</div><div class=\"g-step\"><strong>2) إذا كانت البيانات عشرية (مثل AES-256، منزلة عشرية وحدة و<span class=\"math\">l = 0.2</span>):</strong> نضيف <span class=\"math\">l − 0.1 = 0.1</span>. فمثلاً تبدأ <span class=\"math\">2.2 – 2.3</span> ثم <span class=\"math\">2.4 – 2.5</span> وهكذا.</div><div class=\"g-step\"><strong>3) مركز الفئة دائماً:</strong> <span class=\"math\">Xᵢ = (الحد الأدنى + الحد الأعلى) / 2</span> (مثلاً لـ <span class=\"math\">2.2 – 2.3</span> مركزها <span class=\"math\">2.25</span>).</div><div class=\"g-note\">صيغة إضافية بص2: إذا ما انطاك طول الفئة ولا عددها، تذكر صيغة المدى <span class=\"math\">R = L − S</span> أو <span class=\"math\">L − S + 1</span> للبيانات المنفصلة.</div>"
               }
             ]
           },
@@ -2012,9 +2056,9 @@
             guide: [
               {
                 label: "ص6 — تنبيه على الرسم",
-                warn: true,
                 title: "فرق بسيط برسمة ص6 داخل الملزمة",
-                body: "الرسمة اليمنى بص6 مكتوب فوقها <em>Frequency Polygon (Ogive)</em> لكنها راسمة التكرار العادي (<span class=\"math\">8,12,15,40,2</span>) مقابل مركز الفئة — وهذا مضلع تكراري (Frequency Polygon). بالامتحان إذا طلب منك <strong>Ogive</strong> ارسم <strong>التكرار المتجمع الصاعد</strong> (<span class=\"math\">8,20,35,75,77</span>) مثل ما يوضح الفيديو."
+                warn: true,
+                body: "<div class=\"g-sub\">انتبه قبل ما ترسم بالامتحان:</div><div class=\"g-step\"><strong>الفرق بين المضلع والمنحنى المتجمع:</strong><br>• <strong>Frequency Polygon (المضلع التكراري):</strong> يرسم <strong>التكرار العادي fᵢ</strong> (<span class=\"math\">8, 12, 15, 40, 2</span>) مقابل <strong>مركز الفئة Xᵢ</strong>.<br>• <strong>Ogive (المنحنى المتجمع الصاعد):</strong> يرسم <strong>التكرار المتجمع الصاعد</strong> (<span class=\"math\">8, 20, 35, 75, 77</span>) مقابل <strong>الحد الأعلى للفئة</strong> (يطلع لفوق باستمرار وما ينزل أبد!).</div><div class=\"g-step\">الرسمة اليمنى بص6 بالملزمة مكتوب عليها <em>Ogive</em> بس راسمة الأرقام العادية (<span class=\"math\">8, 12, 15, 40, 2</span>)! بالامتحان اعتمد المتجمع الصاعد (<span class=\"math\">8 → 20 → 35 → 75 → 77</span>) إذا طلب Ogive.</div>"
               }
             ]
           },
@@ -2090,10 +2134,10 @@
             guide: [
               {
                 label: "ص11 — خطأ حسابي بالملزمة!",
-                warn: true,
                 title: "تصحيح حل Homework Example (APT Dwell Time Median)",
-                body: "الخطوات صحيحة: <span class=\"math\">n/2 = 26/2 = 13</span>، الفئة الوسيطية <span class=\"math\">30–34</span>، <span class=\"math\">S=30, l=5, F=8, F_prev=10</span>.<br>بالملزمة مكتوب غلط <span class=\"math\">30 − 25/8 = 26.87</span>! والصحيح بالقانون <span class=\"math\">Me = 30 + (5/8)×(13 − 10) = 30 + 15/8</span>.",
-                answer: "Me = 31.875 يوم (ملاحظة: باستخدام الحد الحقيقي 29.5 يطلع 31.375)"
+                warn: true,
+                body: "<div class=\"g-sub\">قانون الوسيط المبوب: <span class=\"math\">Me = S + (l / F) × (n/2 − F_prev)</span></div><div class=\"g-step\"><strong>1) نحدد ترتيب الوسيط:</strong> <span class=\"math\">n = 26</span> ← <span class=\"math\">n/2 = 26 / 2 = 13</span>.</div><div class=\"g-step\"><strong>2) نحدد الفئة الوسيطية:</strong> هي أول فئة تكرارها المتجمع الصاعد ≥ 13، وهي فئة <span class=\"math\">30 – 34</span> (قبلها متجمع <span class=\"math\">F_prev = 10</span>، وتكرارها <span class=\"math\">F = 8</span>، طول الفئة <span class=\"math\">l = 5</span>).</div><div class=\"g-step\"><strong>3) نعوض بالقانون الصحيح (بالحد الظاهر <span class=\"math\">S = 30</span>):</strong><br><span class=\"math\">Me = 30 + (5 / 8) × (13 − 10) = 30 + (5 × 3) / 8 = 30 + 15/8 = 30 + 1.875 = 31.875</span>.</div><div class=\"g-step\"><strong>(ملاحظة: لو استخدمت الحد الحقيقي <span class=\"math\">S = 29.5</span>):</strong> <span class=\"math\">29.5 + 1.875 = 31.375</span>.</div><div class=\"g-note\">وين الخطأ بالملزمة ص11؟ انكتب طرح بالغلط <span class=\"math\">30 − 25/8 = 26.87</span>! مستحيل الوسيط لفئة <span class=\"math\">30–34</span> يكون <span class=\"math\">26.87</span> — الوسيط <strong>لازم</strong> يقع داخل الفئة الوسيطية نفسها!</div>",
+                answer: "<span class=\"math\">Me = 31.875</span> يوم (وبالحد الحقيقي <span class=\"math\">31.375</span>)"
               }
             ]
           },
@@ -2109,10 +2153,10 @@
             guide: [
               {
                 label: "ص12 — خطأ حسابي بالملزمة!",
-                warn: true,
                 title: "تصحيح مثال المنوال (APT Dwell Time Mode)",
-                body: "الملزمة طلعت <span class=\"math\">d1 = 9−1 = 8</span> و <span class=\"math\">d2 = 9−5 = 4</span> صح، بس عند التعويض كتبت <span class=\"math\">8+1</span> بالمقام بدل <span class=\"math\">8+4</span>!<br>الحل الصحيح: <span class=\"math\">Mo = 25 + (8 / (8+4)) × 5 = 25 + 40/12</span>.",
-                answer: "Mo ≈ 28.33 يوم"
+                warn: true,
+                body: "<div class=\"g-sub\">قانون المنوال المبوب: <span class=\"math\">Mo = S + (d₁ / (d₁ + d₂)) × l</span></div><div class=\"g-step\"><strong>1) الفئة المنوالية:</strong> هي الفئة صاحبة <strong>أعلى تكرار</strong> (<span class=\"math\">f = 9</span>) وهي <span class=\"math\">25 – 29</span> (السابق لها <span class=\"math\">f_prev = 1</span>، واللاحق لها <span class=\"math\">f_next = 5</span>).</div><div class=\"g-step\"><strong>2) حساب الفرقين:</strong><br>• <span class=\"math\">d₁ = 9 − 1 = 8</span><br>• <span class=\"math\">d₂ = 9 − 5 = 4</span>.</div><div class=\"g-step\"><strong>3) نعوض بالقانون (طول الفئة <span class=\"math\">l = 5</span>):</strong><br><span class=\"math\">Mo = 25 + (8 / (8 + 4)) × 5 = 25 + (8 / 12) × 5 = 25 + 40/12 = 25 + 3.333 = 28.33</span>.</div><div class=\"g-note\">وين الخطأ بالملزمة ص12؟ عوضت <span class=\"math\">8 + 1</span> بالمقام (حطت <span class=\"math\">f_prev = 1</span> بدل <span class=\"math\">d₂ = 4</span>) وطلعت <span class=\"math\">29.4</span>!</div>",
+                answer: "<span class=\"math\">Mo ≈ 28.33</span> يوم"
               }
             ]
           },
@@ -2149,7 +2193,8 @@
               {
                 label: "ص13–14 — تأكيد النتائج",
                 title: "مثال RADIUS ومثال Router Queuing Delay",
-                body: "مثال 1 (RADIUS، n=12): <span class=\"math\">X̄ = 102/12 = 8.5</span> و <span class=\"math\">Av = 19/12 ≈ 1.58</span>.<br>مثال 2 (Bufferbloat، n=40): <span class=\"math\">X̄ = 350/40 = 8.75</span> و <span class=\"math\">Av = 197.5/40 = 4.9375</span>. كلاهما مطابق للقانون بالفيديو."
+                body: "<div class=\"g-sub\">القانون: <span class=\"math\">Av = Σ fᵢ |Xᵢ − X̄| / n</span> (لاحظ: القيمة المطلقة <span class=\"math\">| |</span> تخلي كل الفروق <strong>موجبة</strong>، لأن بدونها المجموع يصير صفر!).</div><div class=\"g-step\"><strong>مثال 1 — RADIUS (ص13، <span class=\"math\">n = 12</span>):</strong><br>• الوسط: <span class=\"math\">X̄ = 102 / 12 = 8.5</span> ثانية.<br>• مجموع الفروق المطلقة: <span class=\"math\">Σ fᵢ|Xᵢ − 8.5| = 7.5 + 2.0 + 0.5 + 4.5 + 4.5 = 19.0</span>.<br>• الانحراف المتوسط: <span class=\"math\">Av = 19.0 / 12 ≈ 1.583</span> ثانية.</div><div class=\"g-step\"><strong>مثال 2 — Bufferbloat (ص14، <span class=\"math\">n = 40</span>):</strong><br>• الوسط: <span class=\"math\">X̄ = 350 / 40 = 8.75</span> ms.<br>• مجموع الفروق المطلقة: <span class=\"math\">Σ fᵢ|Xᵢ − 8.75| = 197.5</span>.<br>• الانحراف المتوسط: <span class=\"math\">Av = 197.5 / 40 = 4.9375</span> ms.</div>",
+                answer: "RADIUS: <span class=\"math\">Av ≈ 1.58 s</span>  |  Bufferbloat: <span class=\"math\">Av = 4.9375 ms</span>"
               }
             ]
           },
@@ -2177,7 +2222,8 @@
               {
                 label: "ص15 — تكملة مثال 1",
                 title: "مثال Fiber-Optic Link Throughput (n=20)",
-                body: "الملزمة طلعت <span class=\"math\">V = 2.62 / 20 = 0.131</span> ووقفت. لو طلب الانحراف المعياري خذ الجذر: <span class=\"math\">σ = √0.131 ≈ 0.362 Gbps</span>."
+                body: "<div class=\"g-sub\">القوانين: التباين <span class=\"math\">V = Σ fᵢ(Xᵢ − X̄)² / n</span> ، والانحراف المعياري <span class=\"math\">σ = √V</span>.</div><div class=\"g-step\"><strong>1) الوسط الحسابي:</strong> <span class=\"math\">X̄ = 50.0 / 20 = 2.5</span> Gbps.</div><div class=\"g-step\"><strong>2) التباين من الجدول:</strong> مجموع عمود <span class=\"math\">fᵢ(Xᵢ − X̄)² = 0.50 + 0.36 + 0.24 + 0.27 + 1.25 = 2.62</span>.<br><span class=\"math\">V = 2.62 / 20 = 0.131</span> Gbps².</div><div class=\"g-step\"><strong>3) الانحراف المعياري (المطلوب اللي ما كمّلته الملزمة):</strong> نأخذ الجذر التربيعي:<br><span class=\"math\">σ = √0.131 ≈ 0.3619 ≈ 0.362</span> Gbps.</div>",
+                answer: "<span class=\"math\">V = 0.131</span>  |  <span class=\"math\">σ ≈ 0.362 Gbps</span>"
               }
             ]
           },
@@ -2194,21 +2240,22 @@
             guide: [
               {
                 label: "ص16 — تنبيه حسابي",
-                warn: true,
                 title: "تصحيح جمع جدول SOC MTTR (n=100)",
-                body: "مجموع عمود <span class=\"math\">f·X</span> بالملزمة هو <span class=\"math\">92+126+476+285+336 = 1315</span> (مو 1407). فالقيم الدقيقة هي: <span class=\"math\">X̄ = 13.15</span>، مجموع <span class=\"math\">f(X−X̄)² = 4352.75</span>، <span class=\"math\">V = 43.53</span>، <span class=\"math\">σ ≈ 6.60</span>."
+                warn: true,
+                body: "<div class=\"g-sub\">فحص خطوة بخطوة لكل صف من الجدول:</div><div class=\"g-step\"><strong>1) جمع عمود <span class=\"math\">fᵢ Xᵢ</span> الصحيح:</strong><br><span class=\"math\">92 + 126 + 476 + 285 + 336 = 1,315</span> <em>(مو 1,407 مثل ما كاتبة الملزمة!)</em>.</div><div class=\"g-step\"><strong>2) الوسط الحسابي الدقيق:</strong> <span class=\"math\">X̄ = 1,315 / 100 = 13.15</span> ساعة.</div><div class=\"g-step\"><strong>3) حساب <span class=\"math\">fᵢ(Xᵢ − 13.15)²</span> لكل فئة:</strong><br>• 2–6 (X=4, f=23): <span class=\"math\">23 × 83.7225 = 1,925.62</span><br>• 7–11 (X=9, f=14): <span class=\"math\">14 × 17.2225 = 241.12</span><br>• 12–16 (X=14, f=34): <span class=\"math\">34 × 0.7225 = 24.57</span><br>• 17–21 (X=19, f=15): <span class=\"math\">15 × 34.2225 = 513.34</span><br>• 22–26 (X=24, f=14): <span class=\"math\">14 × 117.7225 = 1,648.12</span><br>المجموع الدقيق = <span class=\"math\">4,352.75</span>.</div><div class=\"g-step\"><strong>4) التباين والانحراف المعياري:</strong><br><span class=\"math\">V = 4,352.75 / 100 = 43.5275 ≈ 43.53</span>، <span class=\"math\">σ = √43.5275 ≈ 6.60</span> ساعة.</div>",
+                answer: "<span class=\"math\">X̄ = 13.15</span>  |  <span class=\"math\">V ≈ 43.53</span>  |  <span class=\"math\">σ ≈ 6.60 h</span>"
               },
               {
                 label: "ص17 — حل Practice Exercise 1",
                 title: "هجمات Botnet (40 ساعة، طول الفئة l=5)",
-                body: "أصغر قيمة <span class=\"math\">7</span> وأكبر قيمة <span class=\"math\">43</span>. الفئات والتكرارات: <span class=\"math\">7–11 (6)</span>، <span class=\"math\">12–16 (9)</span>، <span class=\"math\">17–21 (7)</span>، <span class=\"math\">22–26 (7)</span>، <span class=\"math\">27–31 (7)</span>، <span class=\"math\">32–36 (2)</span>، <span class=\"math\">37–41 (1)</span>، <span class=\"math\">42–46 (1)</span>. بمراكز الفئات (<span class=\"math\">9,14,19,24,29,34,39,44</span>):",
-                answer: "X̄ = 20.875  |  V ≈ 75.86  |  σ ≈ 8.71"
+                body: "<div class=\"g-sub\">المعطيات: <span class=\"math\">n = 40</span> قراءة، أصغر قيمة = <span class=\"math\">7</span>، أكبر قيمة = <span class=\"math\">43</span>، وطول الفئة <span class=\"math\">l = 5</span>.</div><div class=\"g-step\"><strong>1) تكوين الفئات (بإضافة <span class=\"math\">l − 1 = 4</span>) وجمع <span class=\"math\">f</span> و<span class=\"math\">fX</span>:</strong><br>• 7–11: <span class=\"math\">X=9, f=6, fX=54</span><br>• 12–16: <span class=\"math\">X=14, f=9, fX=126</span><br>• 17–21: <span class=\"math\">X=19, f=7, fX=133</span><br>• 22–26: <span class=\"math\">X=24, f=7, fX=168</span><br>• 27–31: <span class=\"math\">X=29, f=7, fX=203</span><br>• 32–36: <span class=\"math\">X=34, f=2, fX=68</span><br>• 37–41: <span class=\"math\">X=39, f=1, fX=39</span><br>• 42–46: <span class=\"math\">X=44, f=1, fX=44</span><br>التحقق: <span class=\"math\">Σf = 40</span> ✔، <span class=\"math\">ΣfX = 835</span> ✔.</div><div class=\"g-step\"><strong>2) الوسط الحسابي:</strong> <span class=\"math\">X̄ = 835 / 40 = 20.875</span>.</div><div class=\"g-step\"><strong>3) مجموع <span class=\"math\">f(X − 20.875)²</span>:</strong><br><span class=\"math\">846.09 + 425.39 + 24.61 + 68.36 + 462.11 + 344.53 + 328.52 + 534.77 = 3,034.375</span>.</div><div class=\"g-step\"><strong>4) التباين والانحراف المعياري:</strong><br><span class=\"math\">V = 3,034.375 / 40 = 75.8594 ≈ 75.86</span>، <span class=\"math\">σ = √75.8594 ≈ 8.71</span>.</div>",
+                answer: "<span class=\"math\">X̄ = 20.875</span>  |  <span class=\"math\">V ≈ 75.86</span>  |  <span class=\"math\">σ ≈ 8.71</span>"
               },
               {
                 label: "ص17 — حل Practice Exercise 2",
                 title: "ثغرات 20 خادم سحابي (Cloud Servers)",
-                body: "البيانات: <span class=\"math\">(1,3), (3,6), (4,5), (5,3), (8,3)</span>.<br>• المدى: <span class=\"math\">8 − 1 = 7</span><br>• الوسط: <span class=\"math\">(3+18+20+15+24)/20 = 80/20 = 4.0</span><br>• الانحراف المتوسط: <span class=\"math\">(3×3 + 6×1 + 5×0 + 3×1 + 3×4)/20 = 30/20 = 1.5</span><br>• التباين: <span class=\"math\">(3×9 + 6×1 + 5×0 + 3×1 + 3×16)/20 = 84/20 = 4.2</span>",
-                answer: "Range = 7  |  MD = 1.5  |  V = 4.2  |  σ = √4.2 ≈ 2.05"
+                body: "<div class=\"g-sub\">المعطيات (قيمة <span class=\"math\">X</span> , تكرار <span class=\"math\">f</span>): <span class=\"math\">(1,3), (3,6), (4,5), (5,3), (8,3)</span> ← <span class=\"math\">n = 3+6+5+3+3 = 20</span>.</div><div class=\"g-step\"><strong>1) المدى (Range):</strong> <span class=\"math\">R = X_max − X_min = 8 − 1 = 7</span>.</div><div class=\"g-step\"><strong>2) الوسط الحسابي:</strong><br><span class=\"math\">ΣfX = (1×3)+(3×6)+(4×5)+(5×3)+(8×3) = 3+18+20+15+24 = 80</span><br><span class=\"math\">X̄ = 80 / 20 = 4.0</span>.</div><div class=\"g-step\"><strong>3) الانحراف المتوسط (MD):</strong> نحسب <span class=\"math\">|X − 4|</span> لكل قيمة ثم نضرب بـ <span class=\"math\">f</span>:<br><span class=\"math\">(3×3) + (6×1) + (5×0) + (3×1) + (3×4) = 9+6+0+3+12 = 30</span><br><span class=\"math\">MD = 30 / 20 = 1.5</span>.</div><div class=\"g-step\"><strong>4) التباين والانحراف المعياري:</strong> نربع الفروق <span class=\"math\">(X − 4)²</span> ونضرب بـ <span class=\"math\">f</span>:<br><span class=\"math\">(3×9) + (6×1) + (5×0) + (3×1) + (3×16) = 27+6+0+3+48 = 84</span><br><span class=\"math\">V = 84 / 20 = 4.2</span>، <span class=\"math\">σ = √4.2 ≈ 2.05</span>.</div>",
+                answer: "<span class=\"math\">Range = 7</span> | <span class=\"math\">MD = 1.5</span> | <span class=\"math\">V = 4.2</span> | <span class=\"math\">σ ≈ 2.05</span>"
               }
             ]
           }
@@ -2234,7 +2281,8 @@
               {
                 label: "ص3 — مثال 1",
                 title: "رمي نرد متزن ذو 6 أوجه",
-                body: "الدالة <span class=\"math\">f(x) = 1/6</span> للقيم <span class=\"math\">x = 1..6</span>. صحيحة لأن كل قيمة ≥ 0 ومجموع الـ 6 قيم = 1."
+                body: "<div class=\"g-sub\">المتغير العشوائي <span class=\"math\">X</span> = الرقم الظاهر على الوجه العلوي (<span class=\"math\">1, 2, 3, 4, 5, 6</span>).</div><div class=\"g-step\"><strong>1) دالة الكتلة الاحتمالية (PMF):</strong> لأن النرد متزن (عادل)، كل وجه إله نفس الفرصة: <span class=\"math\">f(x) = 1/6</span> لكل <span class=\"math\">x ∈ {1,2,3,4,5,6}</span>.</div><div class=\"g-step\"><strong>2) التحقق من الشرط الأول (لا سالب):</strong> <span class=\"math\">1/6 ≥ 0</span> لكل قيمة ✔.</div><div class=\"g-step\"><strong>3) التحقق من الشرط الثاني (المجموع = 1):</strong> <span class=\"math\">1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 6/6 = 1</span> ✔.</div>",
+                answer: "توزيع احتمالي متقطع صحيح ✔"
               }
             ]
           },
@@ -2251,12 +2299,13 @@
               {
                 label: "ص5–6 — مثال 3 (أمن سيبراني)",
                 title: "5 سيرفرات (3 مصابة، 2 نظيفة)، نختار 2 بدون إرجاع",
-                body: "المتغير <span class=\"math\">X</span> = عدد السيرفرات المصابة بالعينة (<span class=\"math\">0,1,2</span>). المقام الكلي <span class=\"math\">C(5,2) = 10</span>.<br>• <span class=\"math\">P(X=0) = C(3,0)·C(2,2)/10 = 1/10 = 0.1</span><br>• <span class=\"math\">P(X=1) = C(3,1)·C(2,1)/10 = 6/10 = 0.6</span><br>• <span class=\"math\">P(X=2) = C(3,2)·C(2,0)/10 = 3/10 = 0.3</span><br>المجموع <span class=\"math\">0.1+0.6+0.3 = 1.0</span> ⇒ توزيع صحيح."
+                body: "<div class=\"g-sub\">المتغير <span class=\"math\">X</span> = عدد السيرفرات المصابة بالعينة المسحوبة. لأننا نسحب 2 بدون إرجاع وبدون ترتيب، نستخدم <strong>التوافيق</strong> (التوزيع فوق الهندسي Hypergeometric).</div><div class=\"g-step\"><strong>1) القيم الممكنة لـ <span class=\"math\">X</span>:</strong> <span class=\"math\">0, 1, 2</span>. المقام الكلي لكل الاحتمالات = <span class=\"math\">C(5,2) = (5×4)/2 = 10</span>.</div><div class=\"g-step\"><strong>2) <span class=\"math\">P(X = 0)</span> (ولا مصاب — يعني الاثنين نظيفة):</strong><br><span class=\"math\">C(3,0) × C(2,2) / 10 = (1 × 1) / 10 = 0.1</span>.</div><div class=\"g-step\"><strong>3) <span class=\"math\">P(X = 1)</span> (واحد مصاب وواحد نظيف):</strong><br><span class=\"math\">C(3,1) × C(2,1) / 10 = (3 × 2) / 10 = 0.6</span>.</div><div class=\"g-step\"><strong>4) <span class=\"math\">P(X = 2)</span> (الاثنين مصابين ولا نظيف):</strong><br><span class=\"math\">C(3,2) × C(2,0) / 10 = (3 × 1) / 10 = 0.3</span>.</div><div class=\"g-step\"><strong>5) التحقق:</strong> <span class=\"math\">0.1 + 0.6 + 0.3 = 1.0</span> ✔.</div>",
+                answer: "<span class=\"math\">P(0)=0.1,  P(1)=0.6,  P(2)=0.3</span>"
               },
               {
                 label: "ص5 و ص6–8 — باقي الأمثلة",
                 title: "أمثلة 2 و 4 و 5 و 6",
-                body: "• مثال 2: (a) غير صحيح لأن <span class=\"math\">P(1) = −1/2 &lt; 0</span>؛ (b) غير صحيح لأن المجموع <span class=\"math\">30/25 = 6/5 &gt; 1</span>.<br>• مثال 5: <span class=\"math\">P(X≥3) = 0.20+0.10+0.15+0.05 = 0.50</span>، والأعداد الزوجية (0 ضمنها!) <span class=\"math\">0.05+0.25+0.10+0.05 = 0.45</span>.<br>• مثال 6: نجمع فقط قيم الجدول الداخلة ضمن الفترة المطلوبة."
+                body: "<div class=\"g-sub\">مثال 2 (فحص صلاحية PMF — ص5)</div><div class=\"g-step\">• <strong>Case (a):</strong> عند <span class=\"math\">x = 1</span>: <span class=\"math\">P(1) = (1−2)/2 = −1/2 < 0</span> ← <strong>مرفوض</strong> لأن الاحتمال لا يكون سالباً أبد!</div><div class=\"g-step\">• <strong>Case (b):</strong> المجموع الكلي = <span class=\"math\">30/25 = 6/5 = 1.2 > 1</span> ← <strong>مرفوض</strong> لأن مجموع الاحتمالات لازم يساوي 1 بالضبط.</div><div class=\"g-sub\">مثال 5 (عدد المكالمات — ص7)</div><div class=\"g-step\">• <strong>التحقق:</strong> <span class=\"math\">0.05+0.20+0.25+0.20+0.10+0.15+0.05 = 1.00</span> ✔.</div><div class=\"g-step\">• <strong><span class=\"math\">P(X ≥ 3)</span>:</strong> <span class=\"math\">P(3)+P(4)+P(5)+P(6) = 0.20+0.10+0.15+0.05 = 0.50</span>.</div><div class=\"g-step\">• <strong>الأعداد الزوجية:</strong> انتبه <strong>الصفر زوجي!</strong> <span class=\"math\">P(0)+P(2)+P(4)+P(6) = 0.05+0.25+0.10+0.05 = 0.45</span>.</div><div class=\"g-sub\">مثال 6 (فترات متقطعة — ص8)</div><div class=\"g-step\">بالمتقطع انتبه لعلامة المساواة <span class=\"math\">≤</span> مقابل <span class=\"math\"><</span>! فمثلاً:<br>• <span class=\"math\">P(5 ≤ X < 28)</span>: نأخذ <span class=\"math\">5, 10, 25</span> (الـ 5 داخلة!) = <span class=\"math\">0.15+0.10+0.25 = 0.50</span>.<br>• <span class=\"math\">P(X < 25)</span>: الـ 25 <strong>غير داخلة</strong> = <span class=\"math\">P(−15)+P(5)+P(10) = 0.25+0.15+0.10 = 0.50</span>.</div>"
               }
             ]
           },
@@ -2273,7 +2322,8 @@
               {
                 label: "ص9–12 — أمثلة 7 و 8",
                 title: "تأخير الراوتر (ms) وأنوية التشفير HSM",
-                body: "• مثال 7: <span class=\"math\">μ = 8.0</span>، <span class=\"math\">E[X²] = 101.6</span>، <span class=\"math\">σ² = 101.6 − 64 = 37.6</span>، <span class=\"math\">σ ≈ 6.13 ms</span>.<br>• مثال 8: <span class=\"math\">μ = 2.10</span>، <span class=\"math\">E[X²] = 5.80</span>، <span class=\"math\">σ² = 5.80 − 4.41 = 1.39</span>، <span class=\"math\">σ ≈ 1.18 cores</span>."
+                body: "<div class=\"g-sub\">القوانين: <span class=\"math\">μ = Σ x·P(x)</span> | <span class=\"math\">E[X²] = Σ x²·P(x)</span> | <span class=\"math\">σ² = E[X²] − μ²</span> | <span class=\"math\">σ = √σ²</span></div><div class=\"g-sub\">مثال 7 — تأخير الراوتر (ص9–10)</div><div class=\"g-step\"><strong>1) الوسط <span class=\"math\">μ</span>:</strong> <span class=\"math\">(0×0.3) + (6×0.2) + (12×0.3) + (16×0.2) = 0 + 1.2 + 3.6 + 3.2 = 8.0 ms</span>.</div><div class=\"g-step\"><strong>2) العزم الثاني <span class=\"math\">E[X²]</span>:</strong> <span class=\"math\">(0×0.3) + (36×0.2) + (144×0.3) + (256×0.2) = 0 + 7.2 + 43.2 + 51.2 = 101.6</span>.</div><div class=\"g-step\"><strong>3) التباين والانحراف المعياري:</strong> <span class=\"math\">σ² = 101.6 − (8.0)² = 101.6 − 64 = 37.6 ms²</span> ← <span class=\"math\">σ = √37.6 ≈ 6.13 ms</span>.</div><div class=\"g-sub\">مثال 8 — أنوية التشفير HSM (ص11–12)</div><div class=\"g-step\"><strong>1) الوسط <span class=\"math\">μ</span>:</strong> <span class=\"math\">(1×0.40) + (2×0.30) + (3×0.15) + (4×0.10) + (5×0.05) = 0.40 + 0.60 + 0.45 + 0.40 + 0.25 = 2.10</span>.</div><div class=\"g-step\"><strong>2) العزم الثاني <span class=\"math\">E[X²]</span>:</strong> <span class=\"math\">(1×0.40) + (4×0.30) + (9×0.15) + (16×0.10) + (25×0.05) = 0.40 + 1.20 + 1.35 + 1.60 + 1.25 = 5.80</span>.</div><div class=\"g-step\"><strong>3) التباين والانحراف المعياري:</strong> <span class=\"math\">σ² = 5.80 − (2.10)² = 5.80 − 4.41 = 1.39</span> ← <span class=\"math\">σ = √1.39 ≈ 1.18 cores</span>.</div>",
+                answer: "مثال 7: <span class=\"math\">μ=8.0, σ≈6.13</span>  |  مثال 8: <span class=\"math\">μ=2.10, σ≈1.18</span>"
               }
             ]
           },
@@ -2330,7 +2380,8 @@
               {
                 label: "ص15–16 — مثال 11 (دالة متشعبة)",
                 title: "تقسيم التكامل عند نقطة التحول x = 2",
-                body: "1) <span class=\"math\">P(1&lt;X&lt;3)</span> تمر بنقطة التشعب 2 فنقسمها: <span class=\"math\">∫₁² (x/8)dx + ∫₂³ (x²/16)dx = 3/16 + 19/48 = 28/48 ≈ 0.58</span>.<br>2) <span class=\"math\">P(2.5&lt;X&lt;3)</span> كلها بالجزء الثاني ⇒ <span class=\"math\">(27 − 15.625)/48 ≈ 0.24</span>.<br>3) <span class=\"math\">P(3&lt;X&lt;4)</span> كلها بالجزء الثاني ⇒ <span class=\"math\">(64 − 27)/48 = 37/48 ≈ 0.77</span>."
+                body: "<div class=\"g-sub\">المعطى: <span class=\"math\">f(x) = x/8</span> على <span class=\"math\">0 ≤ x < 2</span>، و <span class=\"math\">f(x) = x²/16</span> على <span class=\"math\">2 ≤ x ≤ 4</span>. (بالمستمر لا فرق بين <span class=\"math\"><</span> و <span class=\"math\">≤</span>!).</div><div class=\"g-step\"><strong>1) <span class=\"math\">P(1 < X < 3)</span>:</strong> الفترة تمر بنقطة التشعب <span class=\"math\">x = 2</span>، فنقسم التكامل لجزئين:<br>• الأول: <span class=\"math\">∫₁² (x/8) dx = [x²/16]₁² = 4/16 − 1/16 = 3/16 = 9/48</span>.<br>• الثاني: <span class=\"math\">∫₂³ (x²/16) dx = [x³/48]₂³ = 27/48 − 8/48 = 19/48</span>.<br>• المجموع: <span class=\"math\">9/48 + 19/48 = 28/48 = 7/12 ≈ 0.5833</span>.</div><div class=\"g-step\"><strong>2) <span class=\"math\">P(2.5 < X < 3)</span>:</strong> كلها داخل الفرع الثاني (<span class=\"math\">x ≥ 2</span>):<br><span class=\"math\">[x³/48]_{2.5}³ = (27 − 15.625) / 48 = 11.375 / 48 = 91/384 ≈ 0.237</span>.</div><div class=\"g-step\"><strong>3) <span class=\"math\">P(3 < X < 4)</span>:</strong> كلها داخل الفرع الثاني أيضاً:<br><span class=\"math\">[x³/48]₃⁴ = (64 − 27) / 48 = 37/48 ≈ 0.7708</span>.</div>",
+                answer: "1) <span class=\"math\">7/12 ≈ 0.583</span>  |  2) <span class=\"math\">≈ 0.237</span>  |  3) <span class=\"math\">37/48 ≈ 0.771</span>"
               }
             ]
           },
@@ -2347,7 +2398,8 @@
               {
                 label: "ص17 — مثال 12",
                 title: "تيار السلك النحاسي على [0,20] مع f(x) = 0.05",
-                body: "• <span class=\"math\">μ = 0.05 × [x²/2]₀²⁰ = 0.05 × 200 = 10 mA</span>.<br>• <span class=\"math\">E(X²) = 0.05 × (8000/3) = 400/3 ≈ 133.33</span>.<br>• <span class=\"math\">σ² = 133.33 − 100 = 33.33</span>، <span class=\"math\">σ = √33.33 ≈ 5.77 mA</span>."
+                body: "<div class=\"g-sub\">المعطى: توزيع منتظم مستمر <span class=\"math\">f(x) = 0.05</span> على الفترة <span class=\"math\">[0, 20]</span> mA. (ملاحظة: <span class=\"math\">0.05 × 20 = 1</span> ✔).</div><div class=\"g-step\"><strong>1) الوسط الحسابي <span class=\"math\">μ = E[X]</span>:</strong><br><span class=\"math\">∫₀²⁰ x · 0.05 dx = 0.05 × [x²/2]₀²⁰ = 0.05 × (400 / 2) = 0.05 × 200 = 10 mA</span>.</div><div class=\"g-step\"><strong>2) العزم الثاني <span class=\"math\">E[X²]</span>:</strong><br><span class=\"math\">∫₀²⁰ x² · 0.05 dx = 0.05 × [x³/3]₀²⁰ = 0.05 × (8,000 / 3) = 400/3 ≈ 133.333</span>.</div><div class=\"g-step\"><strong>3) التباين <span class=\"math\">σ² = E[X²] − μ²</span>:</strong><br><span class=\"math\">σ² = 133.333 − 10² = 133.333 − 100 = 33.333 mA²</span>.</div><div class=\"g-step\"><strong>4) الانحراف المعياري:</strong> <span class=\"math\">σ = √33.333 ≈ 5.77 mA</span>.</div>",
+                answer: "<span class=\"math\">μ = 10 mA</span>  |  <span class=\"math\">σ² ≈ 33.33</span>  |  <span class=\"math\">σ ≈ 5.77 mA</span>"
               }
             ]
           }
@@ -2383,7 +2435,8 @@
               {
                 label: "ص3–4 — مثال الملزمة",
                 title: "إيجاد P(X + Y > 1) وتوزيع P(X)",
-                body: "نجمع فقط الخانات اللي تحقق <span class=\"math\">x + y &gt; 1</span>، وهي <span class=\"math\">(1,1)</span> و <span class=\"math\">(2,0)</span> و <span class=\"math\">(2,1)</span> ⇒ <span class=\"math\">0.2 + 0.1 + 0 = 0.3</span>.<br>ولتوزيع <span class=\"math\">P(X)</span> نجمع كل عمود: <span class=\"math\">P(0)=0.3</span>، <span class=\"math\">P(1)=0.6</span>، <span class=\"math\">P(2)=0.1</span>."
+                body: "<div class=\"g-sub\">لإيجاد أي احتمال بشرط/متباينة من جدول مشترك، نفحص <strong>كل خانة (x, y)</strong> وحدة وحدة ونجمع بس الخانات اللي تحقق الشرط.</div><div class=\"g-step\"><strong>1) إيجاد <span class=\"math\">P(X + Y > 1)</span>:</strong> نختار الأزواج اللي مجموعها <strong>أكبر تماماً من 1</strong> (يعني 2 أو أكثر):<br>• <span class=\"math\">(1, 1)</span> ← مجموع = 2 ✔ قيمتها <span class=\"math\">0.2</span><br>• <span class=\"math\">(2, 0)</span> ← مجموع = 2 ✔ قيمتها <span class=\"math\">0.1</span><br>• <span class=\"math\">(2, 1)</span> ← مجموع = 3 ✔ قيمتها <span class=\"math\">0</span><br>المجموع = <span class=\"math\">0.2 + 0.1 + 0 = 0.3</span>.</div><div class=\"g-step\"><strong>2) إيجاد التوزيع الهامشي <span class=\"math\">P(X)</span>:</strong> نجمع كل عمود (نجمع قيم <span class=\"math\">y</span> لنفس <span class=\"math\">x</span>):<br><span class=\"math\">P(X=0) = 0.3</span>، <span class=\"math\">P(X=1) = 0.6</span>، <span class=\"math\">P(X=2) = 0.1</span>.<br>التحقق: <span class=\"math\">0.3 + 0.6 + 0.1 = 1.0</span> ✔.</div>",
+                answer: "<span class=\"math\">P(X+Y>1) = 0.3</span>"
               }
             ]
           },
@@ -2399,9 +2452,9 @@
             guide: [
               {
                 label: "ص6–8 — تنبيه صغير",
-                warn: true,
                 title: "رمز المجموع بصفحة 6 وترتيب الصفحات",
-                body: "بصفحة 6 انعكست حروف المجموع تحت رمز Σ؛ القاعدة الصح: لإيجاد <span class=\"math\">P(X)</span> نجمع على <span class=\"math\">y</span>، ولإيجاد <span class=\"math\">P(Y)</span> نجمع على <span class=\"math\">x</span> (والحل بص7–8 مطبّق صح). ملاحظة: الدائرة المرقمة 8 هي صفحة PDF رقم 7 والعكس."
+                warn: true,
+                body: "<div class=\"g-sub\">قاعدة سهلة ما تغلطك أبد:</div><div class=\"g-step\">• حتى تطلع <strong><span class=\"math\">P(X)</span></strong> (يبقى <span class=\"math\">x</span> فقط) ← اجمع على المتغير الثاني <strong><span class=\"math\">y</span></strong> (ثبت قيمة <span class=\"math\">x</span> واجمع سطره/عموده).</div><div class=\"g-step\">• حتى تطلع <strong><span class=\"math\">P(Y)</span></strong> (يبقى <span class=\"math\">y</span> فقط) ← اجمع على المتغير الثاني <strong><span class=\"math\">x</span></strong> (ثبت قيمة <span class=\"math\">y</span> واجمع عموده/سطره).</div><div class=\"g-note\">بصفحة 6 انعكست حروف المتغير تحت رمز Σ بالغلط المطبعي، بس الحل نفسه بصفحة 7 و8 مطبق صح! وانتبه إن الدائرة المرقمة 8 هي صفحة PDF رقم 7 والعكس.</div>"
               }
             ]
           },
@@ -2438,7 +2491,8 @@
               {
                 label: "ص4–5 — مثال",
                 title: "f(x,y) = 6e^(−2x−3y) لـ x > 0, y > 0",
-                body: "بما إن الدالة تنفصل كحاصل ضرب <span class=\"math\">(2e^(−2x))·(3e^(−3y))</span>:<br>1) <span class=\"math\">P(1&lt;x&lt;2, 2&lt;y&lt;3) = (e⁻² − e⁻⁴)(e⁻⁶ − e⁻⁹) ≈ 0.0003</span>.<br>2) <span class=\"math\">P(x&lt;2, y&gt;2) = (1 − e⁻⁴)e⁻⁶ ≈ 0.0024</span>."
+                body: "<div class=\"g-sub\">الحيلة السريعة: لأن الدالة تنفصل كحاصل ضرب <span class=\"math\">f(x,y) = (2e⁻²ˣ) · (3e⁻³ʸ)</span> وعلى فترة مستطيلة، نقدر نفصل التكامل المزدوج إلى تكاملين بسيطين ونضربهم! (تذكر: <span class=\"math\">∫ a·e⁻ᵃᵗ dt = −e⁻ᵃᵗ</span>).</div><div class=\"g-step\"><strong>1) حساب <span class=\"math\">P(1 < X < 2, 2 < Y < 3)</span>:</strong><br>• تكامل <span class=\"math\">x</span>: <span class=\"math\">[−e⁻²ˣ]₁² = e⁻² − e⁻⁴ ≈ 0.1353 − 0.0183 = 0.1170</span>.<br>• تكامل <span class=\"math\">y</span>: <span class=\"math\">[−e⁻³ʸ]₂³ = e⁻⁶ − e⁻⁹ ≈ 0.002479 − 0.000123 = 0.002355</span>.<br>• نضربهم: <span class=\"math\">0.1170 × 0.002355 ≈ 0.000276 ≈ 0.0003</span>.</div><div class=\"g-step\"><strong>2) حساب <span class=\"math\">P(X < 2, Y > 2)</span>:</strong><br>• تكامل <span class=\"math\">x</span> من 0 إلى 2: <span class=\"math\">1 − e⁻⁴ ≈ 1 − 0.0183 = 0.9817</span>.<br>• تكامل <span class=\"math\">y</span> من 2 إلى ∞: <span class=\"math\">e⁻⁶ − 0 = e⁻⁶ ≈ 0.002479</span>.<br>• نضربهم: <span class=\"math\">0.9817 × 0.002479 ≈ 0.00243 ≈ 0.0024</span>.</div>",
+                answer: "1) <span class=\"math\">≈ 0.0003</span>  |  2) <span class=\"math\">≈ 0.0024</span>"
               }
             ]
           },
@@ -2454,9 +2508,9 @@
             guide: [
               {
                 label: "ص9 — تنبيه على الدالة",
-                warn: true,
                 title: "مثال f(x,y) = 2xy على 0<x<2, 0<y<2",
-                body: "خطوات التكامل لإيجاد <span class=\"math\">f(x)=∫₀² 2xy dy = 4x</span> و <span class=\"math\">f(y)=∫₀² 2xy dx = 4y</span> صحيحة كطريقة، بس انتبه الدالة الأصلية نفسها غير مطبّعة (التكامل الكلي يطلع 8 مو 1 — لازم تضرب بـ <span class=\"math\">1/8</span> حتى تصير PDF حقيقية). افهم الطريقة من المثال."
+                warn: true,
+                body: "<div class=\"g-sub\">طريقة إيجاد الدوال الهامشية بالتكامل (افصل المتغير الثاني وكمّل عليه):</div><div class=\"g-step\">• <strong><span class=\"math\">f(x)</span>:</strong> نعتبر <span class=\"math\">x</span> ثابت ونكامل على <span class=\"math\">y</span>:<br><span class=\"math\">f(x) = ∫₀² 2xy dy = 2x [y²/2]₀² = 2x · (4/2) = 4x</span>.</div><div class=\"g-step\">• <strong><span class=\"math\">f(y)</span>:</strong> نعتبر <span class=\"math\">y</span> ثابت ونكامل على <span class=\"math\">x</span>:<br><span class=\"math\">f(y) = ∫₀² 2xy dx = 2y [x²/2]₀² = 2y · (4/2) = 4y</span>.</div><div class=\"g-note\">تنبيه رياضي: لو فحصت التكامل الكلي للدالة الأصلية <span class=\"math\">∫₀² ∫₀² 2xy dx dy = 2 × 2 × 2 = 8 ≠ 1</span>! يعني الدالة غير مطبّعة (المفروض تنضرب بـ <span class=\"math\">1/8</span>). بالامتحان احفظ الطريقة نفسها.</div>"
               }
             ]
           },
@@ -2483,8 +2537,8 @@
               {
                 label: "ص11–12 — مثال",
                 title: "جدول المقام 84: اختبار الاستقلالية",
-                body: "يكفي تلاقي <strong>خانة واحدة</strong> ما تساوي حاصل ضرب هامشياتها حتى تثبت عدم الاستقلالية: <span class=\"math\">P(0,0) = 4/84</span> بينما <span class=\"math\">P(0)·P(0) = (20/84)×(35/84) ≠ 4/84</span>.",
-                answer: "المتغيران غير مستقلين (Not independent)."
+                body: "<div class=\"g-sub\">شرط الاستقلالية: لازم يتحقق <span class=\"math\">P(x, y) = P(x) · P(y)</span> لكل <strong>خانة</strong> بالجدول. يعني إذا لقينا <strong>خانة وحدة فقط</strong> ما يتطابق بيها الرقمين ⇒ المتغيران <strong>غير مستقلين</strong> فوراً!</div><div class=\"g-step\"><strong>1) نختبر الخانة <span class=\"math\">(0, 0)</span>:</strong> من الجدول <span class=\"math\">P(0, 0) = 4/84 ≈ 0.0476</span>.</div><div class=\"g-step\"><strong>2) نحسب حاصل ضرب الهامشيتين لنفس الصف والعمود:</strong><br><span class=\"math\">P(X=0) = 20/84</span>، <span class=\"math\">P(Y=0) = 35/84</span>.<br><span class=\"math\">P(0) · P(0) = (20 × 35) / (84 × 84) = 700 / 7,056 ≈ 0.0992</span>.</div><div class=\"g-step\"><strong>3) نقارن:</strong> <span class=\"math\">4/84 ≠ 700/7,056</span> (يعني <span class=\"math\">0.0476 ≠ 0.0992</span>) ← شرط الاستقلالية فشل.</div>",
+                answer: "المتغيران غير مستقلين (Not Independent)"
               }
             ]
           },
@@ -2500,9 +2554,9 @@
             guide: [
               {
                 label: "ص10–11 — تنبيه بسيط",
-                warn: true,
                 title: "دالة (1 − e^(−2x1))(1 − e^(−3x2)) بالملزمة",
-                body: "الملزمة تستخدم هالمثال لتوضيح فكرة فصل الدالتين وضربهما <span class=\"math\">f(x1,x2) = f(x1)·f(x2)</span>؛ رياضياً الدالة المكتوبة تشبه CDF مو PDF (لأن تكامل 1 إلى ∞ لا ينتهي، وتُصحّح عادةً بـ <span class=\"math\">(2e^(−2x1))(3e^(−3x2))</span>). هذا الفيديو يعرضلك مثال PDF مستمر صحيح 100%."
+                warn: true,
+                body: "<div class=\"g-sub\">فكرة المثال بالملزمة: متى تكون الدالة المستمرة مستقلة؟</div><div class=\"g-step\">إذا قدرت تفصل الدالة المشتركة <span class=\"math\">f(x₁, x₂)</span> كحاصل ضرب دالة لـ <span class=\"math\">x₁</span> لوحدها × دالة لـ <span class=\"math\">x₂</span> لوحدها (وحدود الفترة مستطيلة ما تعتمد على بعضها)، فتكون مستقلة مباشرةً.</div><div class=\"g-step\">الملاحظة الرياضية: الصيغة المطبوعة بالملزمة <span class=\"math\">(1 − e⁻²ˣ¹)(1 − e⁻³ˣ²)</span> شكلها <strong>CDF</strong> (دالة توزيع تراكمية) مو PDF لأن تكاملها على <span class=\"math\">[0,∞)</span> ما يساوي 1! صيغة الـ PDF الصحيحة هي مشتقتها: <span class=\"math\">(2e⁻²ˣ¹)(3e⁻³ˣ²)</span>، والفيديو يقدملك مثال PDF صحيح 100%.</div>"
               }
             ]
           },
@@ -2569,8 +2623,8 @@
               {
                 label: "ص19–21 — مثال الجدول المتقطع",
                 title: "X, Y ∈ {−1, 0, 1} — حساب ρ",
-                body: "الهامشيات: <span class=\"math\">P(X)=P(Y): 1/4, 1/2, 1/4</span> ⇒ <span class=\"math\">E(X)=E(Y)=0</span>، <span class=\"math\">V(X)=V(Y)=1/2</span>، <span class=\"math\">σ=0.707</span>.<br>بكل خانة غير صفرية إما <span class=\"math\">x=0</span> أو <span class=\"math\">y=0</span>، لهذا <span class=\"math\">xy=0</span> دائماً ⇒ <span class=\"math\">E(XY)=0</span> ⇒ <span class=\"math\">Cov=0</span>.",
-                answer: "ρ = 0 (لا توجد علاقة خطية)"
+                body: "<div class=\"g-sub\">القانون: <span class=\"math\">Cov(X,Y) = E(XY) − E(X)E(Y)</span>  |  <span class=\"math\">ρ = Cov(X,Y) / (σ_X · σ_Y)</span>.</div><div class=\"g-step\"><strong>1) الهامشيات:</strong> <span class=\"math\">P(X) = P(Y)</span> تاخذ <span class=\"math\">1/4</span> عند <span class=\"math\">−1</span>، و<span class=\"math\">1/2</span> عند <span class=\"math\">0</span>، و<span class=\"math\">1/4</span> عند <span class=\"math\">1</span>.</div><div class=\"g-step\"><strong>2) الوسط الحسابي (للتماثل):</strong><br><span class=\"math\">E(X) = (−1)(1/4) + (0)(1/2) + (1)(1/4) = 0</span>، وبالمثل <span class=\"math\">E(Y) = 0</span>.</div><div class=\"g-step\"><strong>3) التباين والانحراف المعياري:</strong><br><span class=\"math\">E(X²) = (1)(1/4) + 0 + (1)(1/4) = 1/2</span> ← <span class=\"math\">V(X) = V(Y) = 1/2 − 0 = 0.5</span> ← <span class=\"math\">σ_X = σ_Y = √0.5 ≈ 0.707</span>.</div><div class=\"g-step\"><strong>4) حساب <span class=\"math\">E(XY)</span>:</strong> بكل خانة غير صفرية بالجدول، إما <span class=\"math\">x = 0</span> أو <span class=\"math\">y = 0</span> ← حاصل الضرب <span class=\"math\">x·y = 0</span> دائماً! إذن <span class=\"math\">E(XY) = 0</span>.</div><div class=\"g-step\"><strong>5) التغاير والارتباط:</strong> <span class=\"math\">Cov = 0 − (0)(0) = 0</span> ← <span class=\"math\">ρ = 0 / (0.707 × 0.707) = 0</span>.</div><div class=\"g-note\">فكرة ذهبية: <span class=\"math\">ρ = 0</span> يعني ماكو علاقة <strong>خطية</strong>، مو بالضرورة يكون المتغيرين مستقلين (وهذا المثال نفسه يثبتها!).</div>",
+                answer: "<span class=\"math\">ρ = 0</span> (لا توجد علاقة خطية)"
               }
             ]
           },
@@ -2586,9 +2640,10 @@
             guide: [
               {
                 label: "ص15–18 — تصحيح حسابي دقيق",
-                warn: true,
                 title: "مثال f(x,y) = (2/3)(x² + y²) على 0 ≤ x, y ≤ 1",
-                body: "ملاحظة: بص16 كاتب أس <span class=\"math\">x⁴</span> بدل <span class=\"math\">x³</span> بالتكامل (غلطة كتابة، بس النتيجة <span class=\"math\">2/27</span> صح). القيم الدقيقة بالكسور بدون تقريب:<br>• <span class=\"math\">f(x) = (2/3)x² + 2/9</span> و <span class=\"math\">f(y) = (2/3)y² + 2/9</span><br>• <span class=\"math\">E(X) = E(Y) = 5/18 ≈ 0.278</span><br>• <span class=\"math\">Var(X) = Var(Y) = 28/135 − (5/18)² = 211/1620 ≈ 0.1302</span> ⇒ <span class=\"math\">σ ≈ 0.361</span><br>• <span class=\"math\">E(XY) = 1/12 + 1/12 = 1/6 ≈ 0.1667</span><br>• <span class=\"math\">Cov(X,Y) = 1/6 − (5/18)² = 29/324 ≈ 0.0895</span><br>(بالملزمة بسبب التقريب لـ 0.27 و0.36 طلعت <span class=\"math\">0.093 / 0.1296 ≈ 0.717</span>، وبالكسور الدقيقة <span class=\"math\">0.687</span> — كلاهما ضمن <span class=\"math\">[0.5, 0.9]</span> يعني علاقة <strong>قوية</strong>)."
+                warn: true,
+                body: "<div class=\"g-sub\">الحل الكامل بالكسور الدقيقة بدون أي أخطاء تقريب (مقارنةً بالملزمة):</div><div class=\"g-step\"><strong>1) الدوال الهامشية:</strong><br><span class=\"math\">f(x) = ∫₀¹ (2/3)(x² + y²) dy = (2/3)(x² + 1/3) = (2/3)x² + 2/9</span>.<br>وبالتماثل: <span class=\"math\">f(y) = (2/3)y² + 2/9</span>.</div><div class=\"g-step\"><strong>2) الوسط الحسابي <span class=\"math\">E(X) = E(Y)</span>:</strong><br><span class=\"math\">∫₀¹ [(2/3)x³ + (2/9)x] dx = (2/3)(1/4) + (2/9)(1/2) = 1/6 + 1/9 = 5/18 ≈ 0.2778</span>.</div><div class=\"g-step\"><strong>3) العزم الثاني <span class=\"math\">E(X²)</span> والتباين:</strong><br><span class=\"math\">∫₀¹ [(2/3)x⁴ + (2/9)x²] dx = (2/3)(1/5) + (2/9)(1/3) = 2/15 + 2/27 = 28/135 ≈ 0.2074</span>.<br><span class=\"math\">Var(X) = Var(Y) = 28/135 − (5/18)² = 28/135 − 25/324 = 211/1620 ≈ 0.1302</span> ← <span class=\"math\">σ ≈ 0.3609</span>.</div><div class=\"g-step\"><strong>4) حساب <span class=\"math\">E(XY)</span> والتغاير:</strong><br><span class=\"math\">E(XY) = ∫₀¹ ∫₀¹ (2/3)(x³y + xy³) dx dy = (2/3)(1/8 + 1/8) = 1/6 ≈ 0.1667</span>.<br><span class=\"math\">Cov(X,Y) = 1/6 − (5/18)² = 54/324 − 25/324 = 29/324 ≈ 0.0895</span>.</div><div class=\"g-step\"><strong>5) معامل الارتباط <span class=\"math\">ρ</span>:</strong><br><span class=\"math\">ρ = (29/324) ÷ (211/1620) = 145/211 ≈ 0.6872</span>.</div><div class=\"g-note\">تنبيه على الملزمة ص16–18: بص16 انكتبت <span class=\"math\">x⁴</span> بالغلط بدل <span class=\"math\">x³</span> داخل التكامل (بس ناتج التكامل <span class=\"math\">2/27</span> صح). وبسبب تقريب الأرقام العشرية بالملزمة لـ <span class=\"math\">0.27</span> و<span class=\"math\">0.36</span> طلعت <span class=\"math\">0.093 / 0.1296 ≈ 0.717</span>، بينما الدقيق بالكسور <span class=\"math\">0.687</span> — والاثنين يعطون نفس التفسير: علاقة طردية <strong>قوية</strong> ضمن <span class=\"math\">[0.5, 0.9]</span>.</div>",
+                answer: "الدقيق: <span class=\"math\">ρ ≈ 0.687</span> (قوية)  |  بالملزمة: <span class=\"math\">0.717</span>"
               }
             ]
           }
@@ -2617,37 +2672,37 @@
               {
                 label: "1 — فهم المعطيات",
                 title: "شنو الشروط اللي منطينا إياها السؤال؟",
-                body: "• طول كلمة المرور = <strong>8 خانات</strong>.<br>• الرموز المتاحة = <strong>26 حرف كبير</strong> (<span class=\"math\">A–Z</span>) + <strong>10 أرقام</strong> (<span class=\"math\">0–9</span>) = <strong>36 رمز</strong>.<br>• <strong>القيد الوحيد:</strong> ممنوع تبدأ كلمة المرور بـ <span class=\"math\">J</span> أو <span class=\"math\">K</span> (يعني بالخانة الأولى فقط نحذف حرفين).<br>• <strong>التكرار مسموح</strong> (يعني كل خانة مستقلة عن اللي قبلها).<br>• سرعة التخمين (<span class=\"math\">Brute Force</span>) = <span class=\"math\">1,000,000</span> محاولة بالثانية."
+                body: "<div class=\"g-step\">• طول كلمة المرور = <strong>8 خانات</strong> ثابتة (من الخانة 1 إلى الخانة 8).</div><div class=\"g-step\">• مجموعة الرموز المتاحة = <strong>26 حرف كبير</strong> (<span class=\"math\">A–Z</span>) + <strong>10 أرقام</strong> (<span class=\"math\">0–9</span>) = <strong>36 رمز</strong>.</div><div class=\"g-step\">• <strong>القيد الوحيد:</strong> ممنوع تبدأ كلمة المرور بـ <span class=\"math\">J</span> أو <span class=\"math\">K</span> (يعني بالخانة الأولى فقط نحذف حرفين من الـ 26 حرف، وما نحذف شي من الأرقام!).</div><div class=\"g-step\">• <strong>التكرار مسموح:</strong> كل خانة مستقلة تماماً عن الخانة اللي قبلها.</div><div class=\"g-step\">• سرعة التخمين (<span class=\"math\">Brute Force</span>) = <span class=\"math\">1,000,000</span> محاولة بالثانية (أي <span class=\"math\">10⁶</span> محاولة/ثانية).</div>"
               },
               {
                 label: "2 — فضاء العينة |S|",
                 title: "شلون نحسب كل كلمات المرور الممكنة؟",
-                body: "• <strong>الخانة الأولى:</strong> <span class=\"math\">36 − 2 = 34</span> احتمال (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> ممنوعين بالبداية).<br>• <strong>الخانات من 2 إلى 8 (7 خانات):</strong> كل وحدة تاخذ أي رمز من الـ <span class=\"math\">36</span> (لأن الحظر بالبداية فقط والتكرار مسموح).<br>• بمبدأ الضرب: <span class=\"math\">|S| = 34 × 36⁷</span>.",
-                answer: "|S| = 2,664,381,579,264"
+                body: "<div class=\"g-step\">• <strong>الخانة الأولى (المشروطة):</strong> <span class=\"math\">36 − 2 = 34</span> احتمال (حذفنا <span class=\"math\">J</span> و <span class=\"math\">K</span> فقط).</div><div class=\"g-step\">• <strong>الخانات من 2 إلى 8 (7 خانات):</strong> كل وحدة تاخذ أي رمز من الـ <span class=\"math\">36</span> (لأن الحظر بالبداية فقط والتكرار مسموح).</div><div class=\"g-step\">• بمبدأ الضرب الأساسي: <span class=\"math\">|S| = 34 × 36⁷ = 34 × 78,364,164,096 = 2,664,381,579,264</span>.</div>",
+                answer: "<span class=\"math\">|S| = 2,664,381,579,264</span>"
               },
               {
                 label: "3 — الصيغة الأولى: على الأقل",
                 title: "حرف واحد ورقم واحد «على الأقل» (Complement Rule)",
-                body: "إذا عدّيت كل الحالات (1 حرف، 2 حرف، ...، 7 حرف) راح يطول الحل. الأسهل نستخدم <strong>قانون المتممة</strong>: نأخذ <strong>الكل |S|</strong> ونطرح منه <strong>الحالتين المرفوضتين</strong>:<br>• <strong>A (حروف فقط — ولا رقم):</strong> الخانة الأولى <span class=\"math\">24</span> (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> ممنوعين من الـ26 حرف)، وباقي 7 خانات تاخذ <span class=\"math\">26</span> ⇒ <span class=\"math\">A = 24 × 26⁷ = 192,763,444,224</span>.<br>• <strong>B (أرقام فقط — ولا حرف):</strong> الخانة الأولى تاخذ كل الـ <span class=\"math\">10</span> أرقام (لأن <span class=\"math\">J</span> و <span class=\"math\">K</span> حروف مو أرقام، ما تأثر على الأرقام!) ⇒ <span class=\"math\">B = 10⁸ = 100,000,000</span>.<br>• نطرح: <span class=\"math\">N = |S| − A − B</span>.",
-                answer: "N = 2,471,518,135,040 كلمة مرور صالحة"
+                body: "<div class=\"g-sub\">ليش نستخدم المتممة؟ لأن عدّ الحالات الموجبة (1 حرف، 2 حرف، ...، 7 حرف) ياخذ 7 خطوات طويلة؛ بينما المرفوض حالتين فقط!</div><div class=\"g-step\"><strong>• A — حروف فقط (ولا رقم):</strong> الخانة الأولى تاخذ <span class=\"math\">26 − 2 = 24</span> حرف (بدون <span class=\"math\">J,K</span>)، وباقي 7 خانات تاخذ <span class=\"math\">26</span>:<br><span class=\"math\">A = 24 × 26⁷ = 24 × 8,031,810,176 = 192,763,444,224</span>.</div><div class=\"g-step\"><strong>• B — أرقام فقط (ولا حرف):</strong> الخانة الأولى تاخذ كل الـ <strong>10</strong> أرقام (لأن الحظر على <span class=\"math\">J,K</span> ما يؤثر على الأرقام!)، وباقي 7 خانات تاخذ <span class=\"math\">10</span>:<br><span class=\"math\">B = 10 × 10⁷ = 10⁸ = 100,000,000</span>.</div><div class=\"g-step\"><strong>• الطرح:</strong> <span class=\"math\">N = |S| − A − B = 2,664,381,579,264 − 192,763,444,224 − 100,000,000</span>.</div>",
+                answer: "<span class=\"math\">N = 2,471,518,135,040</span> كلمة مرور صالحة"
               },
               {
                 label: "4 — حساب الزمن (Brute Force)",
                 title: "شكد أقصى وقت يحتاج المخترق لتجربة كل الاحتمالات؟",
-                body: "• الزمن بالثواني = عدد الاحتمالات ÷ سرعة المحاولات بالثانية:<br><span class=\"math\">T = 2,471,518,135,040 / 1,000,000 = 2,471,518.13504 sec</span><br>• نحول للأيام نقسم على عدد ثواني اليوم (<span class=\"math\">24 × 60 × 60 = 86,400</span>):<br><span class=\"math\">T(days) = 2,471,518.13504 / 86,400 ≈ 28.6055</span>.",
-                answer: "≈ 28.61 days (الزمن الأقصى بدون تكرار المحاولات)"
+                body: "<div class=\"g-step\"><strong>1) الزمن بالثواني = عدد الاحتمالات ÷ سرعة المحاولات بالثانية:</strong><br><span class=\"math\">T(sec) = 2,471,518,135,040 ÷ 1,000,000 = 2,471,518.13504 sec</span>.</div><div class=\"g-step\"><strong>2) عدد ثواني اليوم الواحد:</strong> <span class=\"math\">24 ساعة × 60 دقيقة × 60 ثانية = 86,400 sec/day</span>.</div><div class=\"g-step\"><strong>3) التحويل إلى أيام:</strong><br><span class=\"math\">T(days) = 2,471,518.13504 ÷ 86,400 ≈ 28.6055 days</span>.</div>",
+                answer: "<span class=\"math\">≈ 28.61 days</span> (الزمن الأقصى بأسوأ حالة)"
               },
               {
                 label: "5 — الصيغة الثانية (تنبيه امتحاني!)",
-                warn: true,
                 title: "إذا قال: «واحد فقط والبقية من النوع الآخر»",
-                body: "هنا ما نطرح من الكل — نحسب <strong>حالتين منفصلتين</strong> ونجمعهن (وننتبه لأن الخانة الأولى إلهة قيد على <span class=\"math\">J</span> و <span class=\"math\">K</span>):<br><strong>أ) رقم واحد فقط و7 حروف (<span class=\"math\">N₁</span>):</strong><br>• الرقم الوحيد بالخانة <strong>الأولى</strong>: الخانة الأولى <span class=\"math\">10</span> (ماكو حظر على الأرقام) وباقي 7 خانات حروف <span class=\"math\">26⁷</span> ⇒ <span class=\"math\">10 × 26⁷</span>.<br>• الرقم الوحيد بوحدة من الخانات <strong>السبع الباقية</strong>: عدنا <span class=\"math\">7</span> أماكن إله، الخانة الأولى لازم حرف بدون <span class=\"math\">J,K</span> (<span class=\"math\">24</span>)، الرقم (<span class=\"math\">10</span>)، وباقي 6 خانات حروف (<span class=\"math\">26⁶</span>) ⇒ <span class=\"math\">7 × 24 × 10 × 26⁶</span>.<br>⇒ <span class=\"math\">N₁ = 599,296,605,440</span>.<br><br><strong>ب) حرف واحد فقط و7 أرقام (<span class=\"math\">N₂</span>):</strong><br>• الحرف الوحيد بالخانة <strong>الأولى</strong>: ياخذ <span class=\"math\">24</span> حرف (بدون <span class=\"math\">J,K</span>) وباقي 7 خانات أرقام <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">24 × 10⁷</span>.<br>• الحرف الوحيد بوحدة من الخانات <strong>السبع الباقية</strong>: عدنا <span class=\"math\">7</span> أماكن إله، وياخذ أي حرف من الـ<span class=\"math\">26</span> (لأن مو بالبداية!) وباقي 7 خانات أرقام <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">7 × 26 × 10⁷</span>.<br>⇒ <span class=\"math\">N₂ = 2,060,000,000</span>.<br><br>• المجموع: <span class=\"math\">N = N₁ + N₂ = 601,356,605,440</span><br>• الزمن: <span class=\"math\">601,356.60544 / 86,400 ≈ 6.9601 days</span>.",
-                answer: "N = 601,356,605,440  |  T ≈ 6.96 days"
+                warn: true,
+                body: "<div class=\"g-sub\">هنا ما نطرح من الكل — لازم نفصل موقع الرمز الوحيد (هل هو بالخانة الأولى المشروطة؟ لو بـ وحدة من الـ 7 الباقية؟) لكل حالة:</div><div class=\"g-step\"><strong>أ) رقم واحد فقط و7 حروف (<span class=\"math\">N₁</span>):</strong><br>• <em>الرقم الوحيد بالخانة الأولى:</em> الخانة الأولى تاخذ <span class=\"math\">10</span> أرقام (بلا حظر!)، وباقي 7 خانات حروف <span class=\"math\">26⁷</span> ⇒ <span class=\"math\">10 × 26⁷ = 80,318,101,760</span>.<br>• <em>الرقم الوحيد بوحدة من الـ 7 خانات الباقية:</em> إله <span class=\"math\">7</span> أماكن، والخانة الأولى لازم تكون حرف بدون <span class=\"math\">J,K</span> (<span class=\"math\">24</span>)، والرقم (<span class=\"math\">10</span>)، وباقي 6 خانات حروف (<span class=\"math\">26⁶</span>) ⇒ <span class=\"math\">7 × 24 × 10 × 26⁶ = 518,978,503,680</span>.<br>⇒ <span class=\"math\">N₁ = 599,296,605,440</span>.</div><div class=\"g-step\"><strong>ب) حرف واحد فقط و7 أرقام (<span class=\"math\">N₂</span>):</strong><br>• <em>الحرف الوحيد بالخانة الأولى:</em> <span class=\"math\">24</span> حرف (بدون <span class=\"math\">J,K</span>) × <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">240,000,000</span>.<br>• <em>الحرف الوحيد بوحدة من الـ 7 خانات الباقية:</em> <span class=\"math\">7</span> أماكن × <span class=\"math\">26</span> حرف (هنا مسموح <span class=\"math\">J,K</span> لأنه مو بالأولى!) × <span class=\"math\">10⁷</span> ⇒ <span class=\"math\">1,820,000,000</span>.<br>⇒ <span class=\"math\">N₂ = 2,060,000,000</span>.</div><div class=\"g-step\"><strong>المجموع والزمن:</strong> <span class=\"math\">N = N₁ + N₂ = 601,356,605,440</span> ← <span class=\"math\">T = 601,356.60544 ÷ 86,400 ≈ 6.9601 days</span>.</div>",
+                answer: "<span class=\"math\">N = 601,356,605,440</span>  |  <span class=\"math\">T ≈ 6.96 days</span>"
               },
               {
                 label: "خلاصة الفرق بالامتحان",
                 title: "شلون ما تغلط بين الصيغتين؟",
-                body: "• إذا شفت عبارة <strong>«حرف ورقم على الأقل» (at least)</strong> ← استخدم <strong>الطرح من الكل (المتممة)</strong>: <span class=\"math\">|S| − حروف فقط − أرقام فقط</span>.<br>• إذا شفت عبارة <strong>«واحد فقط والبقية من النوع الآخر»</strong> ← افصل مكان الرمز الوحيد (<strong>بالأولى</strong> أو <strong>بغير الأولى</strong>) لكل نوع ثم اجمع."
+                body: "<div class=\"g-step\">• إذا شفت <strong>«حرف ورقم على الأقل» (at least)</strong> ← استخدم <strong>المتممة</strong>: <span class=\"math\">|S| − حروف فقط − أرقام فقط</span>.</div><div class=\"g-step\">• إذا شفت <strong>«واحد فقط والبقية من النوع الآخر» (exactly one)</strong> ← افصل مكان الرمز الوحيد (<strong>بالأولى</strong> أو <strong>بغير الأولى</strong>) لكل نوع ثم اجمعهم.</div>"
               }
             ]
           }
@@ -2676,24 +2731,24 @@
               {
                 label: "1 — المعطيات",
                 title: "تعريف الأحداث والقيم",
-                body: "• <span class=\"math\">A</span> = هجوم حقيقي، <span class=\"math\">Aᶜ</span> = لا يوجد هجوم (طبيعي)، <span class=\"math\">F</span> = التنبيه اشتغل (alert fired).<br>• احتمال الهجوم الحقيقي: <span class=\"math\">P(A) = 0.05</span> ← المتممة: <span class=\"math\">P(Aᶜ) = 1 − 0.05 = 0.95</span>.<br>• <span class=\"math\">True Positive Rate</span>: <span class=\"math\">P(F | A) = 0.90</span>.<br>• <span class=\"math\">False Positive Rate</span>: <span class=\"math\">P(F | Aᶜ) = 0.15</span>."
+                body: "<div class=\"g-step\">• نعرّف الأحداث: <span class=\"math\">A</span> = هجوم حقيقي (real attack)، <span class=\"math\">Aᶜ</span> = لا يوجد هجوم (حركة طبيعية)، <span class=\"math\">F</span> = التنبيه انطلق (alert fired).</div><div class=\"g-step\">• احتمال الهجوم الحقيقي المسبق (Base Rate): <span class=\"math\">P(A) = 5% = 0.05</span> ← متممته: <span class=\"math\">P(Aᶜ) = 1 − 0.05 = 0.95</span>.</div><div class=\"g-step\">• معدل الكشف الصحيح (True Positive Rate): <span class=\"math\">P(F | A) = 90% = 0.90</span> (إذا اكو هجوم فعلاً، شكد احتمال التنبيه يضرب).</div><div class=\"g-step\">• معدل الإنذار الكاذب (False Positive Rate): <span class=\"math\">P(F | Aᶜ) = 15% = 0.15</span> (إذا ماكو هجوم، شكد احتمال التنبيه يضرب بالغلط).</div>"
               },
               {
                 label: "2 — الاحتمال الكلي",
                 title: "حساب احتمال أن يضرب التنبيه P(F)",
-                body: "نجمع مساري إطلاق التنبيه (إما مع هجوم حقيقي أو إنذار كاذب):<br><span class=\"math\">P(F) = P(F|A)·P(A) + P(F|Aᶜ)·P(Aᶜ)</span><br><span class=\"math\">P(F) = (0.90 × 0.05) + (0.15 × 0.95) = 0.045 + 0.1425</span>",
-                answer: "P(F) = 0.1875"
+                body: "<div class=\"g-sub\">التنبيه يقدر يشتغل من مسارين متنافيين (إما مع هجوم حقيقي أو إنذار كاذب)، فنستخدم <strong>قانون الاحتمال الكلي</strong>:</div><div class=\"g-step\"><span class=\"math\">P(F) = P(F | A)·P(A) + P(F | Aᶜ)·P(Aᶜ)</span></div><div class=\"g-step\">• مسار الهجوم الحقيقي: <span class=\"math\">0.90 × 0.05 = 0.045</span> (4.5%).</div><div class=\"g-step\">• مسار الإنذار الكاذب: <span class=\"math\">0.15 × 0.95 = 0.1425</span> (14.25%).</div><div class=\"g-step\">• المجموع الكلي: <span class=\"math\">P(F) = 0.045 + 0.1425 = 0.1875</span> (18.75%).</div>",
+                answer: "<span class=\"math\">P(F) = 0.1875</span>"
               },
               {
                 label: "3 — قاعدة بايز",
                 title: "احتمال الهجوم الحقيقي بشرط إطلاق التنبيه P(A | F)",
-                body: "<span class=\"math\">P(A | F) = (P(F|A) × P(A)) / P(F) = 0.045 / 0.1875</span>",
-                answer: "P(A | F) = 0.24 (أي 24%)"
+                body: "<div class=\"g-sub\">المطلوب عكس الشرط! منطينا <span class=\"math\">P(F | A)</span> ويريد <span class=\"math\">P(A | F)</span> — لهذا نطبق <strong>قاعدة بايز (Bayes’ Theorem)</strong>:</div><div class=\"g-step\"><span class=\"math\">P(A | F) = (P(F | A) × P(A)) ÷ P(F)</span></div><div class=\"g-step\">نعوض القيم اللي طلعناها: <span class=\"math\">P(A | F) = 0.045 ÷ 0.1875</span></div><div class=\"g-step\">للتبسيط اليدوي بدون حاسبة: اضرب البسط والمقام بـ 10,000 ← <span class=\"math\">450 ÷ 1,875 = 18 ÷ 75 = 6 ÷ 25 = 0.24</span>.</div>",
+                answer: "<span class=\"math\">P(A | F) = 0.24</span> (أي <span class=\"math\">24%</span>)"
               },
               {
                 label: "فكرة سريعة بالامتحان",
                 title: "ليش النتيجة 24% مو 90%؟",
-                body: "لو عدنا <strong>10,000</strong> حدث: 500 هجوم حقيقي يطلق منها <strong>450</strong> تنبيه صح، و9,500 حالة طبيعية يطلق منها <strong>1,425</strong> إنذار كاذب! المجموع <strong>1,875</strong> تنبيه ⇒ الحقيقية منها فقط <span class=\"math\">450 / 1,875 = 24%</span>. (تسمى Base-Rate Fallacy)."
+                body: "<div class=\"g-step\">تخيل عدنا <strong>10,000</strong> تنبيه/حالة: منها <span class=\"math\">500</span> هجوم حقيقي (5%) يكتشف منها التنبيه <span class=\"math\">500 × 0.90 = 450</span> تنبيه صحيح.</div><div class=\"g-step\">والباقي <span class=\"math\">9,500</span> حالة طبيعية (95%) يغلط بيها التنبيه بنسبة 15% فيطلق <span class=\"math\">9,500 × 0.15 = 1,425</span> إنذار كاذب!</div><div class=\"g-step\">إذن إجمالي التنبيهات اللي تشتغل = <span class=\"math\">450 + 1,425 = 1,875</span>، والحقيقية منها فقط <span class=\"math\">450 ÷ 1,875 = 0.24 = 24%</span>.</div><div class=\"g-step\"><em>(لأن الحالات الطبيعية أكثر بهواي من الهجمات الحقيقية، فنسبة صغيرة من الكاذب تغلب نسبة كبيرة من الحقيقي — وتسمى Base-Rate Fallacy.)</em></div>"
               }
             ]
           }
