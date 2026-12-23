@@ -792,6 +792,46 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    .pdf-section {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+    }
+    .pdf-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      flex-wrap: wrap;
+    }
+    .pdf-section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pdf-frame-wrap { background: #0b1220; min-height: 520px; }
+    .pdf-frame {
+      width: 100%;
+      height: 70vh;
+      min-height: 520px;
+      border: 0;
+      display: block;
+      background: #0b1220;
+    }
+    @media (max-width: 700px) {
+      .pdf-frame { height: 60vh; min-height: 420px; }
+      .pdf-frame-wrap { min-height: 420px; }
+    }
 @media (max-width: 1060px) {
       .layout {
         grid-template-columns: 1fr;
@@ -920,6 +960,20 @@
               <span>الانتقال تلقائياً للـ lecture التالي عند انتهاء القائمة</span>
             </label>
           </div>
+
+          <div class="pdf-section">
+            <div class="pdf-section-head">
+              <div class="pdf-section-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-left:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                ????? ??????? ???? ??????
+                <span id="clipPagesBadge" class="badge badge-muted" style="margin-right:8px;">?</span>
+              </div>
+              <a id="openPdfBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">??? ???????</a>
+            </div>
+            <div class="pdf-frame-wrap">
+              <iframe id="pdfFrame" class="pdf-frame" title="????? ???????" loading="lazy"></iframe>
+            </div>
+          </div>
         </article>
       </section>
 
@@ -955,6 +1009,7 @@
         short: "Lecture 1",
         title: "الاحتمالات والاحتمال الشرطي",
         subtitle: "Probability & Conditional Probability • 14 صفحة",
+        pdf: "lec1.pdf",
         clips: [
           {
             id: "l1-1",
@@ -963,6 +1018,7 @@
             end: 1467,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [2, 3],
             title: "التجربة العشوائية، فضاء العينة S، المتقطع والمستمر"
           },
           {
@@ -972,6 +1028,7 @@
             end: 2488,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [3, 4],
             title: "الأحداث البسيطة والمركبة، الاتحاد، التقاطع، والمتممة"
           },
           {
@@ -981,6 +1038,7 @@
             end: 3204,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [3, 4],
             title: "أشكال فن، العمليات على المجموعات، وقانون دي مورغان",
             note: "قانون دي مورغان يفيدك مباشرةً بواجب ص13: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ."
           },
@@ -991,6 +1049,7 @@
             end: 4912,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [4, 6],
             title: "قانون الاحتمال الأساسي: عدد النتائج المطلوبة ÷ الكلي"
           },
           {
@@ -1000,6 +1059,7 @@
             end: 1058,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [5, 7],
             title: "قواعد الجمع، قانون 3 أحداث مع شكل فن، والمتممة"
           },
           {
@@ -1009,6 +1069,7 @@
             end: 2474,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [8, 11],
             title: "الاحتمال الشرطي P(A|B) ومثال جدول التوافق (Contingency Table)"
           },
           {
@@ -1018,6 +1079,7 @@
             end: 4804,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [8, 12],
             title: "استخراج P(A ∩ B) = P(B|A) × P(A) من الاحتمال الشرطي + مثال",
             note: "هذا نفس القانون المستخدم في أمثلة الدوائر على التوالي والتوازي (ص9–10) ومثال الطالب والدراسة (ص13–14)."
           },
@@ -1028,6 +1090,7 @@
             end: 1231,
             lang: "en",
             channel: "TUTOR THINK",
+            pages: [13, 14],
             title: "إيجاد P(Aᶜ | Bᶜ) باستعمال قانون دي مورغان والاتحاد",
             note: "يشرح اشتقاق القانون الرمزي بالكامل مطابقاً لطلب واجب ص13."
           }
@@ -1038,6 +1101,7 @@
         short: "Lecture 2",
         title: "طرق العد",
         subtitle: "Counting Techniques • 13 صفحة",
+        pdf: "lec2.pdf",
         clips: [
           {
             id: "l2-1",
@@ -1046,6 +1110,7 @@
             end: 720,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [2, 3],
             title: "مبدأ العد والضرب الأساسي"
           },
           {
@@ -1055,6 +1120,7 @@
             end: 1170,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [3, 4],
             title: "الاختيار مع التكرار وبدونه"
           },
           {
@@ -1064,6 +1130,7 @@
             end: 1705,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [4, 5],
             title: "المضروب n! وقانون التباديل P(n,r)"
           },
           {
@@ -1073,6 +1140,7 @@
             end: 2270,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [8, 9],
             title: "التوافيق C(n,r)"
           },
           {
@@ -1082,6 +1150,7 @@
             end: 1242,
             lang: "en",
             channel: "Gisele Tannous",
+            pages: [8, 9],
             title: "خصائص التوافيق، التماثل، وعلاقة باسكال (ص8)",
             note: "يطابق جدول ص8: C(n,0)=C(n,n)=1 و C(n,1)=n والتماثل وعلاقة باسكال."
           },
@@ -1092,6 +1161,7 @@
             end: 2580,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [6, 7],
             title: "التباديل للعناصر المتكررة والمتشابهة (Multinomial)"
           },
           {
@@ -1101,6 +1171,7 @@
             end: 3278,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [7, 8],
             title: "تكوين الأرقام بشروط (الصفر بالبداية، الزوجي، التكرار)"
           },
           {
@@ -1110,6 +1181,7 @@
             end: 7648,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [7, 8],
             title: "تكوين الأرقام بشروط (القسمة على 5 وعدم البدء بصفر)"
           },
           {
@@ -1119,6 +1191,7 @@
             end: 7123,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [6, 7],
             title: "مسائل الترتيب معاً وغير متجاورين (طريقة الكتلة)"
           },
           {
@@ -1128,6 +1201,7 @@
             end: 228,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [6, 13],
             title: "ترتيب كتب 4 مواد بحيث تكون كتب نفس المادة سويةً (ص6 و ص13)"
           },
           {
@@ -1137,6 +1211,7 @@
             end: 363,
             lang: "en",
             channel: "Hi-Q Learning",
+            pages: [6, 7],
             title: "طريقة الفراغات: لا يتجاور ولدان (ص6 مثال 8)"
           },
           {
@@ -1146,6 +1221,7 @@
             end: 497,
             lang: "en",
             channel: "Feel Free to Learn",
+            pages: [6, 7],
             title: "ترتيب حروف الكلمات: حروف العلة بالمواقع الفردية (مثل REMAINS)"
           },
           {
@@ -1155,6 +1231,7 @@
             end: 103,
             lang: "en",
             channel: "RankDeterminant",
+            pages: [10, 12],
             title: "مسائل على الأقل وعلى الأكثر: القاعدتان الأساسيتان"
           },
           {
@@ -1164,6 +1241,7 @@
             end: 401,
             lang: "en",
             channel: "RankDeterminant",
+            pages: [10, 12],
             title: "اختيار لجان من عدة مجموعات بصيغة على الأقل وعلى الأكثر (ص11–12)",
             note: "نفس الفكرة تُطبّق على مثال اختيار الأسئلة من قسمين ومثال الرسوب بمادة واحدة على الأقل."
           },
@@ -1174,6 +1252,7 @@
             end: 3470,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [11, 13],
             title: "مثال شامل يجمع التباديل والتوافيق سويةً"
           }
         ]
@@ -1183,6 +1262,7 @@
         short: "Lecture 3",
         title: "النزعة المركزية والتشتت",
         subtitle: "Measures of Tendency & Dispersion • 17 صفحة",
+        pdf: "lec3.pdf",
         clips: [
           {
             id: "l3-1",
@@ -1191,6 +1271,7 @@
             end: 1275,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [2, 6],
             title: "بناء جدول التوزيع التكراري الكمي (المدى، طول الفئة، التكرار، مركز الفئة)"
           },
           {
@@ -1200,6 +1281,7 @@
             end: 2011,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [5, 6],
             title: "جداول التكرار المتجمع الصاعد والهابط"
           },
           {
@@ -1209,6 +1291,7 @@
             end: 598,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [5, 6],
             title: "المدرج التكراري (Histogram) والمضلع التكراري (Frequency Polygon)"
           },
           {
@@ -1218,6 +1301,7 @@
             end: 829,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [6, 7],
             title: "المنحنى التكراري المتجمع الصاعد (Ogive)"
           },
           {
@@ -1227,6 +1311,7 @@
             end: 624,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [5, 6],
             title: "مخطط الأعمدة (Bar Chart) والمخطط الدائري (Pie Chart)"
           },
           {
@@ -1236,6 +1321,7 @@
             end: 794,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [5, 6],
             title: "مثال تطبيقي على Bar Chart و Pie Chart"
           },
           {
@@ -1245,6 +1331,7 @@
             end: 363,
             lang: "en",
             channel: "MySecretMathTutor",
+            pages: [5, 6],
             title: "مخطط الانتشار (Scatter Plot)"
           },
           {
@@ -1254,6 +1341,7 @@
             end: 515,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [7, 9],
             title: "الوسط الحسابي للبيانات غير المبوبة والمبوبة"
           },
           {
@@ -1263,6 +1351,7 @@
             end: 1661,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [10, 11],
             title: "الوسيط للبيانات غير المبوبة والمبوبة بقانون الملزمة"
           },
           {
@@ -1272,6 +1361,7 @@
             end: 1939,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [12, 12],
             title: "المنوال للبيانات غير المبوبة والمبوبة بقانون الملزمة"
           },
           {
@@ -1281,6 +1371,7 @@
             end: 311,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [13, 13],
             title: "مقدمة التشتت والمدى (Range)"
           },
           {
@@ -1290,6 +1381,7 @@
             end: 1115,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [13, 14],
             title: "الانحراف المتوسط (غير المبوب والمبوب)"
           },
           {
@@ -1299,6 +1391,7 @@
             end: 1221,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [15, 15],
             title: "قانون التباين والانحراف المعياري غير المبوب بالقسمة على n"
           },
           {
@@ -1308,6 +1401,7 @@
             end: 1499,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [15, 16],
             title: "مثال تباين غير مبوب بالقسمة على n"
           },
           {
@@ -1317,6 +1411,7 @@
             end: 1702,
             lang: "ar",
             channel: "Bilal Riad",
+            pages: [15, 16],
             title: "الانحراف المعياري غير المبوب بالقسمة على n"
           },
           {
@@ -1326,6 +1421,7 @@
             end: 527,
             lang: "en",
             channel: "ScholarGen",
+            pages: [15, 16],
             title: "التباين والانحراف المعياري للجدول التكراري بالقسمة على n (مطابق لص15)",
             note: "يقسم على n = Σf بالضبط مثل قانون ملزمتك: V = Σf(X − X̄)² / n."
           },
@@ -1336,6 +1432,7 @@
             end: 381,
             lang: "en",
             channel: "Jacob Sichamba Online Math",
+            pages: [16, 17],
             title: "التباين والانحراف المعياري للفئات ومراكزها بالقسمة على n (ص16)",
             note: "يقسم على n = Σf باستخدام الصيغة المختصرة المكافئة: Σfx²/Σf − x̄²."
           }
@@ -1346,6 +1443,7 @@
         short: "Lecture 4",
         title: "التوزيعات الاحتمالية",
         subtitle: "Probability Distributions • 17 صفحة",
+        pdf: "lec4.pdf",
         clips: [
           {
             id: "l4-1",
@@ -1354,6 +1452,7 @@
             end: 2957,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [3, 4],
             title: "تعريف المتغير العشوائي (المتقطع والمستمر)"
           },
           {
@@ -1363,6 +1462,7 @@
             end: 4413,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [4, 8],
             title: "دالة الكتلة الاحتمالية PMF، شروطها، بناء جدولها، واحتمالات الفترات"
           },
           {
@@ -1372,6 +1472,7 @@
             end: 1572,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [9, 12],
             title: "المتوسط (التوقع)، التباين، والانحراف المعياري للمتغير المتقطع"
           },
           {
@@ -1381,6 +1482,7 @@
             end: 3845,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [13, 16],
             title: "المتغير المستمر، PDF، P(X=c)=0، التكاملات، والدوال متعددة التعريف"
           },
           {
@@ -1390,6 +1492,7 @@
             end: 3169,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [14, 17],
             title: "المتوسط والتباين والانحراف المعياري للمتغير المستمر + مثال"
           }
         ]
@@ -1399,6 +1502,7 @@
         short: "Lecture 5",
         title: "التوزيع الاحتمالي المشترك",
         subtitle: "Joint Probability Distribution • 21 صفحة",
+        pdf: "lec5.pdf",
         clips: [
           {
             id: "l5-1",
@@ -1407,6 +1511,7 @@
             end: 4159,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [1, 4],
             title: "التوزيع المشترك المتقطع p(x,y)، شروطه، وأمثلة الجداول"
           },
           {
@@ -1416,6 +1521,7 @@
             end: 910,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [3, 5],
             title: "مثال جدول مشترك متقطع مع شروط متباينات ومجاميع (مثل ص3–4)"
           },
           {
@@ -1425,6 +1531,7 @@
             end: 4451,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [4, 6],
             title: "الدوال الهامشية المتقطعة P(X) و P(Y)"
           },
           {
@@ -1434,6 +1541,7 @@
             end: 3978,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [6, 10],
             title: "التوزيع المشترك المستمر f(x,y)، التكامل المزدوج، وحساب الاحتمالات"
           },
           {
@@ -1443,6 +1551,7 @@
             end: 4255,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [9, 11],
             title: "الدوال الهامشية المستمرة f(x) و f(y)"
           },
           {
@@ -1452,6 +1561,7 @@
             end: 230,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [11, 12],
             title: "مفهوم الاستقلالية بين متغيرين عشوائيين"
           },
           {
@@ -1461,6 +1571,7 @@
             end: 794,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [11, 13],
             title: "مثال متقطع لحساب الهامشيات واختبار الاستقلالية"
           },
           {
@@ -1470,6 +1581,7 @@
             end: 4550,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [12, 14],
             title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال مستقل)"
           },
           {
@@ -1479,6 +1591,7 @@
             end: 4830,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [13, 15],
             title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال غير مستقل)"
           },
           {
@@ -1488,6 +1601,7 @@
             end: 5332,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
+            pages: [14, 16],
             title: "اختبار الاستقلالية لمنطقة تكامل غير مستطيلة"
           },
           {
@@ -1497,6 +1611,7 @@
             end: 1156,
             lang: "en",
             channel: "Afzalina Azmee",
+            pages: [16, 17],
             title: "القانون العام لتوقع دالة من متغيرين E[h(X,Y)] (متقطع ومستمر)"
           },
           {
@@ -1506,6 +1621,7 @@
             end: 1368,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [17, 19],
             title: "التغاير Cov(X,Y) = E(XY) − E(X)E(Y) ومثال متقطع"
           },
           {
@@ -1515,6 +1631,7 @@
             end: 1972,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
+            pages: [18, 20],
             title: "معامل الارتباط ρ وخصائصه (−1 ≤ ρ ≤ 1) ومثال متقطع"
           },
           {
@@ -1524,6 +1641,7 @@
             end: 875,
             lang: "en",
             channel: "DK W",
+            pages: [19, 21],
             title: "مثال مستمر كامل للتغاير Cov(X,Y) والارتباط ρ بتكامل مزدوج (ص15–18)"
           }
         ]
@@ -1730,6 +1848,38 @@
         noteEl.classList.add("show");
       } else {
         noteEl.classList.remove("show");
+      }
+
+      // PDF pages for this clip
+      const pdfFrame = document.getElementById("pdfFrame");
+      const openPdfBtn = document.getElementById("openPdfBtn");
+      const pagesBadge = document.getElementById("clipPagesBadge");
+      const lecPdf = lecture.pdf || "";
+      const pages = clip.pages || null;
+      if (lecPdf && pages && pages.length === 2) {
+        const [p1, p2] = pages;
+        const label = (p1 === p2) ? `???? ${p1}` : `???? ${p1} ? ${p2}`;
+        pagesBadge.textContent = label;
+        const src = `${lecPdf}#page=${p1}&view=FitH`;
+        if (pdfFrame.dataset.src !== src) {
+          pdfFrame.src = src;
+          pdfFrame.dataset.src = src;
+        }
+        openPdfBtn.href = `${lecPdf}#page=${p1}`;
+        openPdfBtn.style.display = "";
+      } else if (lecPdf) {
+        pagesBadge.textContent = "??????? ?????";
+        if (pdfFrame.dataset.src !== lecPdf) {
+          pdfFrame.src = lecPdf;
+          pdfFrame.dataset.src = lecPdf;
+        }
+        openPdfBtn.href = lecPdf;
+        openPdfBtn.style.display = "";
+      } else {
+        pagesBadge.textContent = "?";
+        pdfFrame.removeAttribute("src");
+        pdfFrame.dataset.src = "";
+        openPdfBtn.style.display = "none";
       }
 
       document.getElementById("segTotal").textContent = fmtTime(clip.end - clip.start);
