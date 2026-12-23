@@ -627,18 +627,129 @@
       color: #031318;
     }
 
-    .pdf-frame-wrap {
-      background: #0b1220;
-      min-height: 520px;
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 28, 46, 0.55);
+      flex-wrap: wrap;
     }
 
-    .pdf-frame {
-      width: 100%;
-      height: 72vh;
-      min-height: 520px;
-      border: 0;
-      display: block;
+    .pdf-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-page-indicator {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pdf-frame-wrap {
       background: #0b1220;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+    }
+
+    .pdf-page-img {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+      transition: max-width 0.2s ease, opacity 0.15s ease;
+    }
+
+    .pdf-page-img.zoomed {
+      max-width: 1400px;
+      width: 1400px;
+      cursor: zoom-out;
+    }
+
+    .open-full-pdf-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 820px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .open-full-pdf-btn:hover {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Image Lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .img-lightbox.show {
+      display: flex;
+    }
+
+    .img-lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .img-lightbox-scroll {
+      flex: 1;
+      width: 100%;
+      max-width: 100%;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .img-lightbox img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.7);
     }
 
     /* Extra / Uncovered Questions Explanations Section */
@@ -1007,13 +1118,12 @@
     }
 
     @media (max-width: 700px) {
-      .pdf-frame {
-        height: 60vh;
-        min-height: 420px;
-      }
-
       .pdf-frame-wrap {
-        min-height: 420px;
+        padding: 10px;
+      }
+      .pdf-page-img.zoomed {
+        max-width: 1100px;
+        width: 1100px;
       }
     }
 
@@ -1135,7 +1245,7 @@
             </label>
           </div>
 
-          <!-- PDF Section -->
+          <!-- PDF Page Images Section -->
           <div class="pdf-section">
             <div class="pdf-section-head">
               <div class="pdf-section-title">
@@ -1144,12 +1254,22 @@
                 <span id="clipPagesBadge" class="badge badge-cyan">—</span>
               </div>
               <div id="pageJumps" class="page-jumps"></div>
-              <div class="btn-group">
-                <a id="downloadPdfBtn" class="btn btn-secondary btn-sm" href="#" download>تحميل الملزمة ↓</a>
-                <a id="openPdfBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">فتح الملزمة ↗</a>
+            </div>
+            <div id="pdfToolbar" class="pdf-toolbar">
+              <div class="pdf-nav-group">
+                <button id="pdfPrevPageBtn" class="btn btn-sm" type="button">الصفحة السابقة</button>
+                <span id="pdfPageIndicator" class="pdf-page-indicator">—</span>
+                <button id="pdfNextPageBtn" class="btn btn-sm" type="button">الصفحة التالية</button>
+              </div>
+              <div class="pdf-nav-group">
+                <button id="pdfZoomToggleBtn" class="btn btn-sm" type="button">تكبير الصورة</button>
+                <button id="pdfFullscreenBtn" class="btn btn-sm" type="button">ملء الشاشة</button>
               </div>
             </div>
-            <div id="pdfFrameWrap" class="pdf-frame-wrap"></div>
+            <div id="pdfFrameWrap" class="pdf-frame-wrap">
+              <img id="pdfPageImg" class="pdf-page-img" alt="صفحة الملزمة" />
+              <a id="openPdfBtn" class="open-full-pdf-btn" href="#" target="_blank" rel="noopener noreferrer">افتح الملزمة</a>
+            </div>
           </div>
 
           <!-- Uncovered / Different Wording Explanations -->
@@ -1188,6 +1308,18 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="عرض الصفحة بالحجم الكامل">
+    <div class="img-lightbox-bar">
+      <button id="lbPrevBtn" class="btn btn-sm" type="button">الصفحة السابقة</button>
+      <span id="lbIndicator" class="pdf-page-indicator">—</span>
+      <button id="lbNextBtn" class="btn btn-sm" type="button">الصفحة التالية</button>
+      <button id="lbCloseBtn" class="btn btn-primary btn-sm" type="button">إغلاق ×</button>
+    </div>
+    <div class="img-lightbox-scroll">
+      <img id="lbImg" alt="عرض صفحة الملزمة" />
+    </div>
+  </div>
 
   <script>
     const LECTURES = [
@@ -2471,48 +2603,89 @@
         .map((clip) => ({ lecture: lec, clip }));
     }
 
-    // Native verbatim PDF viewer (fresh iframe + ?p=N forces browser PDF viewer to jump accurately every time)
+    // Pixel-exact pre-rendered WebP page image viewer (works 100% verbatim on desktop & mobile)
+    const PDF_PAGE_COUNTS = {
+      "lec1.pdf": 14,
+      "lec2.pdf": 13,
+      "lec3.pdf": 17,
+      "lec4.pdf": 17,
+      "lec5.pdf": 21,
+      "lec1_extra.pdf": 3,
+      "lec2_extra.pdf": 2,
+      "rubric.pdf": 1
+    };
     let pdfCurrentUrl = "";
     let pdfCurrentPage = 1;
+    let pdfTotalPages = 0;
+
+    function pageImgPath(lecPdf, pageNum) {
+      const stem = lecPdf.replace(/\.pdf$/i, "");
+      return `pages/${stem}/p${pageNum}.webp`;
+    }
+
+    function preloadImg(url) {
+      const im = new Image();
+      im.src = url;
+    }
 
     function setPdfPage(lecPdf, pageNum, forceReload = false) {
-      const wrap = document.getElementById("pdfFrameWrap");
+      const img = document.getElementById("pdfPageImg");
       const openPdfBtn = document.getElementById("openPdfBtn");
-      const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+      const toolbar = document.getElementById("pdfToolbar");
+      const indicator = document.getElementById("pdfPageIndicator");
+      const prevBtn = document.getElementById("pdfPrevPageBtn");
+      const nextBtn = document.getElementById("pdfNextPageBtn");
+      const lbImg = document.getElementById("lbImg");
+      const lbIndicator = document.getElementById("lbIndicator");
+      const lbPrev = document.getElementById("lbPrevBtn");
+      const lbNext = document.getElementById("lbNextBtn");
 
       if (!lecPdf) {
         pdfCurrentUrl = "";
-        wrap.innerHTML = "";
+        pdfTotalPages = 0;
+        img.removeAttribute("src");
+        img.style.display = "none";
+        toolbar.style.display = "none";
         openPdfBtn.style.display = "none";
-        downloadPdfBtn.style.display = "none";
         return;
       }
 
-      const targetPage = Math.max(1, Number(pageNum) || 1);
+      pdfTotalPages = PDF_PAGE_COUNTS[lecPdf] || 1;
+      const targetPage = Math.max(1, Math.min(pdfTotalPages, Number(pageNum) || 1));
       const changed = forceReload || lecPdf !== pdfCurrentUrl || targetPage !== pdfCurrentPage;
 
       pdfCurrentUrl = lecPdf;
       pdfCurrentPage = targetPage;
 
-      openPdfBtn.href = `${lecPdf}#page=${targetPage}`;
-      openPdfBtn.style.display = "";
-      downloadPdfBtn.href = lecPdf;
-      downloadPdfBtn.setAttribute("download", lecPdf);
-      downloadPdfBtn.style.display = "";
+      const imgSrc = pageImgPath(lecPdf, targetPage);
+      img.style.display = "block";
+      if (changed || img.getAttribute("src") !== imgSrc) {
+        img.src = imgSrc;
+        img.alt = `صفحة ${targetPage} من ${lecPdf}`;
+      }
+      if (document.getElementById("imgLightbox").classList.contains("show")) {
+        lbImg.src = imgSrc;
+      }
+
+      // Preload neighbor pages for instant flipping
+      if (targetPage + 1 <= pdfTotalPages) preloadImg(pageImgPath(lecPdf, targetPage + 1));
+      if (targetPage - 1 >= 1) preloadImg(pageImgPath(lecPdf, targetPage - 1));
+
+      openPdfBtn.href = lecPdf;
+      openPdfBtn.style.display = "flex";
+      toolbar.style.display = "flex";
+
+      const label = `صفحة ${targetPage} / ${pdfTotalPages}`;
+      indicator.textContent = label;
+      lbIndicator.textContent = label;
+      prevBtn.disabled = targetPage <= 1;
+      nextBtn.disabled = targetPage >= pdfTotalPages;
+      lbPrev.disabled = targetPage <= 1;
+      lbNext.disabled = targetPage >= pdfTotalPages;
 
       document.querySelectorAll("#pageJumps .page-pill").forEach((b) => {
         b.classList.toggle("active", Number(b.dataset.page) === Number(targetPage));
       });
-
-      if (changed || !wrap.querySelector("iframe.pdf-frame")) {
-        wrap.innerHTML = "";
-        const iframe = document.createElement("iframe");
-        iframe.className = "pdf-frame";
-        iframe.title = "صفحات الملزمة";
-        // Changing both element instance and ?p= query forces Chromium/Firefox/Edge to mount at #page=N verbatim
-        iframe.src = `${lecPdf}?p=${targetPage}#page=${targetPage}&view=FitH`;
-        wrap.appendChild(iframe);
-      }
     }
 
     function renderTabs() {
@@ -3085,7 +3258,44 @@
         }
       });
 
+      const pdfImg = document.getElementById("pdfPageImg");
+      const zoomToggleBtn = document.getElementById("pdfZoomToggleBtn");
+      const lightbox = document.getElementById("imgLightbox");
+      const openLightbox = () => {
+        if (!pdfCurrentUrl) return;
+        document.getElementById("lbImg").src = pageImgPath(pdfCurrentUrl, pdfCurrentPage);
+        lightbox.classList.add("show");
+      };
+      const closeLightbox = () => lightbox.classList.remove("show");
+
+      document.getElementById("pdfPrevPageBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && pdfCurrentPage > 1) setPdfPage(pdfCurrentUrl, pdfCurrentPage - 1, true);
+      });
+      document.getElementById("pdfNextPageBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && pdfCurrentPage < pdfTotalPages) setPdfPage(pdfCurrentUrl, pdfCurrentPage + 1, true);
+      });
+      zoomToggleBtn.addEventListener("click", () => {
+        const zoomed = pdfImg.classList.toggle("zoomed");
+        zoomToggleBtn.textContent = zoomed ? "ملاءمة العرض" : "تكبير الصورة";
+      });
+      pdfImg.addEventListener("click", openLightbox);
+      document.getElementById("pdfFullscreenBtn").addEventListener("click", openLightbox);
+      document.getElementById("lbPrevBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && pdfCurrentPage > 1) setPdfPage(pdfCurrentUrl, pdfCurrentPage - 1, true);
+      });
+      document.getElementById("lbNextBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && pdfCurrentPage < pdfTotalPages) setPdfPage(pdfCurrentUrl, pdfCurrentPage + 1, true);
+      });
+      document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("imgLightbox").classList.remove("show");
+          return;
+        }
         if (e.key === "ArrowLeft") {
           const next = getNextClip(false);
           if (next) selectClip(next.clip.id, true);
