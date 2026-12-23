@@ -606,8 +606,74 @@
     }
 
     .pdf-frame-wrap {
+      position: relative;
       background: #0b1220;
-      min-height: 520px;
+      min-height: 460px;
+      max-height: 78vh;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-card-hover) transparent;
+    }
+
+    .pdf-canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+
+    .pdf-status {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 22, 35, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+    }
+
+    .pdf-status.show {
+      display: block;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 28, 46, 0.45);
+      flex-wrap: wrap;
+    }
+
+    .pdf-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-page-indicator {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .pdf-frame {
@@ -1124,8 +1190,21 @@
               <div id="pageJumps" class="page-jumps"></div>
               <a id="openPdfBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">فتح الملزمة ↗</a>
             </div>
-            <div class="pdf-frame-wrap">
-              <iframe id="pdfFrame" class="pdf-frame" title="صفحات الملزمة" loading="lazy"></iframe>
+            <div id="pdfToolbar" class="pdf-toolbar">
+              <div class="pdf-nav-group">
+                <button id="pdfPrevPageBtn" class="btn btn-sm" type="button">الصفحة السابقة</button>
+                <span id="pdfPageIndicator" class="pdf-page-indicator">—</span>
+                <button id="pdfNextPageBtn" class="btn btn-sm" type="button">الصفحة التالية</button>
+              </div>
+              <div class="pdf-nav-group">
+                <button id="pdfZoomOutBtn" class="btn btn-sm" type="button" title="تصغير">−</button>
+                <button id="pdfZoomResetBtn" class="btn btn-sm" type="button" title="ملاءمة العرض">ملاءمة</button>
+                <button id="pdfZoomInBtn" class="btn btn-sm" type="button" title="تكبير">+</button>
+              </div>
+            </div>
+            <div id="pdfFrameWrap" class="pdf-frame-wrap">
+              <div id="pdfStatus" class="pdf-status">جاري تحميل الملزمة...</div>
+              <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
             </div>
           </div>
 
@@ -1166,6 +1245,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     const LECTURES = [
       {
@@ -2322,18 +2402,136 @@
         .map((clip) => ({ lecture: lec, clip }));
     }
 
-    function setPdfPage(lecPdf, pageNum) {
-      const pdfFrame = document.getElementById("pdfFrame");
+    // PDF.js state (with fresh-iframe fallback)
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    const pdfDocCache = new Map();
+    let pdfCurrentUrl = "";
+    let pdfCurrentPage = 1;
+    let pdfTotalPages = 0;
+    let pdfZoom = 1;
+    let pdfRenderSeq = 0;
+    let pdfUsingFallback = false;
+
+    function updatePdfControls() {
+      const indicator = document.getElementById("pdfPageIndicator");
+      const prevBtn = document.getElementById("pdfPrevPageBtn");
+      const nextBtn = document.getElementById("pdfNextPageBtn");
       const openPdfBtn = document.getElementById("openPdfBtn");
-      const src = `${lecPdf}#page=${pageNum}&view=FitH`;
-      if (pdfFrame.dataset.src !== src) {
-        pdfFrame.src = src;
-        pdfFrame.dataset.src = src;
+      const toolbar = document.getElementById("pdfToolbar");
+
+      if (pdfCurrentUrl) {
+        openPdfBtn.href = `${pdfCurrentUrl}#page=${pdfCurrentPage}`;
+        openPdfBtn.style.display = "";
+      } else {
+        openPdfBtn.style.display = "none";
       }
-      openPdfBtn.href = `${lecPdf}#page=${pageNum}`;
+
+      if (pdfUsingFallback) {
+        toolbar.style.display = "none";
+      } else {
+        toolbar.style.display = pdfCurrentUrl ? "flex" : "none";
+        indicator.textContent = pdfTotalPages > 0 ? `صفحة ${pdfCurrentPage} / ${pdfTotalPages}` : `صفحة ${pdfCurrentPage}`;
+        prevBtn.disabled = pdfCurrentPage <= 1;
+        nextBtn.disabled = pdfTotalPages > 0 && pdfCurrentPage >= pdfTotalPages;
+      }
+
       document.querySelectorAll("#pageJumps .page-pill").forEach((b) => {
-        b.classList.toggle("active", Number(b.dataset.page) === Number(pageNum));
+        b.classList.toggle("active", Number(b.dataset.page) === Number(pdfCurrentPage));
       });
+    }
+
+    function showPdfFallbackIframe(lecPdf, pageNum) {
+      pdfUsingFallback = true;
+      const wrap = document.getElementById("pdfFrameWrap");
+      const status = document.getElementById("pdfStatus");
+      const canvas = document.getElementById("pdfCanvas");
+      if (status) status.classList.remove("show");
+      if (canvas) canvas.style.display = "none";
+      wrap.style.padding = "0";
+      const old = wrap.querySelector("iframe.pdf-frame");
+      if (old) old.remove();
+      const iframe = document.createElement("iframe");
+      iframe.className = "pdf-frame";
+      iframe.title = "صفحات الملزمة";
+      // Query param forces browser PDF viewer to reload at the requested page
+      iframe.src = `${lecPdf}?p=${pageNum}#page=${pageNum}&view=FitH`;
+      wrap.appendChild(iframe);
+      updatePdfControls();
+    }
+
+    async function loadPdfDoc(url) {
+      if (pdfDocCache.has(url)) return pdfDocCache.get(url);
+      const task = window.pdfjsLib.getDocument({ url });
+      const doc = await task.promise;
+      pdfDocCache.set(url, doc);
+      return doc;
+    }
+
+    async function setPdfPage(lecPdf, pageNum, forceRender = false) {
+      if (!lecPdf) return;
+      const targetPage = Math.max(1, Number(pageNum) || 1);
+      if (!forceRender && lecPdf === pdfCurrentUrl && targetPage === pdfCurrentPage && !pdfUsingFallback && pdfTotalPages > 0) {
+        updatePdfControls();
+        return;
+      }
+
+      pdfCurrentUrl = lecPdf;
+      pdfCurrentPage = targetPage;
+      updatePdfControls();
+
+      if (!window.pdfjsLib || window.location.protocol === "file:") {
+        showPdfFallbackIframe(lecPdf, targetPage);
+        return;
+      }
+
+      const seq = ++pdfRenderSeq;
+      const wrap = document.getElementById("pdfFrameWrap");
+      const status = document.getElementById("pdfStatus");
+      const canvas = document.getElementById("pdfCanvas");
+      const oldIframe = wrap.querySelector("iframe.pdf-frame");
+      if (oldIframe) oldIframe.remove();
+      pdfUsingFallback = false;
+      wrap.style.padding = "14px";
+      canvas.style.display = "block";
+      status.textContent = `جاري تحميل صفحة ${targetPage}...`;
+      status.classList.add("show");
+
+      try {
+        const doc = await loadPdfDoc(lecPdf);
+        if (seq !== pdfRenderSeq) return;
+        pdfTotalPages = doc.numPages;
+        if (pdfCurrentPage > pdfTotalPages) pdfCurrentPage = pdfTotalPages;
+        updatePdfControls();
+
+        const page = await doc.getPage(pdfCurrentPage);
+        if (seq !== pdfRenderSeq) return;
+
+        const baseViewport = page.getViewport({ scale: 1 });
+        const containerWidth = Math.max(260, wrap.clientWidth - 32);
+        const fitScale = containerWidth / baseViewport.width;
+        const scale = Math.max(0.5, Math.min(3.5, fitScale * pdfZoom));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const viewport = page.getViewport({ scale: scale * dpr });
+
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
+        canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        if (seq !== pdfRenderSeq) return;
+
+        status.classList.remove("show");
+        wrap.scrollTop = 0;
+      } catch (err) {
+        if (seq !== pdfRenderSeq) return;
+        console.warn("PDF.js fallback:", err);
+        showPdfFallbackIframe(lecPdf, targetPage);
+      }
     }
 
     function renderTabs() {
@@ -2476,7 +2674,6 @@
       }
 
       // PDF pages for this clip (exact list + clickable jump pills)
-      const pdfFrame = document.getElementById("pdfFrame");
       const openPdfBtn = document.getElementById("openPdfBtn");
       const pagesBadge = document.getElementById("clipPagesBadge");
       const pageJumps = document.getElementById("pageJumps");
@@ -2493,22 +2690,20 @@
           b.className = "page-pill" + (idx === 0 ? " active" : "");
           b.dataset.page = p;
           b.textContent = `ص ${p}`;
-          b.addEventListener("click", () => setPdfPage(lecPdf, p));
+          b.addEventListener("click", () => {
+            setPdfPage(lecPdf, p, true);
+            document.getElementById("pdfFrameWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
           pageJumps.appendChild(b);
         });
         setPdfPage(lecPdf, uniqPages[0]);
       } else if (lecPdf) {
         pagesBadge.textContent = "الملزمة كاملة";
-        if (pdfFrame.dataset.src !== lecPdf) {
-          pdfFrame.src = lecPdf;
-          pdfFrame.dataset.src = lecPdf;
-        }
-        openPdfBtn.href = lecPdf;
         openPdfBtn.style.display = "";
+        setPdfPage(lecPdf, 1);
       } else {
         pagesBadge.textContent = "—";
-        pdfFrame.removeAttribute("src");
-        pdfFrame.dataset.src = "";
+        pdfCurrentUrl = "";
         openPdfBtn.style.display = "none";
       }
 
@@ -2856,6 +3051,38 @@
           renderDetails();
           showToast("تم تصفير التقدم.");
         }
+      });
+
+      document.getElementById("pdfPrevPageBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && pdfCurrentPage > 1) setPdfPage(pdfCurrentUrl, pdfCurrentPage - 1, true);
+      });
+
+      document.getElementById("pdfNextPageBtn").addEventListener("click", () => {
+        if (pdfCurrentUrl && (pdfTotalPages === 0 || pdfCurrentPage < pdfTotalPages)) {
+          setPdfPage(pdfCurrentUrl, pdfCurrentPage + 1, true);
+        }
+      });
+
+      document.getElementById("pdfZoomInBtn").addEventListener("click", () => {
+        pdfZoom = Math.min(2.6, +(pdfZoom + 0.2).toFixed(2));
+        if (pdfCurrentUrl) setPdfPage(pdfCurrentUrl, pdfCurrentPage, true);
+      });
+
+      document.getElementById("pdfZoomOutBtn").addEventListener("click", () => {
+        pdfZoom = Math.max(0.6, +(pdfZoom - 0.2).toFixed(2));
+        if (pdfCurrentUrl) setPdfPage(pdfCurrentUrl, pdfCurrentPage, true);
+      });
+
+      document.getElementById("pdfZoomResetBtn").addEventListener("click", () => {
+        pdfZoom = 1;
+        if (pdfCurrentUrl) setPdfPage(pdfCurrentUrl, pdfCurrentPage, true);
+      });
+
+      let pdfResizeTimer = null;
+      window.addEventListener("resize", () => {
+        if (pdfUsingFallback || !pdfCurrentUrl) return;
+        clearTimeout(pdfResizeTimer);
+        pdfResizeTimer = setTimeout(() => setPdfPage(pdfCurrentUrl, pdfCurrentPage, true), 220);
       });
 
       document.addEventListener("keydown", (e) => {
