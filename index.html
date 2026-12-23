@@ -107,16 +107,6 @@
       gap: 6px;
     }
 
-    .brand-title span {
-      color: var(--accent);
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: -2px;
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
@@ -125,7 +115,6 @@
       max-width: 580px;
       justify-content: flex-end;
     }
-
 
     .overall-pill {
       display: flex;
@@ -148,7 +137,6 @@
       box-shadow: 0 0 10px var(--emerald);
     }
 
-    /* Warning banner for file:// */
     .file-warning {
       display: none;
       background: rgba(245, 158, 11, 0.12);
@@ -245,7 +233,6 @@
       align-items: start;
     }
 
-    /* Player Card */
     .player-column {
       display: flex;
       flex-direction: column;
@@ -343,23 +330,16 @@
       border-radius: 999px;
       cursor: pointer;
       overflow: hidden;
+      direction: ltr;
     }
 
     .seg-bar-fill {
       position: absolute;
-      inset: 0 0 0 auto;
+      inset: 0 auto 0 0;
       width: 0%;
       background: linear-gradient(90deg, var(--emerald), var(--accent));
       border-radius: 999px;
       transition: width 0.2s linear;
-    }
-
-    html[dir="rtl"] .seg-bar-track {
-      direction: ltr;
-    }
-
-    html[dir="rtl"] .seg-bar-fill {
-      inset: 0 auto 0 0;
     }
 
     .controls-row {
@@ -402,6 +382,17 @@
     .btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.25);
     }
 
     .btn-primary {
@@ -450,7 +441,7 @@
       color: #031318;
     }
 
-    /* Video Details Card */
+    /* Details Card */
     .details-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -459,14 +450,6 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-    }
-
-    .details-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     .clip-title {
@@ -516,6 +499,12 @@
       color: var(--text-muted);
     }
 
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
     .clip-note {
       background: rgba(6, 182, 212, 0.08);
       border-right: 3px solid var(--accent);
@@ -555,7 +544,183 @@
       cursor: pointer;
     }
 
-    /* Playlist Sidebar */
+    /* PDF Section */
+    .pdf-section {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+    }
+
+    .pdf-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      flex-wrap: wrap;
+    }
+
+    .pdf-section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .page-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .page-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .page-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #031318;
+    }
+
+    .pdf-frame-wrap {
+      background: #0b1220;
+      min-height: 520px;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 70vh;
+      min-height: 520px;
+      border: 0;
+      display: block;
+      background: #0b1220;
+    }
+
+    /* Extra / Uncovered Questions Explanations Section */
+    .guide-section {
+      display: none;
+      margin-top: 4px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), rgba(15, 22, 35, 0.85));
+      overflow: hidden;
+    }
+
+    .guide-section.show {
+      display: block;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .guide-head-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-list {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-card {
+      background: rgba(19, 28, 46, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-card.is-warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .guide-card-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .guide-card-body {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    .guide-card-body .math,
+    .guide-card-answer .math {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: rgba(6, 182, 212, 0.12);
+      color: #67e8f9;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0 2px;
+    }
+
+    .guide-card-answer {
+      margin-top: 2px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.11);
+      border-right: 3px solid var(--emerald);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    /* Sidebar Playlist */
     .sidebar {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -652,7 +817,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 10px;
+      padding: 10px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: rgba(19, 28, 46, 0.45);
@@ -725,12 +890,27 @@
       color: var(--text-dim);
     }
 
+    .clip-item-pages {
+      color: #a5f3fc;
+      font-weight: 700;
+    }
+
     .clip-item-time {
       direction: ltr;
       display: inline-block;
       font-variant-numeric: tabular-nums;
       color: #93c5fd;
       font-weight: 600;
+    }
+
+    .clip-has-guide {
+      font-size: 0.64rem;
+      background: var(--emerald-bg);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0 6px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .clip-check {
@@ -793,46 +973,7 @@
       transform: translateY(0);
     }
 
-    .pdf-section {
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(255,255,255,0.02);
-      overflow: hidden;
-    }
-    .pdf-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      flex-wrap: wrap;
-    }
-    .pdf-section-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #dbeafe;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .pdf-frame-wrap { background: #0b1220; min-height: 520px; }
-    .pdf-frame {
-      width: 100%;
-      height: 70vh;
-      min-height: 520px;
-      border: 0;
-      display: block;
-      background: #0b1220;
-    }
-    @media (max-width: 700px) {
-      .pdf-frame { height: 60vh; min-height: 420px; }
-      .pdf-frame-wrap { min-height: 420px; }
-    }
-@media (max-width: 1060px) {
+    @media (max-width: 1060px) {
       .layout {
         grid-template-columns: 1fr;
       }
@@ -840,6 +981,17 @@
       .sidebar {
         position: static;
         max-height: 520px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .pdf-frame {
+        height: 60vh;
+        min-height: 420px;
+      }
+
+      .pdf-frame-wrap {
+        min-height: 420px;
       }
     }
 
@@ -883,7 +1035,7 @@
     </div>
 
     <!-- Lecture Tabs -->
-    <nav id="lectureTabs" class="lecture-tabs" aria-label="Select lecture"></nav>
+    <nav id="lectureTabs" class="lecture-tabs" aria-label="اختيار اللكشر"></nav>
 
     <!-- Main Layout -->
     <main class="layout">
@@ -957,22 +1109,35 @@
             </label>
             <label class="toggle">
               <input id="autoNextLectureToggle" type="checkbox" />
-              <span>الانتقال تلقائياً للـ lecture التالي عند انتهاء القائمة</span>
+              <span>الانتقال تلقائياً للّكشر التالي عند انتهاء القائمة</span>
             </label>
           </div>
 
+          <!-- PDF Section -->
           <div class="pdf-section">
             <div class="pdf-section-head">
               <div class="pdf-section-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-left:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                صفحات الملزمة لهذا المقطع
-                <span id="clipPagesBadge" class="badge badge-muted" style="margin-right:8px;">?</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <span>صفحات الملزمة لهذا المقطع</span>
+                <span id="clipPagesBadge" class="badge badge-cyan">—</span>
               </div>
-              <a id="openPdfBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">فتح الملزمة</a>
+              <div id="pageJumps" class="page-jumps"></div>
+              <a id="openPdfBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">فتح الملزمة ↗</a>
             </div>
             <div class="pdf-frame-wrap">
               <iframe id="pdfFrame" class="pdf-frame" title="صفحات الملزمة" loading="lazy"></iframe>
             </div>
+          </div>
+
+          <!-- Uncovered / Different Wording Explanations -->
+          <div id="guideSection" class="guide-section">
+            <div class="guide-head">
+              <div class="guide-head-title">
+                <span>شرح إضافي: أسئلة وأمثلة من ملزمتك ما انشرحت نصاً بالمقطع (أو بيها فرق/تنبيه)</span>
+              </div>
+              <span id="guideCountBadge" class="badge badge-ar"></span>
+            </div>
+            <div id="guideList" class="guide-list"></div>
           </div>
         </article>
       </section>
@@ -997,7 +1162,6 @@
         <div id="playlistContainer" class="playlist-scroll"></div>
       </aside>
     </main>
-
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1019,7 +1183,15 @@
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
             pages: [2, 3],
-            title: "التجربة العشوائية، فضاء العينة S، المتقطع والمستمر"
+            title: "التجربة العشوائية، فضاء العينة S، المتقطع والمستمر",
+            guide: [
+              {
+                label: "ص3 — مثال",
+                title: "مثال 3 أطفال بعائلة (son = s, daughter = d)",
+                body: "كل ولادة بيها احتمالين (<span class=\"math\">s</span> أو <span class=\"math\">d</span>) وعندنا 3 ولادات، يعني عدد النتائج <span class=\"math\">2³ = 8</span>. نكتب كل الاحتمالات الممكنة لفضاء العينة:",
+                answer: "S = { sss, ssd, sds, dss, sdd, dsd, dds, ddd }"
+              }
+            ]
           },
           {
             id: "l1-2",
@@ -1028,8 +1200,15 @@
             end: 2488,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [3, 4],
-            title: "الأحداث البسيطة والمركبة، الاتحاد، التقاطع، والمتممة"
+            pages: [2, 3],
+            title: "الأحداث البسيطة والمركبة، الاتحاد، التقاطع، والمتممة",
+            guide: [
+              {
+                label: "ص2 — مثال",
+                title: "أحداث رمي حجر النرد S = {1,2,3,4,5,6}",
+                body: "الأحداث البسيطة هي كل عنصر لوحده (<span class=\"math\">{1}..{6}</span>). أما المركبة: الأعداد الزوجية <span class=\"math\">{2,4,6}</span>، مضاعفات 3 <span class=\"math\">{3,6}</span>، والأعداد الأولية <span class=\"math\">{2,3,5}</span> (تذكر 1 مو عدد أولي)."
+              }
+            ]
           },
           {
             id: "l1-3",
@@ -1038,7 +1217,7 @@
             end: 3204,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [3, 4],
+            pages: [3, 13],
             title: "أشكال فن، العمليات على المجموعات، وقانون دي مورغان",
             note: "قانون دي مورغان يفيدك مباشرةً بواجب ص13: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ."
           },
@@ -1049,8 +1228,27 @@
             end: 4912,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [4, 6],
-            title: "قانون الاحتمال الأساسي: عدد النتائج المطلوبة ÷ الكلي"
+            pages: [4, 5, 6],
+            title: "قانون الاحتمال الأساسي: عدد النتائج المطلوبة ÷ الكلي",
+            guide: [
+              {
+                label: "ص4 — مثال",
+                title: "مثال 400 شخص بمؤتمر مرقمين من 1 إلى 400",
+                body: "1) الرقم يكون 123: رقم واحد من 400 = <span class=\"math\">1/400 = 0.0025</span>.<br>2) نفس الأرقام الثلاثة (111، 222، 333): 3 أرقام فقط (لأن 444 خارج 400) = <span class=\"math\">3/400 = 0.0075</span>.<br>3) ينتهي بـ 9 (9، 19، 29، ...، 399): بكل 10 أرقام واحد ينتهي بـ 9، يعني <span class=\"math\">400/10 = 40</span> رقم = <span class=\"math\">40/400 = 0.1</span>."
+              },
+              {
+                label: "ص5 — مثال",
+                title: "جدول 130 مصباح (Intensity × Useful life)",
+                body: "أ) مصباح غير مُرضي بأي معيار = كل الخانات اللي بيها Unsatisfactory: <span class=\"math\">(3 + 8 + 2) / 130 = 13/130 = 0.1</span>.<br>ب) هل يلبي طلب الزبون 95% مُرضي؟ المُرضي بكل المعيارين = <span class=\"math\">117/130 = 0.9 = 90%</span>، وهي أقل من 95%.",
+                answer: "لا يمكن للشركة تلبية الطلب (90% < 95%)."
+              },
+              {
+                label: "ص5–6 — تنبيه بسيط",
+                warn: true,
+                title: "مثال رف الهاردات (7 هاردات: 4 سليمة G، 3 عاطلة D)",
+                body: "عدد طرق اختيار هاردين من 7 هو <span class=\"math\">C(7,2) = 21</span> زوج. بالملزمة ص6 انكتبت <span class=\"math\">(G2,D2)</span> مكررة مرتين بدل <span class=\"math\">(G3,G4)</span>، وبفرع (b) همين انكتبت مكررة — القاعدة الصح لفرع (b) هي: أي زوج بيه واحد سليم (4 خيارات) وواحد عاطل (3 خيارات)، يعني المجموع الكلي <span class=\"math\">4 × 3 = 12</span> زوج وتختار منهم أي 6."
+              }
+            ]
           },
           {
             id: "l1-5",
@@ -1059,8 +1257,27 @@
             end: 1058,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [5, 7],
-            title: "قواعد الجمع، قانون 3 أحداث مع شكل فن، والمتممة"
+            pages: [4, 6, 7],
+            title: "قواعد الجمع، قانون 3 أحداث مع شكل فن، والمتممة",
+            guide: [
+              {
+                label: "ص4 — مثال",
+                title: "مثال الطالب بكورسات Cybersecurity (Python & Network Security)",
+                body: "المعطى: <span class=\"math\">P(P ∪ N) = 0.7</span>، <span class=\"math\">P(P ∩ N) = 0.2</span>، واحتمال الرسوب بالبايثون <span class=\"math\">P(Pᶜ) = 0.6</span>.<br>1) النجاح بالبايثون: <span class=\"math\">P(P) = 1 − 0.6 = 0.4</span>.<br>2) النجاح بأمن الشبكات من قانون الاتحاد: <span class=\"math\">0.7 = 0.4 + P(N) − 0.2</span>.",
+                answer: "P(P) = 0.4  |  P(N) = 0.5"
+              },
+              {
+                label: "ص6 — مثالين",
+                title: "مثال المندوبين (أمريكي/صيني) ومثال P(Aᶜ)",
+                body: "• المندوبين: <span class=\"math\">P(A ∪ C) = 0.4 + 0.3 − 0.1 = 0.6</span>. لا أمريكي ولا صيني هي متممة الاتحاد: <span class=\"math\">1 − 0.6 = 0.4</span>.<br>• مثال P(Aᶜ): <span class=\"math\">0.85 = P(A) + 0.45 − 0.25 ⇒ P(A) = 0.65 ⇒ P(Aᶜ) = 1 − 0.65 = 0.35</span>."
+              },
+              {
+                label: "ص7 — شكل فن",
+                title: "التحقق من قانون 3 أحداث P(A ∪ B ∪ C)",
+                body: "نجمع كل مناطق الدائرة الواحدة للحصول على <span class=\"math\">P(A)=0.5</span> و <span class=\"math\">P(B)=0.4</span> و <span class=\"math\">P(C)=0.4</span>، وكل منطقتي تقاطع لنطلع <span class=\"math\">P(A∩B)=0.1</span> و <span class=\"math\">P(A∩C)=0.2</span> و <span class=\"math\">P(B∩C)=0.15</span>، والوسط <span class=\"math\">P(A∩B∩C)=0.04</span>. نعوض بالطرف الأيمن: <span class=\"math\">0.5+0.4+0.4−0.1−0.2−0.15+0.04 = 0.89</span>، وهو نفس مجموع الـ 7 أرقام بالرسم.",
+                answer: "L.H.S = R.H.S = 0.89"
+              }
+            ]
           },
           {
             id: "l1-6",
@@ -1069,8 +1286,26 @@
             end: 2474,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [8, 11],
-            title: "الاحتمال الشرطي P(A|B) ومثال جدول التوافق (Contingency Table)"
+            pages: [8, 10, 11, 12, 13],
+            title: "الاحتمال الشرطي P(A|B) ومثال جدول التوافق (Contingency Table)",
+            guide: [
+              {
+                label: "ص8 — جدول الأقراص",
+                title: "Polycarbonate Plastic Disks (100 قرص)",
+                body: "المطلوب بعد الكلمة <strong>given that</strong> هو اللي ينحط بالمقام! فـ <span class=\"math\">P(A|B) = (70/100)/(79/100) = 70/79</span> (لأن B في المقام)، بينما <span class=\"math\">P(B|A) = 70/86</span> (لأن A في المقام)."
+              },
+              {
+                label: "ص10–12 — أمثلة",
+                title: "التوربين (Oil/Filter)، الطائرة (D/A)، وجدول الحيوانات الأليفة",
+                body: "• التوربين: <span class=\"math\">P(F|O) = 0.20/0.25 = 0.80</span> و <span class=\"math\">P(O|F) = 0.20/0.40 = 0.50</span>.<br>• الطائرة: <span class=\"math\">P(A|D) = 0.78/0.83 ≈ 0.94</span> و <span class=\"math\">P(D|A) = 0.78/0.82 ≈ 0.95</span>.<br>• جدول Pets: بما إن الشرط إنه يملك حيوان أليف (<span class=\"math\">P(O)=0.86</span>)، فالناتج <span class=\"math\">P(M|O) = 0.41/0.86 ≈ 0.477</span> (الملزمة مقطّعتها 0.47)."
+              },
+              {
+                label: "ص13 — واجب 1",
+                title: "حل الواجب 1: مسألتي امتحان (35% حلوا الأولى، 15% حلوا الاثنين)",
+                body: "نريد احتمال أن يحل الطالب الثانية <strong>بشرط</strong> إنه حل الأولى: <span class=\"math\">P(P2 | P1) = P(P1 ∩ P2) / P(P1) = 0.15 / 0.35 = 3/7</span>.",
+                answer: "≈ 0.4286 (أي 42.86%)"
+              }
+            ]
           },
           {
             id: "l1-7",
@@ -1079,9 +1314,29 @@
             end: 4804,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [8, 12],
+            pages: [9, 10, 13, 14],
             title: "استخراج P(A ∩ B) = P(B|A) × P(A) من الاحتمال الشرطي + مثال",
-            note: "هذا نفس القانون المستخدم في أمثلة الدوائر على التوالي والتوازي (ص9–10) ومثال الطالب والدراسة (ص13–14)."
+            note: "المقطع يشرح نفس القانون الرياضي المستخدم في دوائر المفاتيح (ص9–10) ومثال الطالب والدراسة (ص13–14) بأسلوب سحب الكرات.",
+            guide: [
+              {
+                label: "ص9 — واجب الدائرة على التوازي",
+                title: "راديو ومفتاحين A و B على التوازي (Radio Parallel)",
+                body: "الراديو يشتغل إذا انغلق A <strong>أو</strong> B <strong>أو</strong> الاثنين، يعني نريد <span class=\"math\">P(A ∪ B)</span>.<br>المعطى: <span class=\"math\">P(A)=0.8</span>، <span class=\"math\">P(B)=0.6</span>، <span class=\"math\">P(B|A)=0.5</span>.<br>1) نطلع التقاطع من قانون الضرب: <span class=\"math\">P(A ∩ B) = P(B|A) × P(A) = 0.5 × 0.8 = 0.4</span>.<br>2) نعوض بقانون الاتحاد: <span class=\"math\">P(A ∪ B) = 0.8 + 0.6 − 0.4</span>.",
+                answer: "P(A ∪ B) = 1.0 (أي 100%)"
+              },
+              {
+                label: "ص9 — تنبيه مهم جداً + واجب الشبكة",
+                warn: true,
+                title: "مثال المدخنين (Smokers) وواجب مستخدمي الشبكة (Telecom)",
+                body: "صيغة السؤال تقول: 60% من الناس مدخنين (<span class=\"math\">P(S)=0.6</span>) و<strong>10% من المدخنين</strong> عدهم سرطان رئة، هذا معناه احتمال شرطي <span class=\"math\">P(L|S)=0.1</span> مو تقاطع! والمطلوب نسبة اللي هم الاثنين معاً: <span class=\"math\">P(S ∩ L) = P(L|S) × P(S) = 0.1 × 0.6 = 0.06</span> (6%). الملزمة خلطت واعتبرت 0.1 هي التقاطع وقسمت عليها.<br><strong>واجب Telecom (نفس الأرقام بالضبط):</strong> <span class=\"math\">P(D ∩ I) = P(I|D) × P(D) = 0.1 × 0.6</span>.",
+                answer: "P(D ∩ I) = 0.06 (أي 6%)"
+              },
+              {
+                label: "ص10 و ص13–14",
+                title: "الدائرة على التوالي + مثال الطالب والدراسة",
+                body: "• التوالي: لازم الاثنين ينغلقون، يعني <span class=\"math\">P(A ∩ B) = P(B|A) × P(A) = 0.7 × 0.8 = 0.56</span>.<br>• الطالب: يدرس وينجح <span class=\"math\">P(S∩P) = 0.8×0.7 = 0.56</span>؛ ما يدرس وينجح <span class=\"math\">P(Sᶜ) = 1−0.7 = 0.3 ⇒ P(Sᶜ∩P) = 0.3×0.3 = 0.09</span>."
+              }
+            ]
           },
           {
             id: "l1-8",
@@ -1090,9 +1345,17 @@
             end: 1231,
             lang: "en",
             channel: "TUTOR THINK",
-            pages: [13, 14],
+            pages: [13],
             title: "إيجاد P(Aᶜ | Bᶜ) باستعمال قانون دي مورغان والاتحاد",
-            note: "يشرح اشتقاق القانون الرمزي بالكامل مطابقاً لطلب واجب ص13."
+            note: "المقطع يشتق القانون رمزياً، وتحت عندك الحل الكامل بالأرقام لواجب ص13.",
+            guide: [
+              {
+                label: "ص13 — واجب 2 (حل كامل)",
+                title: "P(A)=1/2, P(B)=1/3, P(A∩B)=1/4 — حساب المطاليب الخمسة",
+                body: "• <span class=\"math\">P(A|B) = (1/4) / (1/3) = 3/4</span><br>• <span class=\"math\">P(B|A) = (1/4) / (1/2) = 1/2</span><br>• <span class=\"math\">P(A ∪ B) = 1/2 + 1/3 − 1/4 = (6+4−3)/12 = 7/12</span><br>• من دي مورغان: <span class=\"math\">P(Aᶜ ∩ Bᶜ) = P((A∪B)ᶜ) = 1 − 7/12 = 5/12</span><br>• <span class=\"math\">P(Aᶜ | Bᶜ) = (5/12) / (1 − 1/3) = (5/12) / (2/3) = 15/24 = 5/8</span><br>• <span class=\"math\">P(Bᶜ | Aᶜ) = (5/12) / (1 − 1/2) = (5/12) / (1/2) = 5/6</span>",
+                answer: "3/4 | 1/2 | 7/12 | 5/8 | 5/6"
+              }
+            ]
           }
         ]
       },
@@ -1111,7 +1374,14 @@
             lang: "ar",
             channel: "Dr. Taha Khalaf",
             pages: [2, 3],
-            title: "مبدأ العد والضرب الأساسي"
+            title: "مبدأ العد والضرب الأساسي",
+            guide: [
+              {
+                label: "ص2–3 — أمثلة 1 و 2 و 3",
+                title: "السائح، خوارزميات التشفير، وجدول 4 حصص",
+                body: "• مثال 1 (سفن × طيران) ومثال 2 (5 خوارزميات × 4 بروتوكولات): <span class=\"math\">5 × 4 = 20</span> طريقة.<br>• مثال 3 (جدول 4 مواد لـ 4 حصص بدون تكرار): أول مادة لها 4 أماكن، الثانية 3، الثالثة 2، الرابعة 1 ⇒ <span class=\"math\">4×3×2×1 = 24</span>."
+              }
+            ]
           },
           {
             id: "l2-2",
@@ -1120,8 +1390,15 @@
             end: 1170,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [3, 4],
-            title: "الاختيار مع التكرار وبدونه"
+            pages: [3],
+            title: "الاختيار مع التكرار وبدونه",
+            guide: [
+              {
+                label: "ص3 — مثال 3 (الثاني)",
+                title: "أرقام من 3 خانات من {2,3,5,6,7,9} تقبل القسمة على 5",
+                body: "حتى يقبل الرقم القسمة على 5، لازم خانة الآحاد تكون <strong>5</strong> (خيار واحد فقط).<br>1) بدون تكرار: الآحاد = 1، العشرات = 5 (بقت 5 أرقام)، المئات = 4 ⇒ <span class=\"math\">4 × 5 × 1 = 20</span>.<br>2) مع التكرار: الآحاد = 1، العشرات = 6، المئات = 6 ⇒ <span class=\"math\">6 × 6 × 1 = 36</span>."
+              }
+            ]
           },
           {
             id: "l2-3",
@@ -1131,7 +1408,14 @@
             lang: "ar",
             channel: "Dr. Taha Khalaf",
             pages: [4, 5],
-            title: "المضروب n! وقانون التباديل P(n,r)"
+            title: "المضروب n! وقانون التباديل P(n,r)",
+            guide: [
+              {
+                label: "ص4–5 — أمثلة 4 و 5",
+                title: "كلمات من 3 حروف بدون علة + 5 مفاتيح تشفير على سيرفرين",
+                body: "• مثال 4: الحروف الإنجليزية 26، حروف العلة 5، الساكنة 21 ⇒ <span class=\"math\">P(21,3) = 21×20×19 = 7980</span>.<br>• مثال 5: توزيع 5 مفاتيح مختلفة على سيرفرين (الترتيب مهم لأن كل سيرفر إله مفتاحه) ⇒ <span class=\"math\">P(5,2) = 5×4 = 20</span>."
+              }
+            ]
           },
           {
             id: "l2-4",
@@ -1140,7 +1424,7 @@
             end: 2270,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [8, 9],
+            pages: [8],
             title: "التوافيق C(n,r)"
           },
           {
@@ -1150,9 +1434,17 @@
             end: 1242,
             lang: "en",
             channel: "Gisele Tannous",
-            pages: [8, 9],
+            pages: [8],
             title: "خصائص التوافيق، التماثل، وعلاقة باسكال (ص8)",
-            note: "يطابق جدول ص8: C(n,0)=C(n,n)=1 و C(n,1)=n والتماثل وعلاقة باسكال."
+            note: "الفيديو يستخدم الحرف P بدل r، وهو نفس القانون.",
+            guide: [
+              {
+                label: "ص8 — تنبيه مطبعي",
+                warn: true,
+                title: "تصحيح صيغة علاقة باسكال بالجدول",
+                body: "بالملزمة ص8 مكتوبة بالغلط <span class=\"math\">C(n, -1r-1) + C(n, -1r)</span>. الصيغة الصحيحة (والمطبقة بالمثال نفسه بصفها) هي: <span class=\"math\">C(n, r) = C(n−1, r−1) + C(n−1, r)</span>."
+              }
+            ]
           },
           {
             id: "l2-6",
@@ -1161,8 +1453,15 @@
             end: 2580,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [6, 7],
-            title: "التباديل للعناصر المتكررة والمتشابهة (Multinomial)"
+            pages: [4, 5, 7],
+            title: "التباديل للعناصر المتكررة والمتشابهة (Multinomial)",
+            guide: [
+              {
+                label: "ص5 و ص7 — أمثلة 6 و 13 و 14",
+                title: "باسورد من 8 رموز، خطوط سميكة/متوسطة/رفيعة، وترتيب 2,2,2,2,4,5,3,3",
+                body: "• مثال 6 (4 حروف كبيرة + 2 أرقام + 2 رموز): <span class=\"math\">8! / (4!×2!×2!) = 420</span>.<br>• مثال 13 (4+3+2 = 9 خطوط): <span class=\"math\">9! / (4!×3!×2!) = 1260</span>.<br>• مثال 14 (الرقم 2 مكرر 4 مرات، 3 مكرر مرتين، 4 و5 مرة وحدة): <span class=\"math\">8! / (4!×2!×2!)</span> — تنبيه: الرقم 4 و5 مختلفين! فالصحيح رياضياً هو <span class=\"math\">8! / (4!×2!×1!×1!) = 840</span>، بينما الملزمة حطت <span class=\"math\">2!</span> بدل <span class=\"math\">1!×1!</span> وطلعت 420 (انتبه وراجع دكتورك بهذا الرقم!)."
+              }
+            ]
           },
           {
             id: "l2-7",
@@ -1171,8 +1470,16 @@
             end: 3278,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [7, 8],
-            title: "تكوين الأرقام بشروط (الصفر بالبداية، الزوجي، التكرار)"
+            pages: [3, 7],
+            title: "تكوين الأرقام بشروط (الصفر بالبداية، الزوجي، التكرار)",
+            guide: [
+              {
+                label: "ص7 — مثال 12",
+                title: "رمز ZIP من 5 خانات (0..9) بدون تكرار ولا يبدأ بـ 0",
+                body: "الخانة الأولى ما تاخذ 0، يعني 9 خيارات (<span class=\"math\">1..9</span>). باقي 4 خانات من أصل 9 أرقام متبقية (رجع الصفر ضمنها!) ⇒ <span class=\"math\">9 × P(9,4) = 9 × (9!/5!) = 9 × 3024</span>.",
+                answer: "27,216 رمز"
+              }
+            ]
           },
           {
             id: "l2-8",
@@ -1181,7 +1488,7 @@
             end: 7648,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [7, 8],
+            pages: [3, 7],
             title: "تكوين الأرقام بشروط (القسمة على 5 وعدم البدء بصفر)"
           },
           {
@@ -1191,8 +1498,16 @@
             end: 7123,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [6, 7],
-            title: "مسائل الترتيب معاً وغير متجاورين (طريقة الكتلة)"
+            pages: [5, 6],
+            title: "مسائل الترتيب معاً وغير متجاورين (طريقة الكتلة)",
+            guide: [
+              {
+                label: "ص5 — مثال 7",
+                title: "4 راوترات معاً + 5 سويتشات في صف واحد",
+                body: "نعتبر الـ 4 راوترات <strong>كتلة وحدة</strong>، فيصير عدنا <span class=\"math\">1 + 5 = 6</span> وحدات تترتب بـ <span class=\"math\">6!</span>. وبداخل الكتلة الـ 4 راوترات تترتب بيناتها بـ <span class=\"math\">4!</span>.",
+                answer: "6! × 4! = 720 × 24 = 17,280"
+              }
+            ]
           },
           {
             id: "l2-10",
@@ -1202,7 +1517,20 @@
             lang: "ar",
             channel: "Dr. Taha Khalaf",
             pages: [6, 13],
-            title: "ترتيب كتب 4 مواد بحيث تكون كتب نفس المادة سويةً (ص6 و ص13)"
+            title: "ترتيب كتب 4 مواد بحيث تكون كتب نفس المادة سويةً (ص6 و ص13)",
+            guide: [
+              {
+                label: "ص6 — أمثلة 9 و 10",
+                title: "ترتيب 4 أنواع كتب (3، 4، 5، 3) بحيث كل مادة سويةً",
+                body: "عدد ترتيب المجموعات الـ4 = <span class=\"math\">4!</span>، والترتيب الداخلي لكل مادة = <span class=\"math\">3! × 4! × 5! × 3!</span>. الناتج <span class=\"math\">24×6×24×120×6 = 2,488,320</span>."
+              },
+              {
+                label: "ص13 — مثال 23 (ما مشروح كامل بفيديو واحد)",
+                title: "اختيار 4 رياضيات، 3 كيمياء، 3 فيزياء، 4 اقتصاد من (5، 4، 3، 5)",
+                body: "الخطوة الأولى نختار الكتب بالتوافيق: <span class=\"math\">C(5,4)×C(4,3)×C(3,3)×C(5,4) = 5×4×1×5 = 100</span>.<br>1) <strong>الترتيب داخل المادة مو مهم:</strong> نرتب فقط الـ 4 مواد ككتل ⇒ <span class=\"math\">4! × 100 = 2,400</span>.<br>2) <strong>الترتيب داخل المادة مهم:</strong> نضرب كل مادة بمضروب عدد كتبها المختارة ⇒ <span class=\"math\">4! × (5×4!) × (4×3!) × (1×3!) × (5×4!)</span>.",
+                answer: "(1) 2,400  |  (2) 49,766,400"
+              }
+            ]
           },
           {
             id: "l2-11",
@@ -1211,8 +1539,17 @@
             end: 363,
             lang: "en",
             channel: "Hi-Q Learning",
-            pages: [6, 7],
-            title: "طريقة الفراغات: لا يتجاور ولدان (ص6 مثال 8)"
+            pages: [6],
+            title: "طريقة الفراغات: لا يتجاور ولدان (ص6 مثال 8)",
+            guide: [
+              {
+                label: "ص6 — مثال 8 (تنبيه صياغة)",
+                warn: true,
+                title: "4 أولاد و 3 بنات بحيث لا يتجاور ولدان",
+                body: "الحل الموجود بالملزمة يرسم <span class=\"math\">G B G B G B G</span> (4 بنات و3 أولاد)، لكن الصيغة مكتوبة 4 أولاد و3 بنات، فالترتيب الصح هو <span class=\"math\">B G B G B G B</span> (تبديل أماكن فقط — ونفس الناتج الحسابي): 4 أولاد بـ <span class=\"math\">4!</span> و 3 بنات بـ <span class=\"math\">3!</span>.",
+                answer: "4! × 3! = 24 × 6 = 144"
+              }
+            ]
           },
           {
             id: "l2-12",
@@ -1221,8 +1558,16 @@
             end: 497,
             lang: "en",
             channel: "Feel Free to Learn",
-            pages: [6, 7],
-            title: "ترتيب حروف الكلمات: حروف العلة بالمواقع الفردية (مثل REMAINS)"
+            pages: [6],
+            title: "ترتيب حروف الكلمات: حروف العلة بالمواقع الفردية (مثل REMAINS)",
+            guide: [
+              {
+                label: "ص6 — مثال 11",
+                title: "كلمة REMAINS — حروف العلة بالمواقع الفردية فقط",
+                body: "عدد الحروف 7، المواقع الفردية 4 (الأول، الثالث، الخامس، السابع). حروف العلة 3 (<span class=\"math\">E, A, I</span>) ترتب بـ 4 أماكن فردية: <span class=\"math\">P(4,3) = 4×3×2 = 24</span>. تبقى 4 أماكن للحروف الساكنة الـ4 (<span class=\"math\">R, M, N, S</span>): <span class=\"math\">P(4,4) = 4! = 24</span>.",
+                answer: "24 × 24 = 576"
+              }
+            ]
           },
           {
             id: "l2-13",
@@ -1231,7 +1576,7 @@
             end: 103,
             lang: "en",
             channel: "RankDeterminant",
-            pages: [10, 12],
+            pages: [11],
             title: "مسائل على الأقل وعلى الأكثر: القاعدتان الأساسيتان"
           },
           {
@@ -1241,9 +1586,27 @@
             end: 401,
             lang: "en",
             channel: "RankDeterminant",
-            pages: [10, 12],
+            pages: [9, 10, 11, 12],
             title: "اختيار لجان من عدة مجموعات بصيغة على الأقل وعلى الأكثر (ص11–12)",
-            note: "نفس الفكرة تُطبّق على مثال اختيار الأسئلة من قسمين ومثال الرسوب بمادة واحدة على الأقل."
+            guide: [
+              {
+                label: "ص9–10 — أمثلة 15 إلى 19",
+                title: "PCB، الأقلام، السيرفرات، الشطرنج، وروابط الشبكة",
+                body: "• مثال 15 (5 قطع متماثلة بـ 8 أماكن): <span class=\"math\">C(8,5) = 56</span>.<br>• مثال 16 (أقلام) و17 (سيرفرات): <span class=\"math\">C(5,2)×C(3,2)×C(4,2) = 10×3×6 = 180</span>.<br>• مثال 18 (6 أصدقاء شطرنج) و19 (6 عقد شبكة links): كل مباراتين أو رابط بين 2 فقط ⇒ <span class=\"math\">C(6,2) = 15</span>."
+              },
+              {
+                label: "ص11 — مثال 20",
+                title: "10 أسئلة (5 من A و5 من B)، نختار 6 (على الأقل 2 من كل قسم)",
+                body: "الحالات الممكنة: (2A و4B) أو (3A و3B) أو (4A و2B) ⇒ <span class=\"math\">C(5,2)C(5,4) + C(5,3)C(5,3) + C(5,4)C(5,2) = 50 + 100 + 50</span>.",
+                answer: "200 طريقة"
+              },
+              {
+                label: "ص11–12 — مثال 21 و 22",
+                title: "لجنة 5 أشخاص (6 رجال، 4 نساء) + الرسوب في 4 مواد",
+                body: "• مثال 21 (على الأقل امرأتين): (2ن،3ر) + (3ن،2ر) + (4ن،1ر) = <span class=\"math\">120+60+6 = 186</span>.<br>• مثال 21 (على الأكثر امرأتين): (2ن،3ر) + (1ن،4ر) + (0ن،5ر) = <span class=\"math\">120+60+6 = 186</span>.<br>• مثال 22 (يرسب إذا رسب بمادة وحدة على الأقل من 4): <span class=\"math\">C(4,1)+C(4,2)+C(4,3)+C(4,4) = 4+6+4+1</span>.",
+                answer: "مثال 21: 186 و 186  |  مثال 22: 15"
+              }
+            ]
           },
           {
             id: "l2-15",
@@ -1252,8 +1615,16 @@
             end: 3470,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [11, 13],
-            title: "مثال شامل يجمع التباديل والتوافيق سويةً"
+            pages: [12],
+            title: "مثال شامل يجمع التباديل والتوافيق سويةً",
+            guide: [
+              {
+                label: "ص12 — مثال",
+                title: "تكوين كلمات من 3 حروف ساكنة (من 5) و 2 علة (من 4)",
+                body: "أولاً نختار الحروف بالتوافيق: <span class=\"math\">C(5,3) = 10</span> و <span class=\"math\">C(4,2) = 6</span>. ثانياً نرتب الـ 5 حروف المختارة بالتباديل: <span class=\"math\">P(5,5) = 5! = 120</span>.",
+                answer: "120 × 6 × 10 = 7,200 كلمة"
+              }
+            ]
           }
         ]
       },
@@ -1271,8 +1642,15 @@
             end: 1275,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [2, 6],
-            title: "بناء جدول التوزيع التكراري الكمي (المدى، طول الفئة، التكرار، مركز الفئة)"
+            pages: [2, 3, 4],
+            title: "بناء جدول التوزيع التكراري الكمي (المدى، طول الفئة، التكرار، مركز الفئة)",
+            guide: [
+              {
+                label: "ص2–4 — خطوات الملزمة",
+                title: "أمثلة Brute-Force (l=5) و AES-256 Latency (l=0.2)",
+                body: "تبدأ بأصغر قيمة <span class=\"math\">S</span> ثم تضيف <span class=\"math\">l − 1</span> (بالأعداد العشرية مثل 0.2، الفئة 2.2 ← 2.3). مركز الفئة دائماً <span class=\"math\">(الحد الأدنى + الأعلى) / 2</span>. *(ملاحظة: ص2 تذكر أيضاً <span class=\"math\">l = L − S + 1</span> كصيغة إضافية إذا ما انطاك طول الفئة ولا عدد الفئات.)*"
+              }
+            ]
           },
           {
             id: "l3-2",
@@ -1281,7 +1659,7 @@
             end: 2011,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [5, 6],
+            pages: [3, 4],
             title: "جداول التكرار المتجمع الصاعد والهابط"
           },
           {
@@ -1301,8 +1679,16 @@
             end: 829,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [6, 7],
-            title: "المنحنى التكراري المتجمع الصاعد (Ogive)"
+            pages: [5, 6],
+            title: "المنحنى التكراري المتجمع الصاعد (Ogive)",
+            guide: [
+              {
+                label: "ص6 — تنبيه على الرسم",
+                warn: true,
+                title: "فرق بسيط برسمة ص6 داخل الملزمة",
+                body: "الرسمة اليمنى بص6 مكتوب فوقها <em>Frequency Polygon (Ogive)</em> لكنها راسمة التكرار العادي (<span class=\"math\">8,12,15,40,2</span>) مقابل مركز الفئة — وهذا مضلع تكراري (Frequency Polygon). بالامتحان إذا طلب منك <strong>Ogive</strong> ارسم <strong>التكرار المتجمع الصاعد</strong> (<span class=\"math\">8,20,35,75,77</span>) مثل ما يوضح الفيديو."
+              }
+            ]
           },
           {
             id: "l3-5",
@@ -1311,7 +1697,7 @@
             end: 624,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [5, 6],
+            pages: [5],
             title: "مخطط الأعمدة (Bar Chart) والمخطط الدائري (Pie Chart)"
           },
           {
@@ -1321,7 +1707,7 @@
             end: 794,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [5, 6],
+            pages: [5],
             title: "مثال تطبيقي على Bar Chart و Pie Chart"
           },
           {
@@ -1331,7 +1717,7 @@
             end: 363,
             lang: "en",
             channel: "MySecretMathTutor",
-            pages: [5, 6],
+            pages: [5],
             title: "مخطط الانتشار (Scatter Plot)"
           },
           {
@@ -1341,7 +1727,7 @@
             end: 515,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [7, 9],
+            pages: [7, 8, 9],
             title: "الوسط الحسابي للبيانات غير المبوبة والمبوبة"
           },
           {
@@ -1351,8 +1737,17 @@
             end: 1661,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [10, 11],
-            title: "الوسيط للبيانات غير المبوبة والمبوبة بقانون الملزمة"
+            pages: [9, 10, 11],
+            title: "الوسيط للبيانات غير المبوبة والمبوبة بقانون الملزمة",
+            guide: [
+              {
+                label: "ص11 — خطأ حسابي بالملزمة!",
+                warn: true,
+                title: "تصحيح حل Homework Example (APT Dwell Time Median)",
+                body: "الخطوات صحيحة: <span class=\"math\">n/2 = 26/2 = 13</span>، الفئة الوسيطية <span class=\"math\">30–34</span>، <span class=\"math\">S=30, l=5, F=8, F_prev=10</span>.<br>بالملزمة مكتوب غلط <span class=\"math\">30 − 25/8 = 26.87</span>! والصحيح بالقانون <span class=\"math\">Me = 30 + (5/8)×(13 − 10) = 30 + 15/8</span>.",
+                answer: "Me = 31.875 يوم (ملاحظة: باستخدام الحد الحقيقي 29.5 يطلع 31.375)"
+              }
+            ]
           },
           {
             id: "l3-10",
@@ -1361,8 +1756,17 @@
             end: 1939,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [12, 12],
-            title: "المنوال للبيانات غير المبوبة والمبوبة بقانون الملزمة"
+            pages: [12],
+            title: "المنوال للبيانات غير المبوبة والمبوبة بقانون الملزمة",
+            guide: [
+              {
+                label: "ص12 — خطأ حسابي بالملزمة!",
+                warn: true,
+                title: "تصحيح مثال المنوال (APT Dwell Time Mode)",
+                body: "الملزمة طلعت <span class=\"math\">d1 = 9−1 = 8</span> و <span class=\"math\">d2 = 9−5 = 4</span> صح، بس عند التعويض كتبت <span class=\"math\">8+1</span> بالمقام بدل <span class=\"math\">8+4</span>!<br>الحل الصحيح: <span class=\"math\">Mo = 25 + (8 / (8+4)) × 5 = 25 + 40/12</span>.",
+                answer: "Mo ≈ 28.33 يوم"
+              }
+            ]
           },
           {
             id: "l3-11",
@@ -1371,7 +1775,7 @@
             end: 311,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [13, 13],
+            pages: [13],
             title: "مقدمة التشتت والمدى (Range)"
           },
           {
@@ -1382,7 +1786,14 @@
             lang: "ar",
             channel: "Bilal Riad",
             pages: [13, 14],
-            title: "الانحراف المتوسط (غير المبوب والمبوب)"
+            title: "الانحراف المتوسط (غير المبوب والمبوب)",
+            guide: [
+              {
+                label: "ص13–14 — تأكيد النتائج",
+                title: "مثال RADIUS ومثال Router Queuing Delay",
+                body: "مثال 1 (RADIUS، n=12): <span class=\"math\">X̄ = 102/12 = 8.5</span> و <span class=\"math\">Av = 19/12 ≈ 1.58</span>.<br>مثال 2 (Bufferbloat، n=40): <span class=\"math\">X̄ = 350/40 = 8.75</span> و <span class=\"math\">Av = 197.5/40 = 4.9375</span>. كلاهما مطابق للقانون بالفيديو."
+              }
+            ]
           },
           {
             id: "l3-13",
@@ -1391,7 +1802,7 @@
             end: 1221,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [15, 15],
+            pages: [15],
             title: "قانون التباين والانحراف المعياري غير المبوب بالقسمة على n"
           },
           {
@@ -1401,7 +1812,7 @@
             end: 1499,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [15, 16],
+            pages: [15],
             title: "مثال تباين غير مبوب بالقسمة على n"
           },
           {
@@ -1411,7 +1822,7 @@
             end: 1702,
             lang: "ar",
             channel: "Bilal Riad",
-            pages: [15, 16],
+            pages: [15],
             title: "الانحراف المعياري غير المبوب بالقسمة على n"
           },
           {
@@ -1421,9 +1832,16 @@
             end: 527,
             lang: "en",
             channel: "ScholarGen",
-            pages: [15, 16],
+            pages: [15],
             title: "التباين والانحراف المعياري للجدول التكراري بالقسمة على n (مطابق لص15)",
-            note: "يقسم على n = Σf بالضبط مثل قانون ملزمتك: V = Σf(X − X̄)² / n."
+            note: "يقسم على n = Σf بالضبط مثل قانون ملزمتك: V = Σf(X − X̄)² / n.",
+            guide: [
+              {
+                label: "ص15 — تكملة مثال 1",
+                title: "مثال Fiber-Optic Link Throughput (n=20)",
+                body: "الملزمة طلعت <span class=\"math\">V = 2.62 / 20 = 0.131</span> ووقفت. لو طلب الانحراف المعياري خذ الجذر: <span class=\"math\">σ = √0.131 ≈ 0.362 Gbps</span>."
+              }
+            ]
           },
           {
             id: "l3-17",
@@ -1434,7 +1852,27 @@
             channel: "Jacob Sichamba Online Math",
             pages: [16, 17],
             title: "التباين والانحراف المعياري للفئات ومراكزها بالقسمة على n (ص16)",
-            note: "يقسم على n = Σf باستخدام الصيغة المختصرة المكافئة: Σfx²/Σf − x̄²."
+            note: "يقسم على n = Σf باستخدام الصيغة المختصرة المكافئة: Σfx²/Σf − x̄².",
+            guide: [
+              {
+                label: "ص16 — تنبيه حسابي",
+                warn: true,
+                title: "تصحيح جمع جدول SOC MTTR (n=100)",
+                body: "مجموع عمود <span class=\"math\">f·X</span> بالملزمة هو <span class=\"math\">92+126+476+285+336 = 1315</span> (مو 1407). فالقيم الدقيقة هي: <span class=\"math\">X̄ = 13.15</span>، مجموع <span class=\"math\">f(X−X̄)² = 4352.75</span>، <span class=\"math\">V = 43.53</span>، <span class=\"math\">σ ≈ 6.60</span>."
+              },
+              {
+                label: "ص17 — حل Practice Exercise 1",
+                title: "هجمات Botnet (40 ساعة، طول الفئة l=5)",
+                body: "أصغر قيمة <span class=\"math\">7</span> وأكبر قيمة <span class=\"math\">43</span>. الفئات والتكرارات: <span class=\"math\">7–11 (6)</span>، <span class=\"math\">12–16 (9)</span>، <span class=\"math\">17–21 (7)</span>، <span class=\"math\">22–26 (7)</span>، <span class=\"math\">27–31 (7)</span>، <span class=\"math\">32–36 (2)</span>، <span class=\"math\">37–41 (1)</span>، <span class=\"math\">42–46 (1)</span>. بمراكز الفئات (<span class=\"math\">9,14,19,24,29,34,39,44</span>):",
+                answer: "X̄ = 20.875  |  V ≈ 75.86  |  σ ≈ 8.71"
+              },
+              {
+                label: "ص17 — حل Practice Exercise 2",
+                title: "ثغرات 20 خادم سحابي (Cloud Servers)",
+                body: "البيانات: <span class=\"math\">(1,3), (3,6), (4,5), (5,3), (8,3)</span>.<br>• المدى: <span class=\"math\">8 − 1 = 7</span><br>• الوسط: <span class=\"math\">(3+18+20+15+24)/20 = 80/20 = 4.0</span><br>• الانحراف المتوسط: <span class=\"math\">(3×3 + 6×1 + 5×0 + 3×1 + 3×4)/20 = 30/20 = 1.5</span><br>• التباين: <span class=\"math\">(3×9 + 6×1 + 5×0 + 3×1 + 3×16)/20 = 84/20 = 4.2</span>",
+                answer: "Range = 7  |  MD = 1.5  |  V = 4.2  |  σ = √4.2 ≈ 2.05"
+              }
+            ]
           }
         ]
       },
@@ -1452,8 +1890,15 @@
             end: 2957,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [3, 4],
-            title: "تعريف المتغير العشوائي (المتقطع والمستمر)"
+            pages: [3],
+            title: "تعريف المتغير العشوائي (المتقطع والمستمر)",
+            guide: [
+              {
+                label: "ص3 — مثال 1",
+                title: "رمي نرد متزن ذو 6 أوجه",
+                body: "الدالة <span class=\"math\">f(x) = 1/6</span> للقيم <span class=\"math\">x = 1..6</span>. صحيحة لأن كل قيمة ≥ 0 ومجموع الـ 6 قيم = 1."
+              }
+            ]
           },
           {
             id: "l4-2",
@@ -1462,8 +1907,20 @@
             end: 4413,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [4, 8],
-            title: "دالة الكتلة الاحتمالية PMF، شروطها، بناء جدولها، واحتمالات الفترات"
+            pages: [4, 5, 6, 7, 8],
+            title: "دالة الكتلة الاحتمالية PMF، شروطها، بناء جدولها، واحتمالات الفترات",
+            guide: [
+              {
+                label: "ص5–6 — مثال 3 (أمن سيبراني)",
+                title: "5 سيرفرات (3 مصابة، 2 نظيفة)، نختار 2 بدون إرجاع",
+                body: "المتغير <span class=\"math\">X</span> = عدد السيرفرات المصابة بالعينة (<span class=\"math\">0,1,2</span>). المقام الكلي <span class=\"math\">C(5,2) = 10</span>.<br>• <span class=\"math\">P(X=0) = C(3,0)·C(2,2)/10 = 1/10 = 0.1</span><br>• <span class=\"math\">P(X=1) = C(3,1)·C(2,1)/10 = 6/10 = 0.6</span><br>• <span class=\"math\">P(X=2) = C(3,2)·C(2,0)/10 = 3/10 = 0.3</span><br>المجموع <span class=\"math\">0.1+0.6+0.3 = 1.0</span> ⇒ توزيع صحيح."
+              },
+              {
+                label: "ص5 و ص6–8 — باقي الأمثلة",
+                title: "أمثلة 2 و 4 و 5 و 6",
+                body: "• مثال 2: (a) غير صحيح لأن <span class=\"math\">P(1) = −1/2 &lt; 0</span>؛ (b) غير صحيح لأن المجموع <span class=\"math\">30/25 = 6/5 &gt; 1</span>.<br>• مثال 5: <span class=\"math\">P(X≥3) = 0.20+0.10+0.15+0.05 = 0.50</span>، والأعداد الزوجية (0 ضمنها!) <span class=\"math\">0.05+0.25+0.10+0.05 = 0.45</span>.<br>• مثال 6: نجمع فقط قيم الجدول الداخلة ضمن الفترة المطلوبة."
+              }
+            ]
           },
           {
             id: "l4-3",
@@ -1472,8 +1929,15 @@
             end: 1572,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [9, 12],
-            title: "المتوسط (التوقع)، التباين، والانحراف المعياري للمتغير المتقطع"
+            pages: [4, 9, 10, 11, 12],
+            title: "المتوسط (التوقع)، التباين، والانحراف المعياري للمتغير المتقطع",
+            guide: [
+              {
+                label: "ص9–12 — أمثلة 7 و 8",
+                title: "تأخير الراوتر (ms) وأنوية التشفير HSM",
+                body: "• مثال 7: <span class=\"math\">μ = 8.0</span>، <span class=\"math\">E[X²] = 101.6</span>، <span class=\"math\">σ² = 101.6 − 64 = 37.6</span>، <span class=\"math\">σ ≈ 6.13 ms</span>.<br>• مثال 8: <span class=\"math\">μ = 2.10</span>، <span class=\"math\">E[X²] = 5.80</span>، <span class=\"math\">σ² = 5.80 − 4.41 = 1.39</span>، <span class=\"math\">σ ≈ 1.18 cores</span>."
+              }
+            ]
           },
           {
             id: "l4-4",
@@ -1482,8 +1946,15 @@
             end: 3845,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [13, 16],
-            title: "المتغير المستمر، PDF، P(X=c)=0، التكاملات، والدوال متعددة التعريف"
+            pages: [13, 14, 15, 16],
+            title: "المتغير المستمر، PDF، P(X=c)=0، التكاملات، والدوال متعددة التعريف",
+            guide: [
+              {
+                label: "ص15–16 — مثال 11 (دالة متشعبة)",
+                title: "تقسيم التكامل عند نقطة التحول x = 2",
+                body: "1) <span class=\"math\">P(1&lt;X&lt;3)</span> تمر بنقطة التشعب 2 فنقسمها: <span class=\"math\">∫₁² (x/8)dx + ∫₂³ (x²/16)dx = 3/16 + 19/48 = 28/48 ≈ 0.58</span>.<br>2) <span class=\"math\">P(2.5&lt;X&lt;3)</span> كلها بالجزء الثاني ⇒ <span class=\"math\">(27 − 15.625)/48 ≈ 0.24</span>.<br>3) <span class=\"math\">P(3&lt;X&lt;4)</span> كلها بالجزء الثاني ⇒ <span class=\"math\">(64 − 27)/48 = 37/48 ≈ 0.77</span>."
+              }
+            ]
           },
           {
             id: "l4-5",
@@ -1493,7 +1964,14 @@
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
             pages: [14, 17],
-            title: "المتوسط والتباين والانحراف المعياري للمتغير المستمر + مثال"
+            title: "المتوسط والتباين والانحراف المعياري للمتغير المستمر + مثال",
+            guide: [
+              {
+                label: "ص17 — مثال 12",
+                title: "تيار السلك النحاسي على [0,20] مع f(x) = 0.05",
+                body: "• <span class=\"math\">μ = 0.05 × [x²/2]₀²⁰ = 0.05 × 200 = 10 mA</span>.<br>• <span class=\"math\">E(X²) = 0.05 × (8000/3) = 400/3 ≈ 133.33</span>.<br>• <span class=\"math\">σ² = 133.33 − 100 = 33.33</span>، <span class=\"math\">σ = √33.33 ≈ 5.77 mA</span>."
+              }
+            ]
           }
         ]
       },
@@ -1511,7 +1989,7 @@
             end: 4159,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [1, 4],
+            pages: [1, 2, 3, 4],
             title: "التوزيع المشترك المتقطع p(x,y)، شروطه، وأمثلة الجداول"
           },
           {
@@ -1521,8 +1999,15 @@
             end: 910,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [3, 5],
-            title: "مثال جدول مشترك متقطع مع شروط متباينات ومجاميع (مثل ص3–4)"
+            pages: [3, 4],
+            title: "مثال جدول مشترك متقطع مع شروط متباينات ومجاميع (مثل ص3–4)",
+            guide: [
+              {
+                label: "ص3–4 — مثال الملزمة",
+                title: "إيجاد P(X + Y > 1) وتوزيع P(X)",
+                body: "نجمع فقط الخانات اللي تحقق <span class=\"math\">x + y &gt; 1</span>، وهي <span class=\"math\">(1,1)</span> و <span class=\"math\">(2,0)</span> و <span class=\"math\">(2,1)</span> ⇒ <span class=\"math\">0.2 + 0.1 + 0 = 0.3</span>.<br>ولتوزيع <span class=\"math\">P(X)</span> نجمع كل عمود: <span class=\"math\">P(0)=0.3</span>، <span class=\"math\">P(1)=0.6</span>، <span class=\"math\">P(2)=0.1</span>."
+              }
+            ]
           },
           {
             id: "l5-3",
@@ -1531,8 +2016,16 @@
             end: 4451,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [4, 6],
-            title: "الدوال الهامشية المتقطعة P(X) و P(Y)"
+            pages: [6, 7, 8],
+            title: "الدوال الهامشية المتقطعة P(X) و P(Y)",
+            guide: [
+              {
+                label: "ص6–8 — تنبيه صغير",
+                warn: true,
+                title: "رمز المجموع بصفحة 6 وترتيب الصفحات",
+                body: "بصفحة 6 انعكست حروف المجموع تحت رمز Σ؛ القاعدة الصح: لإيجاد <span class=\"math\">P(X)</span> نجمع على <span class=\"math\">y</span>، ولإيجاد <span class=\"math\">P(Y)</span> نجمع على <span class=\"math\">x</span> (والحل بص7–8 مطبّق صح). ملاحظة: الدائرة المرقمة 8 هي صفحة PDF رقم 7 والعكس."
+              }
+            ]
           },
           {
             id: "l5-4",
@@ -1541,8 +2034,15 @@
             end: 3978,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [6, 10],
-            title: "التوزيع المشترك المستمر f(x,y)، التكامل المزدوج، وحساب الاحتمالات"
+            pages: [2, 3, 4, 5],
+            title: "التوزيع المشترك المستمر f(x,y)، التكامل المزدوج، وحساب الاحتمالات",
+            guide: [
+              {
+                label: "ص4–5 — مثال",
+                title: "f(x,y) = 6e^(−2x−3y) لـ x > 0, y > 0",
+                body: "بما إن الدالة تنفصل كحاصل ضرب <span class=\"math\">(2e^(−2x))·(3e^(−3y))</span>:<br>1) <span class=\"math\">P(1&lt;x&lt;2, 2&lt;y&lt;3) = (e⁻² − e⁻⁴)(e⁻⁶ − e⁻⁹) ≈ 0.0003</span>.<br>2) <span class=\"math\">P(x&lt;2, y&gt;2) = (1 − e⁻⁴)e⁻⁶ ≈ 0.0024</span>."
+              }
+            ]
           },
           {
             id: "l5-5",
@@ -1551,8 +2051,16 @@
             end: 4255,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [9, 11],
-            title: "الدوال الهامشية المستمرة f(x) و f(y)"
+            pages: [6, 9],
+            title: "الدوال الهامشية المستمرة f(x) و f(y)",
+            guide: [
+              {
+                label: "ص9 — تنبيه على الدالة",
+                warn: true,
+                title: "مثال f(x,y) = 2xy على 0<x<2, 0<y<2",
+                body: "خطوات التكامل لإيجاد <span class=\"math\">f(x)=∫₀² 2xy dy = 4x</span> و <span class=\"math\">f(y)=∫₀² 2xy dx = 4y</span> صحيحة كطريقة، بس انتبه الدالة الأصلية نفسها غير مطبّعة (التكامل الكلي يطلع 8 مو 1 — لازم تضرب بـ <span class=\"math\">1/8</span> حتى تصير PDF حقيقية). افهم الطريقة من المثال."
+              }
+            ]
           },
           {
             id: "l5-6",
@@ -1561,7 +2069,7 @@
             end: 230,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [11, 12],
+            pages: [10],
             title: "مفهوم الاستقلالية بين متغيرين عشوائيين"
           },
           {
@@ -1571,8 +2079,16 @@
             end: 794,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [11, 13],
-            title: "مثال متقطع لحساب الهامشيات واختبار الاستقلالية"
+            pages: [11, 12],
+            title: "مثال متقطع لحساب الهامشيات واختبار الاستقلالية",
+            guide: [
+              {
+                label: "ص11–12 — مثال",
+                title: "جدول المقام 84: اختبار الاستقلالية",
+                body: "يكفي تلاقي <strong>خانة واحدة</strong> ما تساوي حاصل ضرب هامشياتها حتى تثبت عدم الاستقلالية: <span class=\"math\">P(0,0) = 4/84</span> بينما <span class=\"math\">P(0)·P(0) = (20/84)×(35/84) ≠ 4/84</span>.",
+                answer: "المتغيران غير مستقلين (Not independent)."
+              }
+            ]
           },
           {
             id: "l5-8",
@@ -1581,8 +2097,16 @@
             end: 4550,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [12, 14],
-            title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال مستقل)"
+            pages: [10, 11],
+            title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال مستقل)",
+            guide: [
+              {
+                label: "ص10–11 — تنبيه بسيط",
+                warn: true,
+                title: "دالة (1 − e^(−2x1))(1 − e^(−3x2)) بالملزمة",
+                body: "الملزمة تستخدم هالمثال لتوضيح فكرة فصل الدالتين وضربهما <span class=\"math\">f(x1,x2) = f(x1)·f(x2)</span>؛ رياضياً الدالة المكتوبة تشبه CDF مو PDF (لأن تكامل 1 إلى ∞ لا ينتهي، وتُصحّح عادةً بـ <span class=\"math\">(2e^(−2x1))(3e^(−3x2))</span>). هذا الفيديو يعرضلك مثال PDF مستمر صحيح 100%."
+              }
+            ]
           },
           {
             id: "l5-9",
@@ -1591,7 +2115,7 @@
             end: 4830,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [13, 15],
+            pages: [10, 11],
             title: "اختبار الاستقلالية لمتغيرين مستمرين (مثال غير مستقل)"
           },
           {
@@ -1601,7 +2125,7 @@
             end: 5332,
             lang: "ar",
             channel: "Dr. Taha Khalaf",
-            pages: [14, 16],
+            pages: [10, 11],
             title: "اختبار الاستقلالية لمنطقة تكامل غير مستطيلة"
           },
           {
@@ -1611,7 +2135,7 @@
             end: 1156,
             lang: "en",
             channel: "Afzalina Azmee",
-            pages: [16, 17],
+            pages: [13],
             title: "القانون العام لتوقع دالة من متغيرين E[h(X,Y)] (متقطع ومستمر)"
           },
           {
@@ -1621,7 +2145,7 @@
             end: 1368,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [17, 19],
+            pages: [14],
             title: "التغاير Cov(X,Y) = E(XY) − E(X)E(Y) ومثال متقطع"
           },
           {
@@ -1631,8 +2155,16 @@
             end: 1972,
             lang: "ar",
             channel: "Dr. Ahmed Hagag",
-            pages: [18, 20],
-            title: "معامل الارتباط ρ وخصائصه (−1 ≤ ρ ≤ 1) ومثال متقطع"
+            pages: [14, 15, 19, 20, 21],
+            title: "معامل الارتباط ρ وخصائصه (−1 ≤ ρ ≤ 1) ومثال متقطع",
+            guide: [
+              {
+                label: "ص19–21 — مثال الجدول المتقطع",
+                title: "X, Y ∈ {−1, 0, 1} — حساب ρ",
+                body: "الهامشيات: <span class=\"math\">P(X)=P(Y): 1/4, 1/2, 1/4</span> ⇒ <span class=\"math\">E(X)=E(Y)=0</span>، <span class=\"math\">V(X)=V(Y)=1/2</span>، <span class=\"math\">σ=0.707</span>.<br>بكل خانة غير صفرية إما <span class=\"math\">x=0</span> أو <span class=\"math\">y=0</span>، لهذا <span class=\"math\">xy=0</span> دائماً ⇒ <span class=\"math\">E(XY)=0</span> ⇒ <span class=\"math\">Cov=0</span>.",
+                answer: "ρ = 0 (لا توجد علاقة خطية)"
+              }
+            ]
           },
           {
             id: "l5-14",
@@ -1641,8 +2173,16 @@
             end: 875,
             lang: "en",
             channel: "DK W",
-            pages: [19, 21],
-            title: "مثال مستمر كامل للتغاير Cov(X,Y) والارتباط ρ بتكامل مزدوج (ص15–18)"
+            pages: [15, 16, 17, 18],
+            title: "مثال مستمر كامل للتغاير Cov(X,Y) والارتباط ρ بتكامل مزدوج (ص15–18)",
+            guide: [
+              {
+                label: "ص15–18 — تصحيح حسابي دقيق",
+                warn: true,
+                title: "مثال f(x,y) = (2/3)(x² + y²) على 0 ≤ x, y ≤ 1",
+                body: "ملاحظة: بص16 كاتب أس <span class=\"math\">x⁴</span> بدل <span class=\"math\">x³</span> بالتكامل (غلطة كتابة، بس النتيجة <span class=\"math\">2/27</span> صح). القيم الدقيقة بالكسور بدون تقريب:<br>• <span class=\"math\">f(x) = (2/3)x² + 2/9</span> و <span class=\"math\">f(y) = (2/3)y² + 2/9</span><br>• <span class=\"math\">E(X) = E(Y) = 5/18 ≈ 0.278</span><br>• <span class=\"math\">Var(X) = Var(Y) = 28/135 − (5/18)² = 211/1620 ≈ 0.1302</span> ⇒ <span class=\"math\">σ ≈ 0.361</span><br>• <span class=\"math\">E(XY) = 1/12 + 1/12 = 1/6 ≈ 0.1667</span><br>• <span class=\"math\">Cov(X,Y) = 1/6 − (5/18)² = 29/324 ≈ 0.0895</span><br>(بالملزمة بسبب التقريب لـ 0.27 و0.36 طلعت <span class=\"math\">0.093 / 0.1296 ≈ 0.717</span>، وبالكسور الدقيقة <span class=\"math\">0.687</span> — كلاهما ضمن <span class=\"math\">[0.5, 0.9]</span> يعني علاقة <strong>قوية</strong>)."
+              }
+            ]
           }
         ]
       }
@@ -1710,6 +2250,47 @@
       return `${m} د`;
     }
 
+    function formatPagesLabel(pages) {
+      if (!Array.isArray(pages) || pages.length === 0) return "الملزمة كاملة";
+      const uniq = [...new Set(pages)].sort((a, b) => a - b);
+      if (uniq.length === 1) return `صفحة ${uniq[0]}`;
+      // Group contiguous ranges
+      const ranges = [];
+      let start = uniq[0], prev = uniq[0];
+      for (let i = 1; i <= uniq.length; i++) {
+        if (i < uniq.length && uniq[i] === prev + 1) {
+          prev = uniq[i];
+        } else {
+          ranges.push(start === prev ? `${start}` : `${start}–${prev}`);
+          if (i < uniq.length) {
+            start = uniq[i];
+            prev = uniq[i];
+          }
+        }
+      }
+      return `صفحات ${ranges.join("، ")}`;
+    }
+
+    function formatPagesShort(pages) {
+      if (!Array.isArray(pages) || pages.length === 0) return "";
+      const uniq = [...new Set(pages)].sort((a, b) => a - b);
+      if (uniq.length === 1) return `ص${uniq[0]}`;
+      const ranges = [];
+      let start = uniq[0], prev = uniq[0];
+      for (let i = 1; i <= uniq.length; i++) {
+        if (i < uniq.length && uniq[i] === prev + 1) {
+          prev = uniq[i];
+        } else {
+          ranges.push(start === prev ? `${start}` : `${start}–${prev}`);
+          if (i < uniq.length) {
+            start = uniq[i];
+            prev = uniq[i];
+          }
+        }
+      }
+      return `ص ${ranges.join("، ")}`;
+    }
+
     function ytDirectUrl(clip) {
       return `https://www.youtube.com/watch?v=${clip.videoId}&t=${clip.start}s`;
     }
@@ -1739,6 +2320,20 @@
       return lec.clips
         .filter((c) => langFilter === "all" || c.lang === langFilter)
         .map((clip) => ({ lecture: lec, clip }));
+    }
+
+    function setPdfPage(lecPdf, pageNum) {
+      const pdfFrame = document.getElementById("pdfFrame");
+      const openPdfBtn = document.getElementById("openPdfBtn");
+      const src = `${lecPdf}#page=${pageNum}&view=FitH`;
+      if (pdfFrame.dataset.src !== src) {
+        pdfFrame.src = src;
+        pdfFrame.dataset.src = src;
+      }
+      openPdfBtn.href = `${lecPdf}#page=${pageNum}`;
+      document.querySelectorAll("#pageJumps .page-pill").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.page) === Number(pageNum));
+      });
     }
 
     function renderTabs() {
@@ -1781,7 +2376,7 @@
       list.innerHTML = "";
 
       if (entries.length === 0) {
-        list.innerHTML = `<div class="empty-state">لا توجد أجزاء مطابقة للبحث أو الفلتر الحالي.</div>`;
+        list.innerHTML = `<div class="empty-state">لا توجد أجزاء مطابقة للفلتر الحالي.</div>`;
         return;
       }
 
@@ -1795,6 +2390,8 @@
         const dur = fmtTime(clip.end - clip.start);
         const range = `${fmtTime(clip.start)} → ${fmtTime(clip.end)}`;
         const langLabel = clip.lang === "ar" ? "عربي" : "أجنبي";
+        const pShort = formatPagesShort(clip.pages);
+        const hasGuide = Array.isArray(clip.guide) && clip.guide.length > 0;
 
         item.innerHTML = `
           <div class="clip-index">${isDone ? "✓" : idx + 1}</div>
@@ -1802,6 +2399,8 @@
             <div class="clip-item-title">${clip.title}</div>
             <div class="clip-item-meta">
               <span class="badge ${clip.lang === "ar" ? "badge-ar" : "badge-en"}" style="padding:0 7px;font-size:0.66rem;">${langLabel}</span>
+              ${pShort ? `<span class="clip-item-pages">${pShort}</span>` : ""}
+              ${hasGuide ? `<span class="clip-has-guide">+ شرح</span>` : ""}
               <span class="clip-item-time">${range}</span>
               <span>(${dur})</span>
             </div>
@@ -1828,6 +2427,32 @@
       }
     }
 
+    function renderGuide(clip) {
+      const section = document.getElementById("guideSection");
+      const list = document.getElementById("guideList");
+      const countBadge = document.getElementById("guideCountBadge");
+      const items = clip.guide || [];
+
+      if (!items.length) {
+        section.classList.remove("show");
+        list.innerHTML = "";
+        return;
+      }
+
+      section.classList.add("show");
+      countBadge.textContent = items.length === 1 ? "نقطة واحدة" : `${items.length} نقاط`;
+      list.innerHTML = items.map((g) => `
+        <div class="guide-card${g.warn ? " is-warn" : ""}">
+          <div class="guide-card-top">
+            <span class="badge ${g.warn ? "badge-warn" : "badge-cyan"}">${g.label}</span>
+            <span class="guide-card-title">${g.title}</span>
+          </div>
+          <div class="guide-card-body">${g.body}</div>
+          ${g.answer ? `<div class="guide-card-answer">الناتج: ${g.answer}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
     function renderDetails() {
       const { lecture, clip, clipIndex } = findClipLocation(state.clipId);
       const isDone = Boolean(state.completed[clip.id]);
@@ -1850,23 +2475,28 @@
         noteEl.classList.remove("show");
       }
 
-      // PDF pages for this clip
+      // PDF pages for this clip (exact list + clickable jump pills)
       const pdfFrame = document.getElementById("pdfFrame");
       const openPdfBtn = document.getElementById("openPdfBtn");
       const pagesBadge = document.getElementById("clipPagesBadge");
+      const pageJumps = document.getElementById("pageJumps");
       const lecPdf = lecture.pdf || "";
-      const pages = clip.pages || null;
-      if (lecPdf && pages && pages.length === 2) {
-        const [p1, p2] = pages;
-        const label = (p1 === p2) ? `صفحة ${p1}` : `صفحات ${p1} – ${p2}`;
-        pagesBadge.textContent = label;
-        const src = `${lecPdf}#page=${p1}&view=FitH`;
-        if (pdfFrame.dataset.src !== src) {
-          pdfFrame.src = src;
-          pdfFrame.dataset.src = src;
-        }
-        openPdfBtn.href = `${lecPdf}#page=${p1}`;
+      const uniqPages = Array.isArray(clip.pages) ? [...new Set(clip.pages)].sort((a, b) => a - b) : [];
+
+      pageJumps.innerHTML = "";
+      if (lecPdf && uniqPages.length > 0) {
+        pagesBadge.textContent = formatPagesLabel(uniqPages);
         openPdfBtn.style.display = "";
+        uniqPages.forEach((p, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "page-pill" + (idx === 0 ? " active" : "");
+          b.dataset.page = p;
+          b.textContent = `ص ${p}`;
+          b.addEventListener("click", () => setPdfPage(lecPdf, p));
+          pageJumps.appendChild(b);
+        });
+        setPdfPage(lecPdf, uniqPages[0]);
       } else if (lecPdf) {
         pagesBadge.textContent = "الملزمة كاملة";
         if (pdfFrame.dataset.src !== lecPdf) {
@@ -1876,11 +2506,14 @@
         openPdfBtn.href = lecPdf;
         openPdfBtn.style.display = "";
       } else {
-        pagesBadge.textContent = "?";
+        pagesBadge.textContent = "—";
         pdfFrame.removeAttribute("src");
         pdfFrame.dataset.src = "";
         openPdfBtn.style.display = "none";
       }
+
+      // Render extra explanations underneath
+      renderGuide(clip);
 
       document.getElementById("segTotal").textContent = fmtTime(clip.end - clip.start);
       document.getElementById("segElapsed").textContent = "00:00";
@@ -2023,13 +2656,13 @@
       const next = getNextClip(state.autoNextLecture);
       if (next) {
         const lecChanged = next.lecture.id !== state.lectureId;
-        showToast(lecChanged ? `خلصت الـ lecture! جاري الانتقال إلى ${next.lecture.short}...` : `خلص هذا الجزء — جاري الانتقال للجزء التالي...`);
+        showToast(lecChanged ? `خلصت اللكشر! جاري الانتقال إلى ${next.lecture.short}...` : "خلص هذا الجزء — جاري الانتقال للجزء التالي...");
         setTimeout(() => {
           selectClip(next.clip.id, true);
         }, 450);
       } else {
         try { player.pauseVideo(); } catch (_) {}
-        showToast("مبروك! خلصت جميع أجزاء هذا الـ lecture.");
+        showToast("مبروك! خلصت جميع أجزاء هذا اللكشر.");
         advancingLock = false;
       }
     }
@@ -2055,7 +2688,6 @@
         document.getElementById("segElapsed").textContent = fmtTime(rel);
         document.getElementById("segBarFill").style.width = `${(rel / total) * 100}%`;
 
-        // Enforce exact range boundaries while playing
         if (pState === YT.PlayerState.PLAYING) {
           if (cur >= clip.end - 0.35) {
             handleSegmentFinished();
@@ -2135,7 +2767,6 @@
       player = new YT.Player("yt-player", playerConfig);
     };
 
-    // UI Events
     function bindEvents() {
       document.getElementById("autoNextToggle").checked = state.autoNext;
       document.getElementById("lockRangeToggle").checked = state.lockRange;
@@ -2215,6 +2846,7 @@
           renderDetails();
         });
       });
+
       document.getElementById("resetProgressBtn").addEventListener("click", () => {
         if (confirm("متأكد تريد تصفير علامات الإكمال لكل الملازم؟")) {
           state.completed = {};
@@ -2226,7 +2858,6 @@
         }
       });
 
-      // Keyboard shortcuts
       document.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") {
           const next = getNextClip(false);
@@ -2245,7 +2876,6 @@
       });
     }
 
-    // Init
     if (window.location.protocol === "file:") {
       document.getElementById("fileWarning").style.display = "block";
     }
@@ -2255,7 +2885,6 @@
     renderDetails();
     renderSidebar();
 
-    // Load official YouTube IFrame API
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(tag);
